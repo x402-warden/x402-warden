@@ -1,0 +1,32 @@
+{
+  "name": "x402-warden-compat",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Loopback compatibility matrix against published official x402 SDKs",
+  "scripts": {
+    "test": "node harness.mjs && node --test --test-isolation=none server-hooks.test.mjs",
+    "registry": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./registry.ps1"
+  },
+  "dependencies": {
+    "core223": "npm:@x402/core@2.23.0",
+    "core228": "npm:@x402/core@2.28.0",
+    "core230": "npm:@x402/core@2.30.0",
+    "fetch223": "npm:@x402/fetch@2.23.0",
+    "fetch228": "npm:@x402/fetch@2.28.0",
+    "fetch230": "npm:@x402/fetch@2.30.0",
+    "axios223": "npm:@x402/axios@2.23.0",
+    "axios228": "npm:@x402/axios@2.28.0",
+    "axios230": "npm:@x402/axios@2.30.0",
+    "evm223": "npm:@x402/evm@2.23.0",
+    "evm228": "npm:@x402/evm@2.28.0",
+    "evm230": "npm:@x402/evm@2.30.0",
+    "core231": "npm:@x402/core@2.31.0",
+    "fetch231": "npm:@x402/fetch@2.31.0",
+    "axios231": "npm:@x402/axios@2.31.0",
+    "evm231": "npm:@x402/evm@2.31.0"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "sdk": "2.20.0",
+    "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
+    "pytest_passed": 954,
+    "vectors_passed": 382,
+    "vectors_total": 382,
+    "vector_files": {
+      "decisions.json": {
+        "passed": 212,
+        "total": 212
+      },
+      "digests.json": {
+        "passed": 10,
+        "total": 10
+      },
+      "ledger.json": {
+        "passed": 38,
+        "total": 38
+      },
+      "origin-normalization.json": {
+        "passed": 27,
+        "total": 27
+      },
+      "quote-ids.json": {
+        "passed": 93,
+        "total": 93
+      },
+      "result-payloads.json": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "vector_set_sha256": "84807e7f080e81abd005f476435e48bb52aa9b4289e2ea348472d2c3723c6113",
+    "vector_set_sha256_format": "sorted filename UTF-8 + NUL + raw file bytes + NUL",
+    "not_applicable": [],
+    "not_applicable_count": 0,
+    "failures": []
+  },
+  {
+    "sdk": "2.27.0",
+    "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+    "pytest_passed": 1195,
+    "vectors_passed": 454,
+    "vectors_total": 454,
+    "vector_files": {
+      "decisions.json": {
+        "passed": 265,
+        "total": 265
+      },
+      "digests.json": {
+        "passed": 10,
+        "total": 10
+      },
+      "ledger.json": {
+        "passed": 57,
+        "total": 57
+      },
+      "origin-normalization.json": {
+        "passed": 27,
+        "total": 27
+      },
+      "quote-ids.json": {
+        "passed": 93,
+        "total": 93
+      },
+      "result-payloads.json": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "vector_set_sha256": "2bce05d23b9b07e74c50681a3ec6d51db95999f375974edef8ad313f87ece138",
+    "vector_set_sha256_format": "sorted filename UTF-8 + NUL + raw file bytes + NUL",
+    "not_applicable": [],
+    "not_applicable_count": 0,
+    "failures": []
+  }
+]

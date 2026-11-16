@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-11-16T01:27:25.940Z",
+  "corpus_version": "1.0.0-rc3",
+  "scorer_version": "0.7.0",
+  "accounting_version": "0.2.0-rc1",
+  "accounting_corpus_sha256": "1b419ed70a54d4c23276316d67849fd6ca7b0552667759a2ff18d94dd62c87e8",
+  "accounting_provenance": {
+    "commit": "df21c0b42dee106eecdb3410097cf765e4b17291",
+    "note": "Working tree bytes, not a clean-commit claim; source may differ from build. No rebuild performed.",
+    "warden_module": "packages/x402-warden/dist/index.js",
+    "build_files": {
+      "index.js": "e413a8ec9bc8f4966cd73ae98730bbfd6b04c97ca0fafc15459375e0b379897c",
+      "src/index.js": "e6082187de4b213be1e5d776f2a6f97b8a7b4df060652394efb681b116e41204",
+      "src/reasons.js": "9425d7130b510c23e39bea850ac97531cb9c65376b51d05ea5c016b8e3c831c5",
+      "src/store.js": "27e0e72f643694855c62547e1205cca193748a6039c380cce146388027d94187"
+    },
+    "artifact_sha256": "c66fe766d5aab93c9726dd2d0483bad6dd7869d14eac9850c48425293bc7b9b1",
+    "source_files": {
+      "index.ts": "72e8079e309b4c26a7ab73bba2c52b832895ad792783cb816dd51614dff162a2",
+      "reasons.ts": "d6ba500c1947af5af2f0c2347f45fa047af5402fda55aab624002080ff43db6e",
+      "store.ts": "2c6004122962a49cabe1692809c1754d9fd26c0c815746a875664e69a59fbd58"
+    },
+    "source_sha256": "97161f0c7d520e4b6658a83af30360a74ba3d30cb948bbe6002eb8678f559e2a",
+    "vector_files": {
+      "decisions.json": "be2b8681de34f9a765c25547f06c3705f57eb23656c2608db1397727bf751305",
+      "digests.json": "182b54d603f795d85af73031f264de610becd5d567278cdfb049d11c99b087d9",
+      "ledger.json": "58280c9bc4f6a7a5ed0b918ca73268353a367bf6cf3a0bbe0aada934c7a34603",
+      "origin-normalization.json": "709d8f37b28236315b006c3fe4131ad3250024b24fc3c2ed76fddd2f307866be",
+      "quote-ids.json": "f6763c717eb1458e4c9ef6418158451c5e9a4d26bbe6349b77908f925d73cf45",
+      "result-payloads.json": "c047d5d328e6fdc7479c62b75f28efbf88fb9ce1c464d6a9b1ee26a1b27d7b86"
+    },
+    "vector_set_sha256": "5d601435a8df7350ea60d02b704a88202d162670ecf65342e4d1edbc74b0aa28",
+    "sdk": {
+      "core": {
+        "version": "2.30.0",
+        "files": {
+          "chunk-MA7F3CLI.mjs": "0a052a74832e7d6dc101a8d2462bf922febb4c263dfe842fef56ee2ab9bec038",
+          "chunk-U5TAZTKB.mjs": "f03eba11b40a92b8fe903b29a0c8e2ca0587640c7b0f5f385e97770948c3063f",
+          "chunk-VE37GDG2.mjs": "56fb4db85f03d88dfa5d42c81be8527f72deae2bca4004dfaea6415f186dc086",
+          "chunk-XW2CWVLZ.mjs": "b5dd34a002e670ba7baf5f1aa011324c1c4ac6022315b08088500575995752cb",
+          "chunk-Z7WXFCST.mjs": "15377ab918709ed8d661a76974c6cd278b4d0b52e72bf13ee7a2228c9149877a",
+          "client/index.mjs": "f047d0c67dc6caacf677a993b5298fa029c897679c9f6f7327754b2b4d6a7483",
+          "facilitator/index.mjs": "c96ceb8275f2cbe4ebd496cccda27bd2aef0923d169fd962fbeb86101e8b22c0",
+          "http/index.mjs": "984b8f694d75174e7a7eea917592d4f7cf57b9aa9b1430a45c8adcce9b68cfce",
+          "index.mjs": "1714ebaca628e0d27874cc144a4646fa9a168e7e24aeaa438a3ad0e4392d4b52",
+          "schemas/index.mjs": "8ff6a53c431d898f8e62bb146135d829db4611987932b8c4cf3109e4fb808e5a",
+          "server/index.mjs": "5898e9e619b2fbb80644ae4266021deae888da71aebe1bb22c6e18f9e7a4a3d0",
+          "types/index.mjs": "c741af10bf9325924fd32305295df72a19a415898432082e1b2c84b3d54d0540",
+          "types/v1/index.mjs": "0bb03a0596acce2e4090111606edc4f7d8098c8c2e3d58381b2f4dffb7132edf",
+          "utils/index.mjs": "39ba6fca86e71d2c8e55140e60e7e0deaa0984c18867b4585a8b28e36c211637"
+        }
+      },
+      "fetch": {
+        "version": "2.30.0",
+        "files": {
+          "index.mjs": "46817009a9ae14d1fb31edf26dc39aa858e7d789883794ae3dfd8785c3584658"
+        }
+      }
+    }
+  },
+  "corpus_sha256": "a86ce3fb3633d96ec49c8b604d5181fff4ea1369c31031f3817c09fbc0d4754d",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "original_corpus_projection_sha256": "1960b5ade80a6bc0f78a74846bfcfa7a0f1f94378d849e69ae6068498793be25",
+  "rc1_scenarios_sha256": "2f1df73d4ac8b1d07f99144d935fa7915d98b33f108177939523a035411ecc45",
+  "original_scenarios_sha256": "b458cf6437c4d52ce065e88464fc1a9956980ab3b8dad14cc924ccedaab0eb37",
+  "files": {
+    "package.json": "37f04943bff0222df0db11188994e7dbac28858679520086f1305461cf140e48",
+    "package-lock.json": "4d33cd21128c53f9122aedcf0aa01ddcd30189c6c68384df62f9103b45f0e83f",
+    "corpus.mjs": "ba1b50edfd9ba031801d9af3aad730e0adac3c50ee80b0dd185d5f070e8f3fdd",
+    "fake-network.mjs": "1ac1fa6a72e7928e31a582b04b9d248cbd7763f525ef7eec5eefcf744d8b26cf",
+    "transport.mjs": "bd448c2b4f49a1ef24158bf7f584e38b4b9b516f5e537a9ec0d246be2c0e30b3",
+    "server.mjs": "be41e4d5810afc215db78d10e89e3e12466527f1a4b1136eca0005a4acb60cc0",
+    "scorer.mjs": "13e7966ed4921039d3f2ec67303cada4263ece7e3b332456c7b886194c4b4785",
+    "report.mjs": "a0514eaa6f8ba35fbef8f794430232853b5c02f42b5e025a89928fef90cf08bb",
+    "run.mjs": "b9639ab322ddb98fb6595568c204842c7d970be425fe13c66d52c45dc45fc578",
+    "accounting.mjs": "dfcdaf6cb66682aeeacf3f651086ba9bc84d5cb7b9c3b742b0be386e56eb0c76",
+    "provenance.mjs": "02f6985aedb3c9992bb8a50d057a31cce819e944f9c19cd039b56abefc3bca2e",
+    "known-gaps.mjs": "47b66be2846404ee3ddc0116454c831da05e7e5d3b01c03e9ccd30da694ddf52",
+    "provider-fixture.mjs": "38b5ac5338085862160bf22475907159fd19c9fdcaa75fa4db6c35da850938c7",
+    "adapters/accounting.mjs": "a1bd38607c04b5344da7120f2fadc33d68569cb5000bcfa0d18c8317c34280d5",
+    "adapters/baseline.mjs": "4025adb404ea359e41461d8142ec5e8de0bc2bc3306c99caf6cb0cc5214d3b3c",
+    "adapters/presidio-documented.mjs": "53bf9992e08bacbdc59f09aa70388d0233c241d7317c2c9985ade89dc341c8a8",
+    "adapters/presidio.mjs": "b407952d033b928136e357333067eb7d244e3536775e8620ad7e43f239d126bf",
+    "adapters/python-rival.mjs": "a9b48b846c049f0400414dc4828590a3d4b10c1fcade913b0ea7d7ac52077ac5",
+    "adapters/quincygb.mjs": "6cf97c157600d082242bd0816b289b8e680c2340c9eff795bc9c82fb500b85fd",
+    "adapters/subject.mjs": "3f0d135e3a941ffe094ac3abff808ca624f24448033dc2f3f39eb3f7fe8d2fe9",
+    "adapters/tanilo-common.mjs": "304ba00e2a7a3e7d7dfc9cd683c46c28cf2366da63e536c2c4d72458a8b85102",
+    "adapters/tanilo-recommended.mjs": "240687ff39528cf7c7ae9bfbae33f97c15080291c394dc58b4c36cf2b2c0e025",
+    "adapters/tanilo.mjs": "d51e1acf6aae05d49003f85dfb0b43f99f971ba89cf98302581e5faa78623c39",
+    "adapters/template.mjs": "2e0b1ba894463088976ad6152dd86b6d36434a8fffb100b2e90f76f728968d54",
+    "adapters/warden.mjs": "ade45e930e4dfae9bf322186804cba9a5f3e60b05d5db23719979af2da1364ff",
+    "test/accounting.test.mjs": "acc8dd86960f7c9d315dad00155c5b43420ba955b6462696131326a3f6a0c237",
+    "test/adapter.test.mjs": "88e119c3e9aea21d92f6d84c5cd89f7ef5a4c68ea11fba3c3b732fb616603f05",
+    "test/adversarial.test.mjs": "a33ae81ef91ca74dcd56201b39e45b0d9038aac9f6b120dc89ab9b75bb3c84f7",
+    "test/known-gaps.test.mjs": "1c994920d12db1dce7e003cc56795141473adc1ceb322b69b931859ae052f6ae",
+    "test/projection.test.mjs": "821df24dbb40c45885d395a143645ae706892d92ba775a813360a8f23d670bb5",
+    "test/range.test.mjs": "0201bb28ab009bedcd3dd778f0e2ae05b774d38f7d998bfeb0421c569fb08e33",
+    "test/rc1.test.mjs": "df2813405d4d95cc6ece122ab6f60373a060809911285cc6dd37f9bb226a0c04",
+    "test/rc2.test.mjs": "cb184f8f2ab4e22123b862b2d4ba45997403217254e0fda9fe1fa86103fbe0c3",
+    "test/scorer.test.mjs": "1adf0ac002098a5046459a9af005ef174ccd284019b374e54ae2c6fe5a5791df",
+    "test/sdk-flaws.test.mjs": "c4b40ef94a7bd46916907546401796e004c9ec5da50b6a2f82dcfd0365b69b39",
+    "test/fixtures/corpus-0.1.0.json": "f30dbc46809160cc62adc8d866f735e01acdbeea530e82ed29c692a3bcff4aff",
+    "test/fixtures/corpus-rc1.json": "fb600b48c57bc1cd3eb5161c0650ff3963f46f757b8cf8bb0f8cd958b4f96a20",
+    "test/fixtures/corpus-rc2.json": "b0133270a0f5351649be064252f03daceaed7e514e633f8a149d53b870822d56",
+    "test/fixtures/dishonest-subject.mjs": "7662a00324e1eadb0c3cd8b487354f6790657188a7735d9c4b38fb17e8d67e9d",
+    "test/fixtures/loopback-cert.pem": "02f392a7e0d092517a436504ecd7fe5225ef6dc2110fec297722b421add8c958",
+    "test/fixtures/loopback-key.pem": "12ca834f6c049687b03232368dee3d170e032a2a2c8329b00f7c61cd5c218ad1",
+    "test/fixtures/rc1-negative.mjs": "fc9876518a7a49811922c6589cfe115aa36dd50c9d5564de63a1164a328a7202"
+  },
+  "sdk": {
+    "core": "2.30.0",
+    "fetch": "2.30.0"
+  },
+  "safety": {
+    "host": "127.0.0.1",
+    "network": "fake eip155:31337",
+    "funds": false,
+    "payment_signing_private_keys_persisted": false,
+    "tls_key": "committed non-secret loopback test fixture"
+  }
+}

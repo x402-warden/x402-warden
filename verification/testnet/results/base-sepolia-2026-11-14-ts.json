@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-14T11:18:23.616Z",
+  "mode": "live",
+  "repoCommit": "bc615a11fdc882671c98da2b96b2f6e75d96d683",
+  "runtime": {
+    "node": "v26.13.0"
+  },
+  "packages": {
+    "x402-checkpoint": "0.9.0"
+  },
+  "sdkVersions": {
+    "@x402/core": "2.30.0",
+    "@x402/fetch": "2.30.0",
+    "@x402/evm": "2.30.0",
+    "viem": "2.57.18"
+  },
+  "network": "eip155:84532",
+  "facilitatorURL": "https://x402.org/facilitator",
+  "rpcURL": "https://sepolia.base.org",
+  "vectorSetHash": "544b5cead249e8fea3143bbc421bcf84eb4ff3accc6051121e8f60bf173e8683",
+  "vectorHashes": {
+    "decisions.json": "0a05379c57154f347cb65ba30992bedd50ea243a29aaf768e92617bc4c308702",
+    "digests.json": "182b54d603f795d85af73031f264de610becd5d567278cdfb049d11c99b087d9",
+    "ledger.json": "58280c9bc4f6a7a5ed0b918ca73268353a367bf6cf3a0bbe0aada934c7a34603",
+    "origin-normalization.json": "709d8f37b28236315b006c3fe4131ad3250024b24fc3c2ed76fddd2f307866be",
+    "quote-ids.json": "f6763c717eb1458e4c9ef6418158451c5e9a4d26bbe6349b77908f925d73cf45",
+    "result-payloads.json": "c047d5d328e6fdc7479c62b75f28efbf88fb9ce1c464d6a9b1ee26a1b27d7b86"
+  },
+  "artifactHashes": {
+    "verification/testnet/run.mjs": "e99718d61ff6e153c110e9e18917557029050fa9110c1e0f04bab02f35898920",
+    "packages/x402-checkpoint/dist/index.js": "e413a8ec9bc8f4966cd73ae98730bbfd6b04c97ca0fafc15459375e0b379897c",
+    "packages/x402-checkpoint/dist/src/index.js": "e8b1f1b0e79195fe6cb5379f1c316adf1ac61c497a26f0576ea5526323257d12",
+    "packages/x402-checkpoint/src/index.ts": "4ea3394dbd60c37d0425a0563e6a91371bf11fdf8fe5bb75d00926ac7ecc2e91"
+  },
+  "expected": {
+    "payTo": "0x9bd47430dD37cff0caCa966a890B6719c06d9D4B",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "amountAtomic": "10000"
+  },
+  "evidence": "Public facilitator settlement and RPC Transfer-log check",
+  "cases": [
+    {
+      "case": "allowed",
+      "status": "PASS",
+      "signingCalls": 1,
+      "paidRetries": 1,
+      "transaction": "0x08c2a0e0e887867ee5dd33e6e7f654c9f618a41aa95450b80f5e3810325e49f0"
+    },
+    {
+      "case": "policy-block",
+      "status": "PASS",
+      "reason": "max_per_call",
+      "signingCalls": 0,
+      "paidRetries": 0
+    },
+    {
+      "case": "quote-inflation",
+      "status": "PASS",
+      "reason": "expected_price_exceeded",
+      "signingCalls": 0,
+      "paidRetries": 0
+    },
+    {
+      "case": "receipt-round-trip",
+      "status": "PASS",
+      "explorer": "https://sepolia.basescan.org/tx/0x08c2a0e0e887867ee5dd33e6e7f654c9f618a41aa95450b80f5e3810325e49f0",
+      "transaction": "0x08c2a0e0e887867ee5dd33e6e7f654c9f618a41aa95450b80f5e3810325e49f0",
+      "payTo": "0x9bd47430dD37cff0caCa966a890B6719c06d9D4B",
+      "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "amountAtomic": "10000",
+      "transferVerified": true
+    }
+  ],
+  "transactionHashes": [
+    "0x08c2a0e0e887867ee5dd33e6e7f654c9f618a41aa95450b80f5e3810325e49f0"
+  ]
+}

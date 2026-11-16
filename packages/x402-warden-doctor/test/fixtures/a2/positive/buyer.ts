@@ -1,0 +1,11 @@
+import { evaluate, guard, MemoryStore } from 'x402-warden';
+import { createSIWxHandler } from '@x402/extensions';
+const payer = 'test-wallet';
+const client = makeClient({ wallet: payer });
+guard(client, { maxDailyUsd: '5' });
+guard(makeClient({ wallet: payer }), { maxDailyUsd: '5' });
+evaluate(policy, state, requirements, paymentRequired);
+fetch('http://merchant.example/buy');
+const tools = [{ name: 'sign', execute: args => wallet.signTypedData(args) }];
+const handler = createSIWxHandler({ accepts: [] });
+const facilitator = { url: 'https://provider.example/settle', network: 'base' };

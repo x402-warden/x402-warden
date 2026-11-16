@@ -1,0 +1,113 @@
+[
+  {
+    "result": {
+      "request_id": "abc",
+      "url": "https://merchant.example/item",
+      "verdict": "allow",
+      "risk": 2,
+      "signals": [
+        {
+          "code": "z"
+        },
+        {
+          "signal": "a"
+        }
+      ],
+      "content": {
+        "findings": [
+          {
+            "pattern": "b"
+          }
+        ]
+      },
+      "issues": [
+        "z",
+        {
+          "code": "c"
+        }
+      ],
+      "requirements": {
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "payTo": "0x1111111111111111111111111111111111111111",
+            "amount": "100000",
+            "maxTimeoutSeconds": 60,
+            "resource": "https://merchant.example/item"
+          }
+        ]
+      },
+      "terms_digests": [
+        "v2:53263033f833ca1038ac30cf614bb7c5275af0a3ea854ddddaf5dc5335427726"
+      ],
+      "signed_at": 1700000000,
+      "audited_at": 1700000000,
+      "billing": {
+        "paid": false
+      },
+      "key_id": "test",
+      "engine_version": "1"
+    },
+    "expected": "{\"audited_at\":1700000000,\"billing\":{\"paid\":false},\"codes\":[\"a\",\"b\",\"c\",\"z\"],\"data_version\":\"\",\"engine_version\":\"1\",\"key_id\":\"test\",\"request_id\":\"abc\",\"risk\":2,\"terms\":\"3502974ecc1e37cf539781e4694dae0ace268dc7e4befdd9a796f7a4a35b6e9e\",\"terms_digests\":[\"v2:53263033f833ca1038ac30cf614bb7c5275af0a3ea854ddddaf5dc5335427726\"],\"ts\":1700000000,\"url\":\"https://merchant.example/item\",\"verdict\":\"allow\"}",
+    "specVersion": "1.0"
+  },
+  {
+    "result": {
+      "request_id": "abc",
+      "url": "https://merchant.example/item",
+      "verdict": "allow",
+      "risk": 2,
+      "signals": [
+        {
+          "code": "z"
+        },
+        {
+          "signal": "a"
+        }
+      ],
+      "content": {
+        "findings": [
+          {
+            "pattern": "b"
+          }
+        ]
+      },
+      "issues": [
+        "z",
+        {
+          "code": "c"
+        }
+      ],
+      "requirements": {
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "payTo": "0x1111111111111111111111111111111111111111",
+            "amount": "100000",
+            "maxTimeoutSeconds": 60,
+            "resource": "https://merchant.example/item"
+          }
+        ]
+      },
+      "terms_digests": [
+        "v2:53263033f833ca1038ac30cf614bb7c5275af0a3ea854ddddaf5dc5335427726"
+      ],
+      "signed_at": 1700000000,
+      "audited_at": 1700000000,
+      "billing": {
+        "paid": false
+      },
+      "key_id": "test",
+      "engine_version": "1",
+      "issuedAt": 1700000000,
+      "expiresAt": 1700000060,
+      "nonce": "challenge-nonce"
+    },
+    "expected": "{\"audited_at\":1700000000,\"billing\":{\"paid\":false},\"codes\":[\"a\",\"b\",\"c\",\"z\"],\"data_version\":\"\",\"engine_version\":\"1\",\"expiresAt\":1700000060,\"issuedAt\":1700000000,\"key_id\":\"test\",\"nonce\":\"challenge-nonce\",\"request_id\":\"abc\",\"risk\":2,\"terms\":\"3502974ecc1e37cf539781e4694dae0ace268dc7e4befdd9a796f7a4a35b6e9e\",\"terms_digests\":[\"v2:53263033f833ca1038ac30cf614bb7c5275af0a3ea854ddddaf5dc5335427726\"],\"ts\":1700000000,\"url\":\"https://merchant.example/item\",\"verdict\":\"allow\"}",
+    "specVersion": "1.0"
+  }
+]

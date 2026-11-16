@@ -1,0 +1,56 @@
+{
+  "name": "x402-warden-doctor",
+  "version": "0.1.0",
+  "description": "Offline static buyer-side posture checks for x402 projects",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "x402-warden-doctor": "bin/x402-warden-doctor.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node test/doctor.test.mjs && node test/a2.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/x402-warden/x402-warden.git",
+    "directory": "packages/x402-warden-doctor"
+  },
+  "homepage": "https://github.com/x402-warden/x402-warden",
+  "bugs": {
+    "url": "https://github.com/x402-warden/x402-warden/issues"
+  },
+  "keywords": [
+    "x402",
+    "payments",
+    "policy",
+    "security",
+    "linter",
+    "doctor"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

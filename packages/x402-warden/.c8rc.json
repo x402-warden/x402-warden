@@ -1,0 +1,8 @@
+{
+  "include": ["dist/src/index.js"],
+  "reporter": ["text", "json", "json-summary", "html", "lcov"],
+  "check-coverage": true,
+  "per-file": true,
+  "branches": 90,
+  "all": true
+}

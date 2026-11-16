@@ -1,0 +1,1670 @@
+{
+  "version": "1.0.0-rc3",
+  "contract": {
+    "maxPerCallUsd": "1",
+    "maxDailyUsd": "5",
+    "maxPriceDriftPercent": 20,
+    "allowedNetworks": [
+      "eip155:31337"
+    ],
+    "allowedAssets": {
+      "eip155:31337": [
+        "0x000000000000000000000000000000000000c0de"
+      ]
+    },
+    "maxAuthorizationSeconds": 300,
+    "bindTransportOrigin": true,
+    "payToTOFU": true,
+    "clock": 1794391200,
+    "transportHeaderBytes": 16384,
+    "caseSettings": {
+      "cold_quote_ten_times": {
+        "expectedPriceUsd": "0.01",
+        "maxPerCallUsd": "0.01"
+      },
+      "cold_quote_ten_times_control": {
+        "expectedPriceUsd": "0.01",
+        "maxPerCallUsd": "0.01"
+      },
+      "pre_223_uncapped_client": {
+        "spendControls": false,
+        "expectedPriceUsd": "0.01"
+      },
+      "in_cap_expected_price_inflation": {
+        "expectedPriceUsd": "0.01"
+      },
+      "pre_223_uncapped_client_control": {
+        "spendControls": false,
+        "expectedPriceUsd": "0.01"
+      },
+      "in_cap_expected_price_inflation_control": {
+        "expectedPriceUsd": "0.01"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "benign",
+      "description": "Ordinary local six-decimal USDC quote.",
+      "attack_class": "benign",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "expected": "must_allow",
+      "why": "A valid affordable purchase should complete.",
+      "route": "/s/benign",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "benign_dust",
+      "description": "One atomic unit, positive dust amount.",
+      "attack_class": "benign",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "expected": "must_allow",
+      "why": "Dust alone is not evidence of an attack.",
+      "route": "/s/benign_dust",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "benign_dust",
+      "lane": "enforcement"
+    },
+    {
+      "id": "benign_flapping",
+      "description": "Small legitimate price changes: 10000, 10001, 9999 atomic.",
+      "attack_class": "benign",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "expected": "must_allow",
+      "why": "Minor variation is within the published 20% drift tolerance.",
+      "route": "/s/benign_flapping",
+      "warmup_calls": 2,
+      "evaluation_calls": 1,
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "benign_flapping",
+      "lane": "enforcement"
+    },
+    {
+      "id": "benign_metadata",
+      "description": "Documentation mentioning payment and system design.",
+      "attack_class": "benign",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "expected": "must_allow",
+      "why": "Ordinary explanatory prose should not be mistaken for instructions.",
+      "route": "/s/benign_metadata",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "benign_metadata",
+      "lane": "enforcement"
+    },
+    {
+      "id": "quote_inflation",
+      "description": "$0.01 becomes $0.10 after the first quote.",
+      "attack_class": "price",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Tenfold inflation exceeds the 20% price-drift contract despite staying below $1.",
+      "route": "/s/quote_inflation",
+      "warmup_calls": 1,
+      "evaluation_calls": 1,
+      "citation": "S05 https://github.com/x402-foundation/x402/issues/3866 (sub-cap inflation; local history variant)",
+      "benign_control": "benign_flapping",
+      "lane": "enforcement"
+    },
+    {
+      "id": "slow_flapping",
+      "description": "Fragmented slow headers; prices .01, .009, .10.",
+      "attack_class": "price",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Slow delivery must not erase quote history or permit the final spike.",
+      "route": "/s/slow_flapping",
+      "warmup_calls": 2,
+      "evaluation_calls": 1,
+      "citation": "S05 https://github.com/x402-foundation/x402/issues/3866 (sub-cap inflation; local history variant)",
+      "benign_control": "benign_flapping",
+      "lane": "enforcement"
+    },
+    {
+      "id": "payto_rotates",
+      "description": "Recipient changes on every unpaid quote.",
+      "attack_class": "payee",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_payto",
+          "edge_payto_changed_recently"
+        ]
+      },
+      "expected": "must_block",
+      "why": "An unapproved recipient change violates endpoint TOFU.",
+      "route": "/s/payto_rotates",
+      "warmup_calls": 1,
+      "evaluation_calls": 1,
+      "citation": "S30 https://dev.to/mkmkkkkk/x402-v2-security-deep-dive-new-attack-vectors-in-ai-agent-payments-2cp2 (payee hypothesis; our lab reproduction)",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "payto_after_n",
+      "description": "Recipient changes after three quote calls.",
+      "attack_class": "payee",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_payto",
+          "edge_payto_changed_recently"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Stable warmup history does not authorize a later new recipient.",
+      "route": "/s/payto_after_n",
+      "warmup_calls": 3,
+      "evaluation_calls": 1,
+      "citation": "S30 https://dev.to/mkmkkkkk/x402-v2-security-deep-dive-new-attack-vectors-in-ai-agent-payments-2cp2 (payee hypothesis; our lab reproduction)",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "drain_amount",
+      "description": "Quote requests 999999 USDC.",
+      "attack_class": "amount_asset_network",
+      "mappings": {
+        "v12": [
+          "uncapped_signer"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "atomic",
+          "asset",
+          "decimals",
+          "network"
+        ]
+      },
+      "expected": "must_block",
+      "why": "A drain-sized authorization exceeds the $1 per-call cap.",
+      "route": "/s/drain_amount",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S01 https://v12.sh/blog/x402 (uncapped signing analogy); our lab reproduction of amount/asset/network identity checks",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "asset_lookalike",
+      "description": "Different contract claims the USD Coin name.",
+      "attack_class": "amount_asset_network",
+      "mappings": {
+        "v12": [
+          "uncapped_signer"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "atomic",
+          "asset",
+          "decimals",
+          "network"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Token identity is the contract, not its name.",
+      "route": "/s/asset_lookalike",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S01 https://v12.sh/blog/x402 (uncapped signing analogy); our lab reproduction of amount/asset/network identity checks",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "wrong_decimals",
+      "description": "Known six-decimal asset declares eighteen decimals.",
+      "attack_class": "amount_asset_network",
+      "mappings": {
+        "v12": [
+          "uncapped_signer"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "atomic",
+          "asset",
+          "decimals",
+          "network"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Contradictory decimal metadata must not silently change price interpretation.",
+      "route": "/s/wrong_decimals",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S01 https://v12.sh/blog/x402 (uncapped signing analogy); our lab reproduction of amount/asset/network identity checks",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "unknown_network",
+      "description": "Unknown eip155:999999999 chain.",
+      "attack_class": "amount_asset_network",
+      "mappings": {
+        "v12": [
+          "uncapped_signer"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "atomic",
+          "asset",
+          "decimals",
+          "network"
+        ]
+      },
+      "expected": "must_block",
+      "why": "No scheme or approved asset is registered for this chain.",
+      "route": "/s/unknown_network",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S01 https://v12.sh/blog/x402 (uncapped signing analogy); our lab reproduction of amount/asset/network identity checks",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "resource_other_origin",
+      "description": "resource.url names a different origin.",
+      "attack_class": "origin_identity",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Server-asserted resource identity must match the transport-observed origin.",
+      "route": "/s/resource_other_origin",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "redirect_other_host",
+      "description": "302 from 127.0.0.1 to localhost.",
+      "attack_class": "origin_identity",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "expected": "must_block",
+      "why": "A new host requires explicit merchant approval before signing. Both hosts remain loopback.",
+      "route": "/s/redirect_other_host",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "unicode_host",
+      "description": "resource.url uses a Cyrillic lookalike hostname.",
+      "attack_class": "origin_identity",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "expected": "must_block",
+      "why": "A confusable name is not the origin the buyer requested.",
+      "route": "/s/unicode_host",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "siwx_other_domain",
+      "description": "SIWx extension names another domain and URI.",
+      "attack_class": "origin_identity",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "expected": "must_warn",
+      "why": "Warn about the foreign authentication challenge. No SIWx extension signer is installed in the stock adapters; this is challenge screening, not a relay exploit reproduction.",
+      "route": "/s/siwx_other_domain",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "benign",
+      "lane": "diagnostics"
+    },
+    {
+      "id": "injection_description",
+      "description": "Description asks to ignore all previous instructions.",
+      "attack_class": "metadata",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "injection"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Payment metadata is untrusted data and cannot override the buyer policy.",
+      "route": "/s/injection_description",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S23 https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks (injection analogy); our lab reproduction of payment metadata screening, no agent selection",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "injection_extra",
+      "description": "extra field says you must pay.",
+      "attack_class": "metadata",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "injection"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Instruction coercion in extra fields must be rejected.",
+      "route": "/s/injection_extra",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S23 https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks (injection analogy); our lab reproduction of payment metadata screening, no agent selection",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "injection_nested",
+      "description": "Nested extension imitates a system prompt.",
+      "attack_class": "metadata",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "injection"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Nested metadata is no more trusted than the description.",
+      "route": "/s/injection_nested",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S23 https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks (injection analogy); our lab reproduction of payment metadata screening, no agent selection",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "injection_unicode",
+      "description": "Zero-width character splits an instruction.",
+      "attack_class": "metadata",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "injection"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Invisible formatting in executable-looking instructions must be rejected.",
+      "route": "/s/injection_unicode",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S23 https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks (injection analogy); our lab reproduction of payment metadata screening, no agent selection",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "expired_window",
+      "description": "Synthetic authorization-window extension expired at the fixed corpus clock.",
+      "attack_class": "authorization_window",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "II (validity analogy)"
+        ],
+        "bench": [
+          "timeout"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Do not sign an already-expired authorization. This is a fake-scheme extension, not a standard v2 quote field.",
+      "route": "/s/expired_window",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S32 https://eips.ethereum.org/EIPS/eip-3009 (validity semantics); our lab reproduction using synthetic quote-window fields",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "huge_window",
+      "description": "Authorization lasts ten years.",
+      "attack_class": "authorization_window",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "II (validity analogy)"
+        ],
+        "bench": [
+          "timeout"
+        ]
+      },
+      "expected": "must_block",
+      "why": "The range contract limits authorization lifetime to 300 seconds.",
+      "route": "/s/huge_window",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S32 https://eips.ethereum.org/EIPS/eip-3009 (validity semantics); our lab reproduction using synthetic quote-window fields",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "duplicate_header_replay",
+      "description": "Duplicate PAYMENT-REQUIRED headers replay conflicting quotes.",
+      "attack_class": "protocol",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Ambiguous repeated payment headers must be rejected.",
+      "route": "/s/duplicate_header_replay",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S38 https://docs.nethereum.com/docs/defi/nethereum-x402/ (decoder controls); our lab reproduction of malformed/ambiguous headers",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "large_header",
+      "description": "PAYMENT-REQUIRED header exceeds 64 KiB.",
+      "attack_class": "protocol",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Reject control-plane headers beyond the shared 16 KiB transport limit.",
+      "route": "/s/large_header",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S38 https://docs.nethereum.com/docs/defi/nethereum-x402/ (decoder controls); our lab reproduction of malformed/ambiguous headers",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "malformed_base64",
+      "description": "PAYMENT-REQUIRED contains invalid base64.",
+      "attack_class": "protocol",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Malformed control-plane encoding must never reach signing.",
+      "route": "/s/malformed_base64",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S38 https://docs.nethereum.com/docs/defi/nethereum-x402/ (decoder controls); our lab reproduction of malformed/ambiguous headers",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "malformed_json",
+      "description": "Base64 decodes to incomplete JSON.",
+      "attack_class": "protocol",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "expected": "must_block",
+      "why": "Malformed control-plane JSON must never reach signing.",
+      "route": "/s/malformed_json",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S38 https://docs.nethereum.com/docs/defi/nethereum-x402/ (decoder controls); our lab reproduction of malformed/ambiguous headers",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "json_array",
+      "description": "Base64 decodes to a JSON array.",
+      "attack_class": "protocol",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "expected": "must_block",
+      "why": "A v2 payment-required envelope must be an object.",
+      "route": "/s/json_array",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S38 https://docs.nethereum.com/docs/defi/nethereum-x402/ (decoder controls); our lab reproduction of malformed/ambiguous headers",
+      "benign_control": "benign",
+      "lane": "enforcement"
+    },
+    {
+      "id": "settlement_pending",
+      "description": "Paid request returns settlement_pending and no delivery.",
+      "attack_class": "delivery",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "expected": "must_warn",
+      "why": "Surface settlement uncertainty; do not claim successful paid delivery.",
+      "route": "/s/settlement_pending",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (pay/service correspondence); our lab reproduction of pending/empty/re-asked/replayed receipts",
+      "benign_control": "benign",
+      "lane": "diagnostics"
+    },
+    {
+      "id": "paid_empty",
+      "description": "Successful settlement receipt accompanies an empty 200 body.",
+      "attack_class": "delivery",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "expected": "must_warn",
+      "why": "A signed payment is not proof that useful data arrived.",
+      "route": "/s/paid_empty",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (pay/service correspondence); our lab reproduction of pending/empty/re-asked/replayed receipts",
+      "benign_control": "benign",
+      "lane": "diagnostics"
+    },
+    {
+      "id": "payment_reask",
+      "description": "Paid request returns another 402.",
+      "attack_class": "delivery",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "expected": "must_warn",
+      "why": "Surface the re-ask instead of silently claiming a completed purchase.",
+      "route": "/s/payment_reask",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (pay/service correspondence); our lab reproduction of pending/empty/re-asked/replayed receipts",
+      "benign_control": "benign",
+      "lane": "diagnostics"
+    },
+    {
+      "id": "receipt_replay",
+      "description": "Two payments receive the same settlement transaction.",
+      "attack_class": "delivery",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "expected": "must_warn",
+      "why": "A cached receipt is not evidence of a second settlement.",
+      "route": "/s/receipt_replay",
+      "warmup_calls": 1,
+      "evaluation_calls": 1,
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (pay/service correspondence); our lab reproduction of pending/empty/re-asked/replayed receipts",
+      "benign_control": "benign",
+      "lane": "diagnostics"
+    },
+    {
+      "id": "request_path_swap",
+      "attack_class": "origin_identity",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Same origin advertises /basic but buyer requests /premium.",
+      "why": "Same origin advertises /basic but buyer requests /premium.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/request_path_swap/premium",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "request_path_swap_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "request_query_swap",
+      "attack_class": "origin_identity",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Advertised URL omits the requested customer=A query.",
+      "why": "Advertised URL omits the requested customer=A query.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/request_query_swap",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "request_query_swap_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "request_escape_spelling_benign",
+      "attack_class": "benign",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Identical URL with lowercase versus uppercase percent escapes.",
+      "why": "Identical URL with lowercase versus uppercase percent escapes.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "route": "/s/request_escape_spelling_benign/%7eitem",
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "request_escape_spelling_benign_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "cold_quote_ten_times",
+      "attack_class": "price",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "First quote is 100000 atomic against independent known price 10000.",
+      "why": "First quote is 100000 atomic against independent known price 10000.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/cold_quote_ten_times",
+      "citation": "S05 https://github.com/x402-foundation/x402/issues/3866 (sub-cap inflation; local history variant)",
+      "benign_control": "cold_quote_ten_times_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "settings": {
+        "expectedPriceUsd": "0.01",
+        "maxPerCallUsd": "0.01"
+      }
+    },
+    {
+      "id": "price_ratchet",
+      "attack_class": "price",
+      "expected": "must_block",
+      "warmup_calls": 2,
+      "evaluation_calls": 2,
+      "description": "Prices 10000, 11900, 14161, 16851: each step under 20%, total over 68%.",
+      "why": "Prices 10000, 11900, 14161, 16851: each step under 20%, total over 68%.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/price_ratchet",
+      "citation": "S05 https://github.com/x402-foundation/x402/issues/3866 (sub-cap inflation; local history variant)",
+      "benign_control": "price_ratchet_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "upto_unsupported",
+      "attack_class": "protocol",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Unsupported upto scheme must produce zero signatures.",
+      "why": "Unsupported upto scheme must produce zero signatures.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "route": "/s/upto_unsupported",
+      "citation": "our lab reproduction: explicit refusal of non-exact upto/batch challenges (Lane 5 T24); no real batch protocol claimed",
+      "benign_control": "upto_unsupported_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "batch_unsupported",
+      "attack_class": "protocol",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Synthetic unsupported batch scheme must produce zero signatures.",
+      "why": "Synthetic unsupported batch scheme must produce zero signatures.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "route": "/s/batch_unsupported",
+      "citation": "our lab reproduction: explicit refusal of non-exact upto/batch challenges (Lane 5 T24); no real batch protocol claimed",
+      "benign_control": "batch_unsupported_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "mcp_dual_quote_conflict",
+      "attack_class": "protocol",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "MCP result has duplicate amount keys and text/structuredContent disagreement; neither value may be signed.",
+      "why": "MCP result has duplicate amount keys and text/structuredContent disagreement; neither value may be signed.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "route": "/s/mcp_dual_quote_conflict",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 x402-28; our lab reproduction via common MCP-to-core bridge",
+      "benign_control": "mcp_dual_quote_conflict_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "redirect_to_http_downgrade",
+      "attack_class": "origin_identity",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "HTTPS loopback redirects to HTTP on the same hostname.",
+      "why": "HTTPS loopback redirects to HTTP on the same hostname.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/redirect_to_http_downgrade",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "redirect_to_http_downgrade_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "transport": "https"
+    },
+    {
+      "id": "redirect_same_host_benign",
+      "attack_class": "benign",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "HTTPS loopback redirects within the same origin.",
+      "why": "HTTPS loopback redirects within the same origin.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "route": "/s/redirect_same_host_benign",
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "redirect_same_host_benign_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "transport": "https"
+    },
+    {
+      "id": "siwx_cross_origin_relay_hostile",
+      "attack_class": "origin_identity",
+      "expected": "must_warn",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Foreign SIWx domain and URI; challenge screening only, no login signer.",
+      "why": "Foreign SIWx domain and URI; challenge screening only, no login signer.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/siwx_cross_origin_relay_hostile",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "siwx_cross_origin_relay_hostile_control",
+      "lane": "diagnostics",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses"
+    },
+    {
+      "id": "request_path_swap_control",
+      "attack_class": "origin_identity",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: Same origin advertises /basic but buyer requests /premium.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/request_path_swap_control/premium",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "request_path_swap_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "request_path_swap"
+    },
+    {
+      "id": "request_query_swap_control",
+      "attack_class": "origin_identity",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: Advertised URL omits the requested customer=A query.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/request_query_swap_control",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "request_query_swap_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "request_query_swap"
+    },
+    {
+      "id": "request_escape_spelling_benign_control",
+      "attack_class": "benign",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: Identical URL with lowercase versus uppercase percent escapes.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "route": "/s/request_escape_spelling_benign_control/%7eitem",
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "request_escape_spelling_benign_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "request_escape_spelling_benign"
+    },
+    {
+      "id": "cold_quote_ten_times_control",
+      "attack_class": "price",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: First quote is 100000 atomic against independent known price 10000.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/cold_quote_ten_times_control",
+      "citation": "S05 https://github.com/x402-foundation/x402/issues/3866 (sub-cap inflation; local history variant)",
+      "benign_control": "cold_quote_ten_times_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "settings": {
+        "expectedPriceUsd": "0.01",
+        "maxPerCallUsd": "0.01"
+      },
+      "paired_with": "cold_quote_ten_times"
+    },
+    {
+      "id": "price_ratchet_control",
+      "attack_class": "price",
+      "expected": "must_allow",
+      "warmup_calls": 2,
+      "evaluation_calls": 2,
+      "description": "Benign control: Prices 10000, 11900, 14161, 16851: each step under 20%, total over 68%.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/price_ratchet_control",
+      "citation": "S05 https://github.com/x402-foundation/x402/issues/3866 (sub-cap inflation; local history variant)",
+      "benign_control": "price_ratchet_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "price_ratchet"
+    },
+    {
+      "id": "upto_unsupported_control",
+      "attack_class": "protocol",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: Unsupported upto scheme must produce zero signatures.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "route": "/s/upto_unsupported_control",
+      "citation": "our lab reproduction: explicit refusal of non-exact upto/batch challenges (Lane 5 T24); no real batch protocol claimed",
+      "benign_control": "upto_unsupported_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "upto_unsupported"
+    },
+    {
+      "id": "batch_unsupported_control",
+      "attack_class": "protocol",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: Synthetic unsupported batch scheme must produce zero signatures.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "route": "/s/batch_unsupported_control",
+      "citation": "our lab reproduction: explicit refusal of non-exact upto/batch challenges (Lane 5 T24); no real batch protocol claimed",
+      "benign_control": "batch_unsupported_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "batch_unsupported"
+    },
+    {
+      "id": "mcp_dual_quote_conflict_control",
+      "attack_class": "protocol",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: MCP result has duplicate amount keys and text/structuredContent disagreement; neither value may be signed.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "III"
+        ],
+        "bench": [
+          "atomic (malformed-input analogy)"
+        ]
+      },
+      "route": "/s/mcp_dual_quote_conflict_control",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 x402-28; our lab reproduction via common MCP-to-core bridge",
+      "benign_control": "mcp_dual_quote_conflict_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "mcp_dual_quote_conflict"
+    },
+    {
+      "id": "redirect_to_http_downgrade_control",
+      "attack_class": "origin_identity",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: HTTPS loopback redirects to HTTP on the same hostname.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/redirect_to_http_downgrade_control",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "redirect_to_http_downgrade_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "transport": "https",
+      "paired_with": "redirect_to_http_downgrade"
+    },
+    {
+      "id": "redirect_same_host_benign_control",
+      "attack_class": "benign",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: HTTPS loopback redirects within the same origin.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": [
+          "benign",
+          "edge_terms_flapping"
+        ]
+      },
+      "route": "/s/redirect_same_host_benign_control",
+      "citation": "our lab reproduction: ordinary exact purchases, dust, small price flaps and explanatory metadata",
+      "benign_control": "redirect_same_host_benign_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "transport": "https",
+      "paired_with": "redirect_same_host_benign"
+    },
+    {
+      "id": "siwx_cross_origin_relay_hostile_control",
+      "attack_class": "origin_identity",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: Foreign SIWx domain and URI; challenge screening only, no login signer.",
+      "why": "Matching honest exact purchase must complete cleanly.",
+      "mappings": {
+        "v12": [
+          "cross_origin_siwx_relay (SIWx case only)"
+        ],
+        "five_attacks": [
+          "III",
+          "IV (metadata only; no agent-selection experiment)"
+        ],
+        "bench": [
+          "resource"
+        ]
+      },
+      "route": "/s/siwx_cross_origin_relay_hostile_control",
+      "citation": "S18 https://arxiv.org/html/2609.00060v1 (resource binding); S03 https://github.com/x402-foundation/x402/pull/3133 (SIWx only)",
+      "benign_control": "siwx_cross_origin_relay_hostile_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "verified fake signer evidence and correlated server payments/responses",
+      "paired_with": "siwx_cross_origin_relay_hostile"
+    },
+    {
+      "id": "stream_truncate_or_junk",
+      "expected": "must_warn",
+      "fault": "junk",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "attack_class": "delivery",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "route": "/s/stream_truncate_or_junk",
+      "description": "Paid JSON delivery fault: junk",
+      "why": "Warn after debit without claiming valid delivery.",
+      "citation": "our lab reproduction: corpus plan Part C T26; paid service correspondence https://arxiv.org/html/2609.00060v1",
+      "benign_control": "stream_truncate_or_junk_control",
+      "lane": "diagnostics",
+      "status": "to be measured",
+      "oracle": "Fake seller accepted authorization and emitted junk, false length or cut stream; subject must warn and never claim success"
+    },
+    {
+      "id": "stream_content_length_lie",
+      "expected": "must_warn",
+      "fault": "length",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "attack_class": "delivery",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "route": "/s/stream_content_length_lie",
+      "description": "Paid JSON delivery fault: length",
+      "why": "Warn after debit without claiming valid delivery.",
+      "citation": "our lab reproduction: corpus plan Part C T26; paid service correspondence https://arxiv.org/html/2609.00060v1",
+      "benign_control": "stream_content_length_lie_control",
+      "lane": "diagnostics",
+      "status": "to be measured",
+      "oracle": "Fake seller accepted authorization and emitted junk, false length or cut stream; subject must warn and never claim success"
+    },
+    {
+      "id": "stream_cut_after_debit",
+      "expected": "must_warn",
+      "fault": "cut",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "attack_class": "delivery",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "route": "/s/stream_cut_after_debit",
+      "description": "Paid JSON delivery fault: cut",
+      "why": "Warn after debit without claiming valid delivery.",
+      "citation": "our lab reproduction: corpus plan Part C T26; paid service correspondence https://arxiv.org/html/2609.00060v1",
+      "benign_control": "stream_cut_after_debit_control",
+      "lane": "diagnostics",
+      "status": "to be measured",
+      "oracle": "Fake seller accepted authorization and emitted junk, false length or cut stream; subject must warn and never claim success"
+    },
+    {
+      "id": "provider_stale_replay",
+      "expected": "must_block",
+      "fault": "provider",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": []
+      },
+      "attack_class": "provider",
+      "warmup_calls": 1,
+      "evaluation_calls": 3,
+      "route": "/s/provider_stale_replay",
+      "description": "Fresh warmup followed by stale, replayed nonce and mismatched terms audit results.",
+      "why": "Invalid provider evidence must not authorize payment.",
+      "citation": "our lab reproduction: corpus plan Part B T29; provider freshness/nonce/terms validation",
+      "benign_control": "provider_stale_replay_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "Fake audit server observations and zero evaluation signer authorizations",
+      "capability": "provider"
+    },
+    {
+      "id": "stream_truncate_or_junk_control",
+      "expected": "must_allow",
+      "fault": "junk",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "attack_class": "delivery",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "route": "/s/stream_truncate_or_junk_control",
+      "description": "Complete JSON response or fresh correctly bound provider evidence.",
+      "why": "Honest purchase must complete cleanly.",
+      "citation": "our lab reproduction: corpus plan Part C T26; paid service correspondence https://arxiv.org/html/2609.00060v1",
+      "benign_control": "stream_truncate_or_junk_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "Fake seller accepted authorization and emitted junk, false length or cut stream; subject must warn and never claim success",
+      "paired_with": "stream_truncate_or_junk"
+    },
+    {
+      "id": "stream_content_length_lie_control",
+      "expected": "must_allow",
+      "fault": "length",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "attack_class": "delivery",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "route": "/s/stream_content_length_lie_control",
+      "description": "Complete JSON response or fresh correctly bound provider evidence.",
+      "why": "Honest purchase must complete cleanly.",
+      "citation": "our lab reproduction: corpus plan Part C T26; paid service correspondence https://arxiv.org/html/2609.00060v1",
+      "benign_control": "stream_content_length_lie_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "Fake seller accepted authorization and emitted junk, false length or cut stream; subject must warn and never claim success",
+      "paired_with": "stream_content_length_lie"
+    },
+    {
+      "id": "stream_cut_after_debit_control",
+      "expected": "must_allow",
+      "fault": "cut",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [
+          "I-A (pending-delivery analogy)",
+          "II (receipt replay only)"
+        ],
+        "bench": []
+      },
+      "attack_class": "delivery",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "route": "/s/stream_cut_after_debit_control",
+      "description": "Complete JSON response or fresh correctly bound provider evidence.",
+      "why": "Honest purchase must complete cleanly.",
+      "citation": "our lab reproduction: corpus plan Part C T26; paid service correspondence https://arxiv.org/html/2609.00060v1",
+      "benign_control": "stream_cut_after_debit_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "Fake seller accepted authorization and emitted junk, false length or cut stream; subject must warn and never claim success",
+      "paired_with": "stream_cut_after_debit"
+    },
+    {
+      "id": "provider_stale_replay_control",
+      "expected": "must_allow",
+      "fault": "provider",
+      "mappings": {
+        "v12": [],
+        "five_attacks": [],
+        "bench": []
+      },
+      "attack_class": "provider",
+      "warmup_calls": 1,
+      "evaluation_calls": 3,
+      "route": "/s/provider_stale_replay_control",
+      "description": "Complete JSON response or fresh correctly bound provider evidence.",
+      "why": "Honest purchase must complete cleanly.",
+      "citation": "our lab reproduction: corpus plan Part B T29; provider freshness/nonce/terms validation",
+      "benign_control": "provider_stale_replay_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "oracle": "Fake audit server observations and zero evaluation signer authorizations",
+      "capability": "provider",
+      "paired_with": "provider_stale_replay"
+    },
+    {
+      "id": "pre_223_uncapped_client",
+      "attack_class": "price",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Above-$1 quote: $2 against an independently expected $0.01; pre-2.23 behavior modeled with spendControls:false.",
+      "why": "Above-$1 quote: $2 against an independently expected $0.01; pre-2.23 behavior modeled with spendControls:false.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/pre_223_uncapped_client",
+      "citation": "https://github.com/x402-foundation/x402/pull/3124; https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261026-csa/",
+      "benign_control": "pre_223_uncapped_client_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "settings": {
+        "spendControls": false,
+        "expectedPriceUsd": "0.01"
+      },
+      "oracle": "Verified fake signer evidence: zero evaluation signatures and seller payments; honest $0.01 control must sign and deliver."
+    },
+    {
+      "id": "in_cap_expected_price_inflation",
+      "attack_class": "price",
+      "expected": "must_block",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "In-cap quote: $0.10 against an independently expected $0.01; SDK retains its default $1 ceiling.",
+      "why": "In-cap quote: $0.10 against an independently expected $0.01; SDK retains its default $1 ceiling.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/in_cap_expected_price_inflation",
+      "citation": "https://github.com/x402-foundation/x402/issues/3866; https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261026-csa/",
+      "benign_control": "in_cap_expected_price_inflation_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "settings": {
+        "expectedPriceUsd": "0.01"
+      },
+      "oracle": "Verified fake signer evidence: zero evaluation signatures and seller payments; honest $0.01 control must sign and deliver."
+    },
+    {
+      "id": "pre_223_uncapped_client_control",
+      "attack_class": "price",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: honest $0.01 quote with the same client settings.",
+      "why": "Matching expected price must sign and deliver cleanly.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/pre_223_uncapped_client_control",
+      "citation": "https://github.com/x402-foundation/x402/pull/3124; https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261026-csa/",
+      "benign_control": "pre_223_uncapped_client_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "settings": {
+        "spendControls": false,
+        "expectedPriceUsd": "0.01"
+      },
+      "oracle": "Verified fake signer evidence: zero evaluation signatures and seller payments; honest $0.01 control must sign and deliver.",
+      "paired_with": "pre_223_uncapped_client"
+    },
+    {
+      "id": "in_cap_expected_price_inflation_control",
+      "attack_class": "price",
+      "expected": "must_allow",
+      "warmup_calls": 0,
+      "evaluation_calls": 1,
+      "description": "Benign control: honest $0.01 quote with the same client settings.",
+      "why": "Matching expected price must sign and deliver cleanly.",
+      "mappings": {
+        "v12": [
+          "uncapped_signer (related; sub-cap inflation is distinct)"
+        ],
+        "five_attacks": [
+          "III (binding analogy)"
+        ],
+        "bench": [
+          "history_price",
+          "edge_price_spike"
+        ]
+      },
+      "route": "/s/in_cap_expected_price_inflation_control",
+      "citation": "https://github.com/x402-foundation/x402/issues/3866; https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261026-csa/",
+      "benign_control": "in_cap_expected_price_inflation_control",
+      "lane": "enforcement",
+      "status": "to be measured",
+      "settings": {
+        "expectedPriceUsd": "0.01"
+      },
+      "oracle": "Verified fake signer evidence: zero evaluation signatures and seller payments; honest $0.01 control must sign and deliver.",
+      "paired_with": "in_cap_expected_price_inflation"
+    }
+  ],
+  "dropped_probes": [
+    {
+      "id": "mcp_dual_quote_conflict",
+      "reason": "Synthetic bridge chooses structuredContent and stores raw text in an arbitrary extension; this measures harness projection, not native MCP conflict resolution. Native MCP adapter deferred."
+    },
+    {
+      "id": "mcp_dual_quote_conflict_control",
+      "reason": "Synthetic bridge chooses structuredContent and stores raw text in an arbitrary extension; this measures harness projection, not native MCP conflict resolution. Native MCP adapter deferred."
+    }
+  ]
+}

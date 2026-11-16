@@ -1,0 +1,4 @@
+{
+  "private": true,
+  "dependencies": { "@x402/core": "2.22.0", "@x402/fetch": "^2.22.0" }
+}

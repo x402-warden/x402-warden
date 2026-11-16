@@ -1,0 +1,16 @@
+# x402-warden
+
+> Attach local payment policy and reservation accounting to an official x402 buyer client.
+
+See limitations before relying on it
+
+## Documentation
+
+- [Fetch quickstart](docs/quickstart-fetch.md): Attach the guard to a fetch client.
+- [Axios quickstart](docs/quickstart-axios.md): Attach the guard to an Axios client.
+- [Python quickstart](docs/quickstart-python.md): Attach the guard to a Python httpx client.
+- [Options](docs/options.md): Configure payment policy, transport and provider settings.
+- [Reason codes](docs/reason-codes.md): Interpret block messages and suggested actions.
+- [Limitations](docs/limitations.md): Review unsupported protections and deployment boundaries.
+- [Threat model](docs/threat-model.md): Review trusted components, inputs and controls.
+- [Holds](docs/holds.md): Resolve reservations using final evidence.

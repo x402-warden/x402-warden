@@ -1,0 +1,109 @@
+name: SDK canary
+
+on:
+  schedule:
+    - cron: '17 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  canary:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install and build guard
+        working-directory: packages/x402-warden
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Install latest published SDK aliases (223, 228, 230, 231)
+        run: |
+          node tools/ci/install_canary.mjs
+      - name: Run TS compatibility cases (all four alias tracks)
+        working-directory: packages/x402-warden-compat
+        run: |
+          npm test
+      - name: Install Python test extra with latest SDK
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pip install --upgrade "./packages/x402-warden-py[test]" "x402[httpx,requests]"
+          python -m pip wheel --no-deps --wheel-dir tools/ci/wheels ./packages/x402-warden-py
+      - name: Run Python tests
+        if: ${{ !cancelled() }}
+        working-directory: packages/x402-warden-py
+        run: |
+          mkdir -p .tmp
+          python -m pytest -q
+      - name: Run every policy vector
+        if: ${{ !cancelled() }}
+        run: |
+          python -I -m x402_warden.vectors spec/policy/vectors
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs sdk-canary packages/x402-warden/dist tools/ci/wheels
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sdk-canary-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+            packages/x402-warden-compat/results/matrix.json
+
+  report-failure:
+    needs: canary
+    if: ${{ always() && needs.canary.result == 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - name: Write report-job provenance
+        if: always()
+        run: |
+          node tools/ci/provenance.mjs canary-report
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: canary-report
+          path: tools/ci/artifacts/*.json
+          if-no-files-found: error
+      - name: Open or update canary failure issue
+        if: always()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const title = 'SDK canary failure: latest published x402 releases';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `Latest-SDK verification failed. This open canary failure blocks a release.\n\nRun: ${run}\nCommit: ${context.sha}\n\nInspect the job logs and provenance artifacts for resolved SDK versions and hashes.`;
+            const issues = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: 'open', creator: 'github-actions[bot]', per_page: 100 });
+            const existing = issues.find(issue => !issue.pull_request && issue.title === title);
+            if (existing) await github.rest.issues.update({ ...context.repo, issue_number: existing.number, body });
+            else await github.rest.issues.create({ ...context.repo, title, body });

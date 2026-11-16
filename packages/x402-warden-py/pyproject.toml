@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x402-warden"
+version = "0.9.0"
+description = "Local payment policy and reservation accounting for the official x402 Python SDK"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+authors = [{name = "x402-warden contributors"}]
+keywords = ["x402", "payments", "policy", "security"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = ["idna==3.20"]
+
+[project.urls]
+Homepage = "https://github.com/x402-warden/x402-warden"
+Repository = "https://github.com/x402-warden/x402-warden"
+Issues = "https://github.com/x402-warden/x402-warden/issues"
+
+[project.optional-dependencies]
+sdk = ["x402[httpx,requests]>=2.20,<3"]
+test = ["pytest>=8", "hypothesis==6.170.15", "coverage==7.17.3", "x402-warden[sdk]", "eth-keys>=0.5", "eth-hash[pycryptodome]>=0.7"]
+crypto = ["eth-keys>=0.5", "eth-hash[pycryptodome]>=0.7"]
+
+[tool.setuptools.package-data]
+x402_warden = ["py.typed"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.tmp/pytest"
+
+[tool.coverage.run]
+branch = true
+source = ["x402_warden.policy"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.coverage.json]
+output = "coverage/policy.json"
+
+[tool.coverage.html]
+directory = "coverage/html"
+
+[tool.coverage.xml]
+output = "coverage/policy.xml"
+

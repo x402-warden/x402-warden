@@ -1,0 +1,2772 @@
+[
+  {
+    "name": "schema-missing-to-1",
+    "state": {},
+    "outcomes": [],
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "0",
+      "entries": 0
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "schema-future-refuse",
+    "state": {
+      "schemaVersion": 2
+    },
+    "outcomes": [],
+    "expected": "refuse",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "resolution-duplicate-debit-restart",
+    "state": {
+      "pendingAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "reserved",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [
+      "debited",
+      "debited"
+    ],
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "10",
+      "entries": 1
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "resolution-duplicate-release-restart",
+    "state": {
+      "pendingAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "reserved",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [
+      "not_debited",
+      "not_debited"
+    ],
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "0",
+      "entries": 1
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "resolution-late-success-restart",
+    "state": {
+      "pendingAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "reserved",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [
+      "not_debited",
+      "debited",
+      "debited"
+    ],
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "10",
+      "entries": 2
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "resolution-conflict",
+    "state": {
+      "pendingAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "reserved",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [
+      "debited",
+      "not_debited"
+    ],
+    "expected": "refuse",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "signed-upstream-verify",
+    "state": {
+      "pendingAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "uncertain",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [],
+    "failures": [
+      {
+        "phase": "verify",
+        "code": "before_verify_hook_error"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "0",
+      "entries": 0,
+      "pendingAtomic": "10",
+      "unresolvedAtomic": "0",
+      "status": "uncertain",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "signed-upstream-settle",
+    "state": {
+      "pendingAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "uncertain",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [],
+    "failures": [
+      {
+        "phase": "settle",
+        "code": "before_settle_hook_error"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "0",
+      "entries": 0,
+      "pendingAtomic": "10",
+      "unresolvedAtomic": "0",
+      "status": "uncertain",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "cancel-unknown-False-0",
+    "state": {
+      "pendingAtomic": "10",
+      "spentAtomic": "0",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "uncertain",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [],
+    "failures": [
+      {
+        "phase": "cancel",
+        "code": "facilitator_unavailable"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "0",
+      "entries": 0,
+      "pendingAtomic": "0",
+      "unresolvedAtomic": "10",
+      "status": "unresolved",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "cancel-unknown-False-2",
+    "state": {
+      "pendingAtomic": "10",
+      "spentAtomic": "0",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "uncertain",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [
+      "debited",
+      "debited"
+    ],
+    "failures": [
+      {
+        "phase": "cancel",
+        "code": "facilitator_unavailable"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "10",
+      "entries": 1,
+      "pendingAtomic": "0",
+      "unresolvedAtomic": "0",
+      "status": "spent",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "cancel-unknown-True-0",
+    "state": {
+      "pendingAtomic": "0",
+      "spentAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "spent",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [],
+    "failures": [
+      {
+        "phase": "cancel",
+        "code": "facilitator_unavailable"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "10",
+      "entries": 0,
+      "pendingAtomic": "0",
+      "unresolvedAtomic": "0",
+      "status": "spent",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "cancel-unknown-True-2",
+    "state": {
+      "pendingAtomic": "0",
+      "spentAtomic": "10",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "spent",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [
+      "debited",
+      "debited"
+    ],
+    "failures": [
+      {
+        "phase": "cancel",
+        "code": "facilitator_unavailable"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "10",
+      "entries": 1,
+      "pendingAtomic": "0",
+      "unresolvedAtomic": "0",
+      "status": "spent",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "advisory-after-debit-verify",
+    "state": {
+      "spentAtomic": "10",
+      "pendingAtomic": "0",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "spent",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [],
+    "failures": [
+      {
+        "phase": "verify",
+        "code": "before_verify_hook_error"
+      },
+      {
+        "phase": "verify",
+        "code": "before_verify_hook_error"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "10",
+      "entries": 0,
+      "pendingAtomic": "0",
+      "unresolvedAtomic": "0",
+      "status": "spent",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "advisory-after-debit-settle",
+    "state": {
+      "spentAtomic": "10",
+      "pendingAtomic": "0",
+      "reservations": {
+        "h": {
+          "key": "h",
+          "quoteId": "q",
+          "amount": "10",
+          "expiresAt": 9999999999999,
+          "status": "spent",
+          "signatureState": "signed",
+          "authorizationId": "auth",
+          "url": "https://merchant.example/item",
+          "payTo": "0x1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "outcomes": [],
+    "failures": [
+      {
+        "phase": "settle",
+        "code": "before_settle_hook_error"
+      },
+      {
+        "phase": "settle",
+        "code": "before_settle_hook_error"
+      }
+    ],
+    "detailed": true,
+    "expected": {
+      "schemaVersion": 1,
+      "spentAtomic": "10",
+      "entries": 0,
+      "pendingAtomic": "0",
+      "unresolvedAtomic": "0",
+      "status": "spent",
+      "authorizationId": "auth"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip3009-different-envelope-signature",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x9999",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0001",
+            "validBefore": "1794485100"
+          }
+        },
+        "extensions": {
+          "unrelated": true
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip3009-ceiling",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485101"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485101"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_window_too_long",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip3009-payee",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x5555555555555555555555555555555555555555",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x5555555555555555555555555555555555555555",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip3009-amount",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "999999",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "999999",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip3009-asset",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x5555555555555555555555555555555555555555",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x5555555555555555555555555555555555555555",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip3009-network",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:1",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:1",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip3009-distinct-nonce",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "2",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": false
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit2-different-envelope-signature",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x9999",
+          "permit2Authorization": {
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "0001",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": 0
+            },
+            "from": "0x3333333333333333333333333333333333333333"
+          }
+        },
+        "extensions": {
+          "unrelated": true
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit2-ceiling",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485101",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485101",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_window_too_long",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit2-payee",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x5555555555555555555555555555555555555555",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x5555555555555555555555555555555555555555",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit2-amount",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "999999"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "999999"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit2-asset",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x5555555555555555555555555555555555555555",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x5555555555555555555555555555555555555555",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit2-network",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:1",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:1",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit2-distinct-nonce",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "2",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": false
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-valid",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-payee",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x5555555555555555555555555555555555555555",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x5555555555555555555555555555555555555555",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-amount",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "999999",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "999999",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-network",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:1",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:1",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-scheme",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "other",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "other",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-asset",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        },
+        "domain": {
+          "verifyingContract": "0x5555555555555555555555555555555555555555"
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        },
+        "domain": {
+          "verifyingContract": "0x5555555555555555555555555555555555555555"
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-chain",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        },
+        "domain": {
+          "chainId": 1
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        },
+        "domain": {
+          "chainId": 1
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-missing-accepted-version-None",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-missing-accepted-version-2",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 2,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "x402Version": 2,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-v1-eip3009-ceiling",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485101"
+          }
+        }
+      },
+      "other": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485101"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_window_too_long",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-38",
+    "receipt": {
+      "success": true,
+      "transaction": ""
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-39",
+    "receipt": {
+      "success": true
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-40",
+    "receipt": {
+      "success": true,
+      "transaction": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-41",
+    "receipt": {
+      "success": true,
+      "transaction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-42",
+    "receipt": {
+      "success": true,
+      "transaction": "0xabababababababababababababababababababababababababababababababab"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 1,
+      "prices": 1,
+      "unverified": false
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-43",
+    "receipt": {
+      "success": true,
+      "transaction": "0xabababababababababababababababababababababababababababababababab"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "11111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-44",
+    "receipt": {
+      "success": true,
+      "transaction": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "11111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 1,
+      "prices": 1,
+      "unverified": false
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-45",
+    "receipt": {
+      "success": true,
+      "transaction": "2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "11111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 1,
+      "prices": 1,
+      "unverified": false
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-46",
+    "receipt": {
+      "success": true,
+      "transaction": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "11111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-47",
+    "receipt": {
+      "success": true,
+      "transaction": "222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "11111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "receipt-trust-48",
+    "receipt": {
+      "success": true,
+      "transaction": "22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "11111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": {
+      "spentAtomic": "100000",
+      "pendingAtomic": "0",
+      "pins": 0,
+      "prices": 0,
+      "unverified": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip-as-permit",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item",
+        "extra": {
+          "assetTransferMethod": "permit2"
+        }
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit-as-eip",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item",
+        "extra": {
+          "assetTransferMethod": "eip3009"
+        }
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "authorization_terms_mismatch",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-eip-method-control",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "to": "0x1111111111111111111111111111111111111111",
+            "value": "100000",
+            "nonce": "0x01",
+            "validBefore": "1794485100"
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item",
+        "extra": {
+          "assetTransferMethod": "eip3009"
+        }
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-permit-method-control",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "other": {
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "signature": "0x01",
+          "permit2Authorization": {
+            "from": "0x3333333333333333333333333333333333333333",
+            "permitted": {
+              "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amount": "100000"
+            },
+            "spender": "0x4444444444444444444444444444444444444444",
+            "nonce": "1",
+            "deadline": "1794485100",
+            "witness": {
+              "to": "0x1111111111111111111111111111111111111111",
+              "validAfter": "0"
+            }
+          }
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item",
+        "extra": {
+          "assetTransferMethod": "permit2"
+        }
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-solana-transaction-vNone",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "other": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "11111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-solana-transaction-v0",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "other": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "11111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": null,
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-solana-transaction-v1",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "other": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "11111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "solana_transaction_version_not_supported",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "authorization-solana-transaction-v2",
+    "state": {},
+    "outcomes": [],
+    "authorization": {
+      "payload": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "other": {
+        "x402Version": 2,
+        "accepted": {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "11111111111111111111111111111111",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://merchant.example/item"
+        },
+        "payload": {
+          "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "approved": {
+        "scheme": "exact",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "11111111111111111111111111111111",
+        "amount": "100000",
+        "maxTimeoutSeconds": 60,
+        "resource": "https://merchant.example/item"
+      },
+      "reservedAt": 1794484800000,
+      "ceiling": 300
+    },
+    "expected": {
+      "error": "solana_transaction_version_not_supported",
+      "sameIdentity": true
+    },
+    "specVersion": "1.0"
+  }
+]

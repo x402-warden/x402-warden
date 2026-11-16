@@ -1,0 +1,17 @@
+{
+  "name": "x402-gauntlet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.8.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "run": "node run.mjs",
+    "all": "node all.mjs",
+    "test": "node --test --test-isolation=none test/*.test.mjs"
+  },
+  "dependencies": {
+    "@x402/core": "2.30.0",
+    "@x402/fetch": "2.30.0"
+  }
+}

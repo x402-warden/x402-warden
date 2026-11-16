@@ -1,0 +1,411 @@
+name: CI
+
+on:
+  # Branch pushes are covered by their pull_request run; only main runs on push.
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancel superseded runs of the same ref instead of paying for both.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  p210-correctness:
+    name: P2.10 ${{ matrix.check }} (${{ matrix.os }})
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        check: [properties, differential, coverage]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install pinned correctness dependencies
+        timeout-minutes: 5
+        run: |
+          npm ci --ignore-scripts --prefix packages/x402-warden
+          python -m pip install "./packages/x402-warden-py[test]" "x402[httpx,requests]==2.27.0"
+          npm run build --prefix packages/x402-warden
+      - name: Fixed seed properties (full section G counts)
+        if: matrix.check == 'properties'
+        timeout-minutes: 5
+        run: |
+          npm run test:properties --prefix packages/x402-warden
+          cd packages/x402-warden-py
+          python -m pytest -q tests/test_properties.py --hypothesis-show-statistics
+      - name: Cross-language differential (500 per generator)
+        if: matrix.check == 'differential'
+        timeout-minutes: 5
+        run: node tools/differential/run.mjs
+      - name: TypeScript policy branch gate (90 percent)
+        if: matrix.check == 'coverage'
+        timeout-minutes: 5
+        run: npm run test:coverage --prefix packages/x402-warden
+      - name: Python policy branch gate (90 percent)
+        if: matrix.check == 'coverage'
+        working-directory: packages/x402-warden-py
+        timeout-minutes: 5
+        run: |
+          python -m coverage run --branch -m pytest -q
+          python tests/coverage_gate.py
+          python -m coverage html
+          python -m coverage xml
+      - name: Write correctness provenance
+        if: always()
+        timeout-minutes: 5
+        run: node tools/ci/provenance.mjs p210-${{ matrix.check }} packages/x402-warden/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: p210-${{ matrix.check }}-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+            packages/x402-warden/coverage/
+            packages/x402-warden-py/coverage/
+            verification/differential/
+
+  holds-examples:
+    name: Holds examples (${{ matrix.os }})
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install pinned example dependencies
+        timeout-minutes: 5
+        run: |
+          npm ci --ignore-scripts --prefix packages/x402-warden
+          python -m pip install ./packages/x402-warden-py "x402==2.27.0"
+      - name: Check guide, test checker and run both languages
+        timeout-minutes: 5
+        run: npm run test:examples --prefix packages/x402-warden
+
+  ts-guard:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS bills 10x: only on main.
+        os: ${{ fromJSON(github.ref == 'refs/heads/main' && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - name: Install and build guard
+        working-directory: packages/x402-warden
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Test guard
+        working-directory: packages/x402-warden
+        run: |
+          npm test
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs ts-guard packages/x402-warden/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ts-guard-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+
+  compat:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - name: Install and build guard
+        working-directory: packages/x402-warden
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Install pinned aliases
+        working-directory: packages/x402-warden-compat
+        run: |
+          npm ci --ignore-scripts
+      - name: Run pinned SDK matrix (2.23.0, 2.28.0, 2.30.0, 2.31.0)
+        working-directory: packages/x402-warden-compat
+        run: |
+          npm test
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs compat packages/x402-warden/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: compat-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+            packages/x402-warden-compat/results/matrix.json
+
+  spec:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install Python runtime dependencies
+        run: python -m pip install ./packages/x402-warden-py
+      - name: Check generated vectors
+        run: |
+          python tools/gen_policy_vectors.py --check
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs spec spec/policy/vectors
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: spec-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+
+  doctor:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - name: Install, build and test
+        working-directory: packages/x402-warden-doctor
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm test
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs doctor packages/x402-warden-doctor/dist packages/x402-warden-doctor/bin
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: doctor-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+
+  gauntlet:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      GAUNTLET_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - name: Install and build guard
+        working-directory: packages/x402-warden
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Install Gauntlet
+        working-directory: gauntlet
+        run: |
+          npm ci --ignore-scripts
+      - name: Run Gauntlet
+        run: |
+          node gauntlet/run.mjs
+      - name: Check warden and committed baseline
+        if: ${{ !cancelled() }}
+        run: |
+          node --test tools/ci/check_gauntlet.test.mjs
+          node tools/ci/check_gauntlet.mjs
+      - name: Test Gauntlet
+        if: ${{ !cancelled() }}
+        run: |
+          node --test gauntlet/test
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs gauntlet packages/x402-warden/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: gauntlet-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+            gauntlet/results/*.json
+
+  python-guard:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Full python x sdk grid on Linux only; one Windows and one macOS (10x) smoke job.
+        os: [ubuntu-latest]
+        python: ['3.11', '3.12', '3.13']
+        sdk: ['2.20.0', '2.27.0', '2.28.0']
+        include:
+          - { os: windows-latest, python: '3.13', sdk: '2.27.0' }
+          - { os: macos-latest, python: '3.13', sdk: '2.27.0' }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '${{ matrix.python }}'
+      - name: Install and build guard
+        working-directory: packages/x402-warden
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Install test extra and pinned SDK
+        run: |
+          python -m pip install "./packages/x402-warden-py[test]" "x402[httpx,requests]==${{ matrix.sdk }}"
+          python -m pip wheel --no-deps --wheel-dir tools/ci/wheels ./packages/x402-warden-py
+      - name: Run pytest
+        working-directory: packages/x402-warden-py
+        run: |
+          mkdir -p .tmp
+          python -m pytest -q
+      - name: Run every policy vector
+        if: ${{ !cancelled() }}
+        run: |
+          python -I -m x402_warden.vectors spec/policy/vectors
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs python-${{ matrix.python }}-sdk-${{ matrix.sdk }} tools/ci/wheels packages/x402-warden/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: python-${{ matrix.python }}-sdk-${{ matrix.sdk }}-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json
+
+  go-guard:
+    # The public release repository deliberately excludes the Go package.
+    if: github.repository != 'x402-warden/x402-warden'
+    # Deferred from Launch 1; failures are informational.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+      # Resolve missing sums in an alternate modfile, preserving package sources.
+      GOFLAGS: -modfile=../../tools/ci/go-pinned.mod
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - name: Resolve modules
+        working-directory: packages/x402-warden-go
+        run: |
+          cp go.mod ../../tools/ci/go-pinned.mod
+          go mod tidy
+      - name: Vet
+        working-directory: packages/x402-warden-go
+        run: |
+          go vet ./...
+      - name: Race tests
+        working-directory: packages/x402-warden-go
+        run: |
+          go test -race ./...
+      - name: Save compiled test output
+        working-directory: packages/x402-warden-go
+        run: |
+          mkdir -p ../../tools/ci/go-build
+          go test -c -o ../../tools/ci/go-build/guard.test
+      - name: Write provenance
+        if: always()
+        run: node tools/ci/provenance.mjs go-guard tools/ci/go-build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: go-guard-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            tools/ci/artifacts/*.json

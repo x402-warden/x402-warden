@@ -1,0 +1,21 @@
+{
+  "duplicateCallbacks": {
+    "diagnostics": [
+      "response_observer_fallback",
+      "settlement_replay",
+      "settlement_replay"
+    ],
+    "spent": "200000"
+  },
+  "invalidAllowlist": {
+    "decision": "allow",
+    "reasons": []
+  },
+  "responseOriginalTofu": {
+    "original": "off",
+    "current": "settlement",
+    "pins": {
+      "https://merchant.example": "0x1111111111111111111111111111111111111111"
+    }
+  }
+}

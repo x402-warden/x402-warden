@@ -1,0 +1,233 @@
+[
+  {
+    "name": "sharp-s",
+    "input": "https://fa\u00df.de/item",
+    "expected": {
+      "url": "https://xn--fa-hia.de/item",
+      "origin": "https://xn--fa-hia.de"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "final-sigma",
+    "input": "https://\u03c2.gr/item",
+    "expected": {
+      "url": "https://xn--3xa.gr/item",
+      "origin": "https://xn--3xa.gr"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sigma",
+    "input": "https://\u03c3.gr/item",
+    "expected": {
+      "url": "https://xn--4xa.gr/item",
+      "origin": "https://xn--4xa.gr"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "capital-sharp-s",
+    "input": "https://\u1e9e.de/item",
+    "expected": {
+      "url": "https://xn--zca.de/item",
+      "origin": "https://xn--zca.de"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-sharp-s",
+    "input": "https://FA\u1e9e.DE:443/item",
+    "expected": {
+      "url": "https://xn--fa-hia.de/item",
+      "origin": "https://xn--fa-hia.de"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "invalid-zwnj",
+    "input": "https://fa\u200css.de/item",
+    "expected": null,
+    "specVersion": "1.0"
+  },
+  {
+    "name": "invalid-zwj",
+    "input": "https://fa\u200dss.de/item",
+    "expected": null,
+    "specVersion": "1.0"
+  },
+  {
+    "name": "contextual-zwnj",
+    "input": "https://\u0646\u0627\u0645\u0647\u200c\u0627\u06cc.ir/item",
+    "expected": {
+      "url": "https://xn--mgba3gch31f060k.ir/item",
+      "origin": "https://xn--mgba3gch31f060k.ir"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwj",
+    "input": "https://\u0915\u094d\u200d\u0937.in/item",
+    "expected": {
+      "url": "https://xn--11b2ezcw70k.in/item",
+      "origin": "https://xn--11b2ezcw70k.in"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwnj",
+    "input": "https://\u0915\u094d\u200c\u0937.in/item",
+    "expected": {
+      "url": "https://xn--11b2ezcs70k.in/item",
+      "origin": "https://xn--11b2ezcs70k.in"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-default-port",
+    "input": "HTTPS://EXAMPLE.COM:443/item",
+    "expected": {
+      "url": "https://example.com/item",
+      "origin": "https://example.com"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "http-default-port",
+    "input": "http://EXAMPLE.COM:80/item",
+    "expected": {
+      "url": "http://example.com/item",
+      "origin": "http://example.com"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "nondefault-port",
+    "input": "https://EXAMPLE.COM:8443/item",
+    "expected": {
+      "url": "https://example.com:8443/item",
+      "origin": "https://example.com:8443"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "dns-trailing-dot",
+    "input": "https://EXAMPLE.COM.:443/item",
+    "expected": {
+      "url": "https://example.com./item",
+      "origin": "https://example.com."
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-short",
+    "input": "https://127.1/item",
+    "expected": {
+      "url": "https://127.0.0.1/item",
+      "origin": "https://127.0.0.1"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-integer",
+    "input": "https://2130706433/item",
+    "expected": {
+      "url": "https://127.0.0.1/item",
+      "origin": "https://127.0.0.1"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-hex",
+    "input": "https://0x7f000001/item",
+    "expected": {
+      "url": "https://127.0.0.1/item",
+      "origin": "https://127.0.0.1"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-octal",
+    "input": "https://0177.0.0.1/item",
+    "expected": {
+      "url": "https://127.0.0.1/item",
+      "origin": "https://127.0.0.1"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-trailing-dot",
+    "input": "https://127.0.0.1./item",
+    "expected": {
+      "url": "https://127.0.0.1/item",
+      "origin": "https://127.0.0.1"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-overflow",
+    "input": "https://1.2.3.999/item",
+    "expected": null,
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-invalid-octal",
+    "input": "https://09/item",
+    "expected": null,
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-query",
+    "input": "https://merchant.example/item?q=a\\b",
+    "expected": {
+      "url": "https://merchant.example/item?q=a\\b",
+      "origin": "https://merchant.example"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-fragment",
+    "input": "https://merchant.example/item#c\\d",
+    "expected": {
+      "url": "https://merchant.example/item#c\\d",
+      "origin": "https://merchant.example"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-authority",
+    "input": "https:\\\\merchant.example\\item",
+    "expected": {
+      "url": "https://merchant.example/item",
+      "origin": "https://merchant.example"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path",
+    "input": "https://merchant.example/a\\b",
+    "expected": {
+      "url": "https://merchant.example/a/b",
+      "origin": "https://merchant.example"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path-query-fragment",
+    "input": "https://merchant.example/a\\b?q=c\\d#e\\f",
+    "expected": {
+      "url": "https://merchant.example/a/b?q=c\\d#e\\f",
+      "origin": "https://merchant.example"
+    },
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-http-authority-query",
+    "input": "http:\\\\merchant.example\\item?q=a\\b",
+    "expected": {
+      "url": "http://merchant.example/item?q=a\\b",
+      "origin": "http://merchant.example"
+    },
+    "specVersion": "1.0"
+  }
+]

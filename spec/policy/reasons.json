@@ -1,0 +1,211 @@
+[
+  {
+    "code": "payment_flow_not_supported",
+    "category": "policy",
+    "meaning": "Declared paymentFlow is not authorization.",
+    "fix": "Request the authorization payment flow or omit paymentFlow."
+  },
+  {
+    "code": "solana_transaction_version_not_supported",
+    "category": "lifecycle",
+    "meaning": "Solana transaction message version is unsupported; only legacy and v0 are recognized.",
+    "fix": "Use a legacy or v0 transaction; resolve any signed hold before retrying."
+  },
+  {
+    "code": "resource_path_mismatch",
+    "category": "policy",
+    "meaning": "Observed URL path or bound query differs from the requirements resource.",
+    "fix": "Request a quote for the observed URL, or explicitly opt out with urlBinding origin."
+  },
+  {
+    "code": "receipt_unverified",
+    "category": "diagnostic",
+    "meaning": "Success debits but the transaction id is not well-formed for the requirements network; no pin or price is learned.",
+    "fix": "Inspect the receipt and obtain network-appropriate evidence; the guard does not verify on-chain."
+  },
+  {
+    "code": "authorization_identity_unavailable",
+    "category": "lifecycle",
+    "meaning": "A matching legacy record has only a whole-payload hash; its scheme identity is unknown.",
+    "fix": "Observe the original wire payload against the preserved ledger before creating another payment for this intent."
+  },
+  {
+    "code": "authorization_terms_mismatch",
+    "category": "lifecycle",
+    "meaning": "Created signed fields differ from approved intent or are malformed.",
+    "fix": "Inspect the signer and resolve the retained authorization before retrying."
+  },
+  {
+    "code": "cancel_outcome_unknown",
+    "category": "lifecycle",
+    "meaning": "Facilitator cancellation failed; same-intent replacement is blocked.",
+    "fix": "Resolve the original authorization with trusted final evidence before retrying."
+  },
+  {
+    "code": "before_verify_hook_error",
+    "category": "upstream",
+    "meaning": "SDK beforeVerify threw after authorization creation; never proves unsigned denial.",
+    "fix": "Inspect the server hook; retain signed capacity until final evidence."
+  },
+  {
+    "code": "before_settle_hook_error",
+    "category": "upstream",
+    "meaning": "SDK beforeSettle threw with empty transaction; never proves no debit.",
+    "fix": "Inspect the server hook; resolve with authenticated final evidence."
+  },
+  {
+    "code": "max_per_call",
+    "meaning": "cost strictly exceeds `maxPerCallUsd`.",
+    "fix": "Raise the configured per-call cap only after reviewing the price."
+  },
+  {
+    "code": "max_daily",
+    "meaning": "cost + current UTC-day spent + pending + unresolved strictly exceeds `maxDailyUsd`.",
+    "fix": "Inspect spent and held funds or wait for the next budget day."
+  },
+  {
+    "code": "scheme_not_supported",
+    "meaning": "scheme is not exact.",
+    "fix": "Select the supported exact payment scheme."
+  },
+  {
+    "code": "network_not_supported",
+    "meaning": "network/family has no support as defined above.",
+    "fix": "Use a supported network family and registered network."
+  },
+  {
+    "code": "network_not_allowed",
+    "meaning": "an explicit network allowlist excludes this network.",
+    "fix": "Select a network permitted by allowedNetworks."
+  },
+  {
+    "code": "asset_not_allowed",
+    "meaning": "effective asset allowlist excludes the quoted asset.",
+    "fix": "Select an explicitly permitted six-decimal USDC asset."
+  },
+  {
+    "code": "resource_origin_mismatch",
+    "meaning": "an optional transport-observed URL has an origin different from the asserted effective resource.",
+    "fix": "Use a quote whose resource origin matches the actual request."
+  },
+  {
+    "code": "payto_drift",
+    "meaning": "explicit origin pin (takes precedence) or stored/pending candidate pin differs from payTo.",
+    "fix": "Verify the recipient before updating the origin payee pin."
+  },
+  {
+    "code": "expected_price_exceeded",
+    "meaning": "cost exceeds a matching normalized observed or advertised URL ceiling in `expectedPriceUsd`, using the origin fallback per URL. The strictest matching ceiling applies; equality and decreases pass.",
+    "fix": "Verify the quote price before updating the expected price ceiling."
+  },
+  {
+    "code": "price_drift",
+    "meaning": "upward cost exceeds last observed price by more than `maxPriceDriftPercent`.",
+    "fix": "Review the price increase before updating the drift limit."
+  },
+  {
+    "code": "price_drift_multiple",
+    "meaning": "cost exceeds last observed price times `maxPriceDriftMultiple`.",
+    "fix": "Review the price increase before updating the price multiple."
+  },
+  {
+    "code": "injection",
+    "meaning": "screened metadata matches the patterns below.",
+    "fix": "Remove instruction-like or unsafe text from payment metadata."
+  },
+  {
+    "code": "sanctioned_address",
+    "meaning": "payTo matches `sanctionedAddresses`.",
+    "fix": "Choose a recipient permitted by the address policy."
+  },
+  {
+    "code": "asset_decimals_mismatch",
+    "meaning": "selected `extra.decimals` is present and is not the JSON number 6 (including null, strings and booleans).",
+    "fix": "Supply numeric decimals equal to 6."
+  },
+  {
+    "code": "authorization_window_too_long",
+    "meaning": "advertised timeout or optional validity exceeds the authorization limit below. Emit once.",
+    "fix": "Request an authorization within maxAuthorizationSeconds."
+  },
+  {
+    "code": "authorization_expired",
+    "meaning": "quoted `extra.validBefore <= nowSeconds`.",
+    "fix": "Request a fresh unexpired authorization."
+  },
+  {
+    "code": "authorization_not_yet_valid",
+    "meaning": "quoted `extra.validAfter > nowSeconds + authorizationClockSkewSeconds`.",
+    "fix": "Check the clock and request an authorization valid now."
+  },
+  {
+    "code": "authorization_window_invalid",
+    "meaning": "both quoted validity fields exist and `validBefore <= validAfter`.",
+    "fix": "Set validBefore later than validAfter."
+  },
+  {
+    "code": "siwx_origin_mismatch",
+    "meaning": "declared `sign-in-with-x` domain or URI conflicts with the observed origin (asserted resource origin when transport observation is unavailable).",
+    "fix": "Bind authentication domain and URI to the actual request origin."
+  },
+  {
+    "code": "resource_url_missing",
+    "meaning": "The guard has no independently observed request URL.",
+    "fix": "Capture the actual request URL on the same guarded client; core-only callers must explicitly opt out."
+  },
+  {
+    "code": "reservation_conflict",
+    "meaning": "The reservation identity is already present in the ledger.",
+    "fix": "Inspect the existing reservation and use a fresh attempt identity."
+  },
+  {
+    "code": "provider_invalid",
+    "meaning": "The provider result shape or verdict is invalid.",
+    "fix": "Return a valid provider verdict and bound audit result."
+  },
+  {
+    "code": "provider_terms_mismatch",
+    "meaning": "The audit does not cover the selected payment terms.",
+    "fix": "Audit the exact effective payment requirements."
+  },
+  {
+    "code": "provider_url_mismatch",
+    "meaning": "The audit URL differs from the normalized request URL.",
+    "fix": "Bind the audit result to the normalized request URL."
+  },
+  {
+    "code": "provider_stale",
+    "meaning": "The audit freshness window is missing, invalid or expired.",
+    "fix": "Obtain a fresh audit with valid issuedAt and expiry."
+  },
+  {
+    "code": "provider_nonce_mismatch",
+    "meaning": "The audit nonce differs from the current challenge.",
+    "fix": "Return the exact nonce supplied in the audit challenge."
+  },
+  {
+    "code": "provider_replay",
+    "meaning": "The audit nonce has already been consumed.",
+    "fix": "Obtain a new audit with a fresh challenge nonce."
+  },
+  {
+    "code": "provider_block",
+    "meaning": "The provider explicitly refused the payment.",
+    "fix": "Review the provider finding before attempting payment again."
+  },
+  {
+    "code": "provider_error",
+    "meaning": "Provider transport or authentication failed.",
+    "fix": "Restore the provider or configure an explicitly reviewed outage policy."
+  },
+  {
+    "code": "malformed_requirements",
+    "meaning": "Payment requirements fail structural validation.",
+    "fix": "Supply structurally valid payment requirements."
+  },
+  {
+    "code": "check_error",
+    "meaning": "A policy, ledger, clock or runtime check failed.",
+    "fix": "Inspect policy, ledger version, clock and store errors before retrying."
+  }
+]

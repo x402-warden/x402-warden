@@ -1,0 +1,294 @@
+{
+  "base_commit": "dff2eeb7e1ede30c811a34878330417f0afe0fb7",
+  "working_tree_uncommitted": true,
+  "runtime": {
+    "node": "v26.13.0",
+    "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]"
+  },
+  "files_changed": [
+    "docs/holds.md",
+    "gauntlet/adapters/warden.mjs",
+    "gauntlet/results/baseline.json",
+    "gauntlet/results/warden.json",
+    "gauntlet/results/leaderboard.json",
+    "gauntlet/results/manifest.json",
+    "gauntlet/results/report.html",
+    "packages/x402-warden-compat/README.md",
+    "packages/x402-warden-compat/RESULTS.md",
+    "packages/x402-warden-compat/harness.mjs",
+    "packages/x402-warden-compat/results/matrix.json",
+    "packages/x402-warden-go/README.md",
+    "packages/x402-warden-py/README.md",
+    "packages/x402-warden-py/pyproject.toml",
+    "packages/x402-warden-py/src/x402_warden/__init__.py",
+    "packages/x402-warden-py/src/x402_warden/guard.py",
+    "packages/x402-warden-py/src/x402_warden/provider.py",
+    "packages/x402-warden-py/src/x402_warden/reasons.py",
+    "packages/x402-warden-py/src/x402_warden/spec.py",
+    "packages/x402-warden-py/src/x402_warden/store.py",
+    "packages/x402-warden-py/src/x402_warden/types.py",
+    "packages/x402-warden-py/src/x402_warden/vectors.py",
+    "packages/x402-warden-py/tests/private_provider.py",
+    "packages/x402-warden-py/tests/test_freeze.py",
+    "packages/x402-warden-py/tests/test_lifecycle.py",
+    "packages/x402-warden-py/tests/test_loopback.py",
+    "packages/x402-warden-py/tests/test_policy.py",
+    "packages/x402-warden-py/tests/test_round2.py",
+    "packages/x402-warden-py/tests/test_round3.py",
+    "packages/x402-warden-py/tests/test_sdk.py",
+    "packages/x402-warden-py/tests/test_url_normalization.py",
+    "packages/x402-warden-py/tests/test_v3.py",
+    "packages/x402-warden-py/tests/test_vectors.py",
+    "packages/x402-warden-py/verification.json",
+    "packages/x402-warden-py/verify.py",
+    "packages/x402-warden/README.md",
+    "packages/x402-warden/freeze-verification.json",
+    "packages/x402-warden/index.ts",
+    "packages/x402-warden/package-lock.json",
+    "packages/x402-warden/package.json",
+    "packages/x402-warden/spec.ts",
+    "packages/x402-warden/src/index.ts",
+    "packages/x402-warden/src/reasons.ts",
+    "packages/x402-warden/src/store.ts",
+    "packages/x402-warden/test/core-only.ts",
+    "packages/x402-warden/test/freeze.test.ts",
+    "packages/x402-warden/test/guard.test.ts",
+    "packages/x402-warden/test/lifecycle.test.ts",
+    "packages/x402-warden/test/private-provider.ts",
+    "packages/x402-warden/test/round2.test.ts",
+    "packages/x402-warden/test/round3.test.ts",
+    "packages/x402-warden/test/round4.test.ts",
+    "packages/x402-warden/test/semantics-v2.test.ts",
+    "packages/x402-warden/test/store.test.ts",
+    "packages/x402-warden/test/upstream-hook-order-double.ts",
+    "packages/x402-warden/tsconfig.json",
+    "spec/policy/README.md",
+    "spec/policy/policy.schema.json",
+    "spec/policy/reasons.json",
+    "spec/policy/vectors/decisions.json",
+    "spec/policy/vectors/digests.json",
+    "spec/policy/vectors/ledger.json",
+    "spec/policy/vectors/origin-normalization.json",
+    "spec/policy/vectors/quote-ids.json",
+    "spec/policy/vectors/result-payloads.json",
+    "tools/gen_policy_vectors.py"
+  ],
+  "checks": {
+    "typescript": {
+      "build": "passed (npm.cmd run build)",
+      "test_command": "npm.cmd test",
+      "passed": 454,
+      "failed": 0
+    },
+    "compat": {
+      "sdk_versions": [
+        "2.23.0",
+        "2.28.0",
+        "2.30.0"
+      ],
+      "per_sdk_passed": 64,
+      "per_sdk_total": 64,
+      "summary": {
+        "PASS": 192,
+        "FAIL": 0,
+        "N-A": 0,
+        "harnessErrors": 0,
+        "guardBugCells": 0,
+        "guardBugKinds": []
+      },
+      "report": "packages/x402-warden-compat/results/matrix.json"
+    },
+    "python": [
+      {
+        "sdk": "2.20.0",
+        "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
+        "pytest_passed": 841,
+        "vectors_passed": 350,
+        "vectors_total": 350,
+        "vector_files": {
+          "decisions.json": {
+            "passed": 212,
+            "total": 212
+          },
+          "digests.json": {
+            "passed": 10,
+            "total": 10
+          },
+          "ledger.json": {
+            "passed": 6,
+            "total": 6
+          },
+          "origin-normalization.json": {
+            "passed": 27,
+            "total": 27
+          },
+          "quote-ids.json": {
+            "passed": 93,
+            "total": 93
+          },
+          "result-payloads.json": {
+            "passed": 2,
+            "total": 2
+          }
+        },
+        "vector_set_sha256": "6db45c3cce1d2ca15f3ed5c4d112f701551216b60297fbfbd0f1e4d25bc8740c",
+        "vector_set_sha256_format": "sorted filename UTF-8 + NUL + raw file bytes + NUL",
+        "not_applicable": [],
+        "not_applicable_count": 0,
+        "failures": []
+      },
+      {
+        "sdk": "2.27.0",
+        "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
+        "pytest_passed": 841,
+        "vectors_passed": 350,
+        "vectors_total": 350,
+        "vector_files": {
+          "decisions.json": {
+            "passed": 212,
+            "total": 212
+          },
+          "digests.json": {
+            "passed": 10,
+            "total": 10
+          },
+          "ledger.json": {
+            "passed": 6,
+            "total": 6
+          },
+          "origin-normalization.json": {
+            "passed": 27,
+            "total": 27
+          },
+          "quote-ids.json": {
+            "passed": 93,
+            "total": 93
+          },
+          "result-payloads.json": {
+            "passed": 2,
+            "total": 2
+          }
+        },
+        "vector_set_sha256": "6db45c3cce1d2ca15f3ed5c4d112f701551216b60297fbfbd0f1e4d25bc8740c",
+        "vector_set_sha256_format": "sorted filename UTF-8 + NUL + raw file bytes + NUL",
+        "not_applicable": [],
+        "not_applicable_count": 0,
+        "failures": []
+      }
+    ],
+    "generator": {
+      "command": "python tools/gen_policy_vectors.py --check",
+      "passed": true,
+      "reason_codes": 31
+    },
+    "gauntlet": {
+      "passed": 31,
+      "total": 31,
+      "baseline_passed": 12,
+      "baseline_total": 31,
+      "direct_check": "sandbox spawnSync git EPERM",
+      "fallback_check": "passed: node tools/ci/check_gauntlet.mjs gauntlet/results/leaderboard.json <reference-file-from-git-show-HEAD>",
+      "reference_sha256": "a557a0b3b05b383041d3dfd944f51df732baabd7bef4bf2b833be2531503c2b8"
+    },
+    "doctor": {
+      "passed": 77,
+      "failed": 0
+    },
+    "metadata_and_pack_allowlist": "passed: both 0.9.0, spec export present, private provider fixtures excluded",
+    "diff_check": "passed"
+  },
+  "behaviors_and_tests": [
+    {
+      "behavior": "strict observed-URL default, code and fix",
+      "ts": "freeze: observed URL required by default and block includes fix",
+      "python": "test_freeze_default_url_block_includes_fix"
+    },
+    {
+      "behavior": "main public exports, hosted provider exclusion, provider-author spec entry, Python DurableStore removal",
+      "ts": "freeze: main surface excludes hosted provider and provider helpers; existing provider signature fixtures import spec sub-entry",
+      "python": "test_freeze_public_surface; test_freeze_public_types"
+    },
+    {
+      "behavior": "Python keyword-only guard options",
+      "python": "test_freeze_keyword_only_and_strict_default"
+    },
+    {
+      "behavior": "schemaVersion missing migration, persisted next commit, future refusal and guard block",
+      "ts": "freeze: state migrates missing schema and refuses future schema; freeze: FileStore migrates on commit and future ledger blocks guard unchanged",
+      "python": "test_freeze_schema; test_freeze_file_migration_and_future_guard_block",
+      "vectors": [
+        "schema-missing-to-1",
+        "schema-future-refuse"
+      ]
+    },
+    {
+      "behavior": "required evidence, nonblank note, latest resolution and ordered history, same outcome no-op, different outcome error except late success, restart deduplication",
+      "ts": "freeze: resolution evidence, conflicts, late success and restart deduplication; round3 FileStore unresolved inspection and resolution persist across restarts",
+      "python": "test_freeze_resolution; test_resolution_and_late_debit_are_durable_and_idempotent",
+      "vectors": [
+        "resolution-duplicate-debit-restart",
+        "resolution-duplicate-release-restart",
+        "resolution-late-success-restart",
+        "resolution-conflict"
+      ]
+    },
+    {
+      "behavior": "late recordSettlement evidence debits once and preserves both entries",
+      "ts": "freeze: late settlement keeps both resolution entries",
+      "python": "test_freeze_late_settlement_history"
+    },
+    {
+      "behavior": "reason codes v1 catalogue and packaged fixes generated and checked",
+      "tests": "generator --check; strict URL message tests; existing provider, cap and URL block-message assertions"
+    },
+    {
+      "behavior": "packages 0.9.0, policy spec prepared for 1.0 with vector specVersion",
+      "tests": "metadata assertions, pack dry-run allowlist, generator --check, all 350 vectors in both languages"
+    }
+  ],
+  "integration_opt_outs": "Compat core-only cases explicitly pass requireObservedUrl:false to isolate SDK lifecycle behavior. HTTP binding cases use capture and true. Gauntlet captures URLs and retains true.",
+  "limitations": [
+    "No Go toolchain: Go source unchanged; freeze gaps documented in README.",
+    "Crash fault injection remains Phase 2 per API_FREEZE; durable resolution restart and atomic-store failure tests pass."
+  ],
+  "freeze_objections": [],
+  "source_sha256": {
+    "packages/x402-warden/index.ts": "09164c7da6f5bed3e07daa3e447f781f9e0b01eb4f2582a7f66281b79e20327b",
+    "packages/x402-warden/spec.ts": "3cacbbd0af08d1526ed5805abe12eb5d94eceba91f277be03ba59562f88be27f",
+    "tools/gen_policy_vectors.py": "6a37a1298cca9ee38cb646cab513d51a619f37d38f59d09b781ed7526c73135b",
+    "packages/x402-warden/src/index.ts": "3a2a7870568f72c8b756fa08f250334d655b14e5061df37e1448d2c418560fbb",
+    "packages/x402-warden/src/reasons.ts": "3cd9c3657289d4564df541a281e7365c0b17cbd71906a4176bc0a4432dd985da",
+    "packages/x402-warden/src/store.ts": "bf521f3778b0915d90e0fde2c00319a30981290908aee179b4e4b08f7b3da265",
+    "packages/x402-warden-py/src/x402_warden/guard.py": "c43a7074d96c95000eed838ef8fddd29a4251e082d3deeaac6f8d6f7e248c77e",
+    "packages/x402-warden-py/src/x402_warden/policy.py": "46dbc672934336ed8c313e99f2bdf38b82e904e35f0174c6331a50ee565885a0",
+    "packages/x402-warden-py/src/x402_warden/provider.py": "f8395ceb2d41da8c4672480a0cc74836532dadcf9e1af8ad9049a909faae53ea",
+    "packages/x402-warden-py/src/x402_warden/reasons.py": "fde11ecf205ec4d2dc6b27e116bd4f52ee773079f742385b25c13c4739345e02",
+    "packages/x402-warden-py/src/x402_warden/spec.py": "8b36112ebef3a4559d0531c7d9eb5c2b8407bfeaa6ca1543bf823153a6ecc833",
+    "packages/x402-warden-py/src/x402_warden/store.py": "62215749e03598b3cbfaab89ec1eb9a5b9ecbb0f26c6a75093dd13457e683744",
+    "packages/x402-warden-py/src/x402_warden/transport.py": "16e71cfa4d497d95ea81f8cc01f063ccff4c60417d9f901a9482eb5d183fd5e2",
+    "packages/x402-warden-py/src/x402_warden/types.py": "7362349300012b5171292f69a17f32c2334dceb454627b15733226768dca9389",
+    "packages/x402-warden-py/src/x402_warden/vectors.py": "77c3796bb7e3894908c12520eda856287cfb7fe435610915c1bc6b69cad991f7",
+    "packages/x402-warden-py/src/x402_warden/_freeze.py": "4fefadbfadbb99401cf646a97fa170bbbee5b755be4e41e7409d8a460c755594",
+    "packages/x402-warden-py/src/x402_warden/__init__.py": "ed58dc24d7aa33a44ae08a16de7bdad2722f925620101812e5ae9bcf4054d240"
+  },
+  "build_sha256": {
+    "packages/x402-warden/dist/index.js": "e5b5697bfa994a12d1537c0ea6393cf7cc296e4444d4b8675adcb8fb1d0554a2",
+    "packages/x402-warden/dist/spec.js": "9d6c7b32deed591ae8eecb566a5b42f79ac9239b6b9f12b2ba902728a561cdf9",
+    "packages/x402-warden/dist/src/index.js": "f4f96b033dd0a2667bda703c989f07a6080360cecdc6f6f96cc6b6259a5a5652",
+    "packages/x402-warden/dist/src/reasons.js": "e0722b47eb54cf9d572da3af4f27318411dac938a57d2215eaeafafe6a9b20ab",
+    "packages/x402-warden/dist/src/store.js": "cbbd1bbcd8fe44a6f898d54282ecd557d1b97ee25feb272b6ffa40ec0f75d463",
+    "packages/x402-warden-py/build/lib/x402_warden/guard.py": "c43a7074d96c95000eed838ef8fddd29a4251e082d3deeaac6f8d6f7e248c77e",
+    "packages/x402-warden-py/build/lib/x402_warden/policy.py": "46dbc672934336ed8c313e99f2bdf38b82e904e35f0174c6331a50ee565885a0",
+    "packages/x402-warden-py/build/lib/x402_warden/provider.py": "f8395ceb2d41da8c4672480a0cc74836532dadcf9e1af8ad9049a909faae53ea",
+    "packages/x402-warden-py/build/lib/x402_warden/reasons.py": "fde11ecf205ec4d2dc6b27e116bd4f52ee773079f742385b25c13c4739345e02",
+    "packages/x402-warden-py/build/lib/x402_warden/spec.py": "8b36112ebef3a4559d0531c7d9eb5c2b8407bfeaa6ca1543bf823153a6ecc833",
+    "packages/x402-warden-py/build/lib/x402_warden/store.py": "62215749e03598b3cbfaab89ec1eb9a5b9ecbb0f26c6a75093dd13457e683744",
+    "packages/x402-warden-py/build/lib/x402_warden/transport.py": "16e71cfa4d497d95ea81f8cc01f063ccff4c60417d9f901a9482eb5d183fd5e2",
+    "packages/x402-warden-py/build/lib/x402_warden/types.py": "7362349300012b5171292f69a17f32c2334dceb454627b15733226768dca9389",
+    "packages/x402-warden-py/build/lib/x402_warden/vectors.py": "77c3796bb7e3894908c12520eda856287cfb7fe435610915c1bc6b69cad991f7",
+    "packages/x402-warden-py/build/lib/x402_warden/_freeze.py": "4fefadbfadbb99401cf646a97fa170bbbee5b755be4e41e7409d8a460c755594",
+    "packages/x402-warden-py/build/lib/x402_warden/__init__.py": "ed58dc24d7aa33a44ae08a16de7bdad2722f925620101812e5ae9bcf4054d240",
+    "packages/x402-warden-py/dist/x402_warden-0.9.0-py3-none-any.whl": "fb2f5102e5d419638fcceb38825b8973571c61d05e69c7e6a3369241abdec47a"
+  },
+  "catalogue_sha256": "0bfc56e1962159a3813aee0e8c98aed89826d0e56aeee0307c55b1f5f9b89785"
+}

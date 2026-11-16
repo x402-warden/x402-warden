@@ -1,0 +1,176 @@
+# One-time configuration:
+# - Set NPM_TOKEN in npm-publish (a publish-capable npm token), or configure
+#   npm trusted publishing for both packages and remove the token binding.
+# - Add a PyPI Trusted Publisher: project x402-warden, repository account
+#   x402-warden, repository x402-warden, workflow release.yml,
+#   environment pypi-publish. No PyPI API token is used.
+# - Protect environments npm-publish and pypi-publish with required reviewers
+#   and release-tag deployment restrictions before enabling publication.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and check distributions without publishing
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require a release tag for publication
+        if: ${{ !inputs.dry_run }}
+        env:
+          RELEASE_REF: ${{ github.ref }}
+        run: '[[ "$RELEASE_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install, build and test guard
+        working-directory: packages/x402-warden
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm test
+      - name: Install, build and test doctor
+        working-directory: packages/x402-warden-doctor
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm test
+      - name: Install Python test dependencies
+        run: python -m pip install "./packages/x402-warden-py[test]" "x402[httpx,requests]==2.27.0"
+      - name: Python tests
+        working-directory: packages/x402-warden-py
+        run: |
+          mkdir -p .tmp
+          python -m pytest -q
+      - name: Spec checks
+        run: |
+          python tools/gen_policy_vectors.py --check
+          python tools/gen_reason_docs.py --check
+          python -I -m x402_warden.vectors spec/policy/vectors
+      - name: Gauntlet
+        working-directory: gauntlet
+        run: |
+          npm ci --ignore-scripts
+          npm run all
+      - name: Workflow validator tests and checks
+        run: |
+          node --test tools/release/test/validate_workflows.test.mjs
+          node tools/release/validate_workflows.mjs
+      - name: Consumer installation and package contents
+        run: |
+          node tools/ci/consumer_install.mjs --tree .
+          node tools/release/check_pack.mjs
+
+  npm:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          registry-url: https://registry.npmjs.org
+      - name: Build distributions
+        run: |
+          mkdir -p dist
+          for package in x402-warden x402-warden-doctor; do
+            npm ci --ignore-scripts --prefix "packages/$package"
+            (cd "packages/$package" && npm pack --pack-destination "$GITHUB_WORKSPACE/dist")
+          done
+      - name: Publish or dry run
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          args=()
+          if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
+          for archive in dist/*.tgz; do
+            npm publish "$archive" --provenance --access public "${args[@]}"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-distributions
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  pypi:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: pypi-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Build and check distributions
+        run: |
+          python -m pip install build twine
+          python -m build --outdir dist packages/x402-warden-py
+          python -m twine check dist/*
+      - name: Publish through Trusted Publishing
+        if: ${{ !inputs.dry_run }}
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pypi-distributions
+          path: dist/*
+          if-no-files-found: error
+
+  github-release:
+    needs: [npm, pypi]
+    if: ${{ !inputs.dry_run && startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Attach the distributions published by both jobs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          gh run download "$RUN_ID" --name npm-distributions --dir dist
+          gh run download "$RUN_ID" --name pypi-distributions --dir dist
+          gh release create "$RELEASE_TAG" dist/* --verify-tag --generate-notes

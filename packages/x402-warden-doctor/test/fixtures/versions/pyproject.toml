@@ -1,0 +1,4 @@
+[project]
+dependencies = [
+  "x402>=2.19.0,<3"
+]

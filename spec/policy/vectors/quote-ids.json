@@ -1,0 +1,1511 @@
+[
+  {
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:39010837b22ced153330833da85dcf3336f13389c6b678d66c4704c7864daf48",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://fa\u00df.de/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--fa-hia.de/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://fa\u00df.de/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sharp-s-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://fa\u00df.de/item"
+      }
+    },
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "final-sigma",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://\u03c2.gr/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:4e0183e3d8105f56f76e697b8a0e6ec3e40cab1bbe4cf60fd3b66268d602858f",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "final-sigma",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--3xa.gr/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:4e0183e3d8105f56f76e697b8a0e6ec3e40cab1bbe4cf60fd3b66268d602858f",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "final-sigma",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://\u03c2.gr/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:4e0183e3d8105f56f76e697b8a0e6ec3e40cab1bbe4cf60fd3b66268d602858f",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "final-sigma-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://\u03c2.gr/item"
+      }
+    },
+    "expected": "quote:v2:4e0183e3d8105f56f76e697b8a0e6ec3e40cab1bbe4cf60fd3b66268d602858f",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sigma",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://\u03c3.gr/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:79deaa667d568ca9f40b8810d9caaa923c749fa168abe8085ecf81c1db262105",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sigma",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--4xa.gr/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:79deaa667d568ca9f40b8810d9caaa923c749fa168abe8085ecf81c1db262105",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sigma",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://\u03c3.gr/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:79deaa667d568ca9f40b8810d9caaa923c749fa168abe8085ecf81c1db262105",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "sigma-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://\u03c3.gr/item"
+      }
+    },
+    "expected": "quote:v2:79deaa667d568ca9f40b8810d9caaa923c749fa168abe8085ecf81c1db262105",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "capital-sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://\u1e9e.de/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:d01453406c08535e3489baf19fb3f192e0531b629ae708bb0c7cf3bf6ecf1cac",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "capital-sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--zca.de/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:d01453406c08535e3489baf19fb3f192e0531b629ae708bb0c7cf3bf6ecf1cac",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "capital-sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://\u1e9e.de/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:d01453406c08535e3489baf19fb3f192e0531b629ae708bb0c7cf3bf6ecf1cac",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "capital-sharp-s-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://\u1e9e.de/item"
+      }
+    },
+    "expected": "quote:v2:d01453406c08535e3489baf19fb3f192e0531b629ae708bb0c7cf3bf6ecf1cac",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://FA\u1e9e.DE:443/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--fa-hia.de/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-sharp-s",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://FA\u1e9e.DE:443/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-sharp-s-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://FA\u1e9e.DE:443/item"
+      }
+    },
+    "expected": "quote:v2:0ff2f2ab458c8ff415475285f78c1a217f6909ece96cd187d70aa0c72bd2a054",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "contextual-zwnj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://\u0646\u0627\u0645\u0647\u200c\u0627\u06cc.ir/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:9f457e5492d395fb347a9024142b0b6b46a33df397020b2e4ba0d11281458e5d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "contextual-zwnj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--mgba3gch31f060k.ir/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:9f457e5492d395fb347a9024142b0b6b46a33df397020b2e4ba0d11281458e5d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "contextual-zwnj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://\u0646\u0627\u0645\u0647\u200c\u0627\u06cc.ir/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:9f457e5492d395fb347a9024142b0b6b46a33df397020b2e4ba0d11281458e5d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "contextual-zwnj-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://\u0646\u0627\u0645\u0647\u200c\u0627\u06cc.ir/item"
+      }
+    },
+    "expected": "quote:v2:9f457e5492d395fb347a9024142b0b6b46a33df397020b2e4ba0d11281458e5d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://\u0915\u094d\u200d\u0937.in/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:2a3908bd68f01a352b4b4f09ab69f26057cc4655bece3dc143d69313ffa69f67",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--11b2ezcw70k.in/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:2a3908bd68f01a352b4b4f09ab69f26057cc4655bece3dc143d69313ffa69f67",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://\u0915\u094d\u200d\u0937.in/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:2a3908bd68f01a352b4b4f09ab69f26057cc4655bece3dc143d69313ffa69f67",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwj-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://\u0915\u094d\u200d\u0937.in/item"
+      }
+    },
+    "expected": "quote:v2:2a3908bd68f01a352b4b4f09ab69f26057cc4655bece3dc143d69313ffa69f67",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwnj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://\u0915\u094d\u200c\u0937.in/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:3c24ee440a015ff0e7936ac1154e702e83ef9ae34e22f079e1129ffca70bc44c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwnj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://xn--11b2ezcs70k.in/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:3c24ee440a015ff0e7936ac1154e702e83ef9ae34e22f079e1129ffca70bc44c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwnj",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://\u0915\u094d\u200c\u0937.in/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:3c24ee440a015ff0e7936ac1154e702e83ef9ae34e22f079e1129ffca70bc44c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "virama-zwnj-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://\u0915\u094d\u200c\u0937.in/item"
+      }
+    },
+    "expected": "quote:v2:3c24ee440a015ff0e7936ac1154e702e83ef9ae34e22f079e1129ffca70bc44c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-default-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "HTTPS://EXAMPLE.COM:443/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:7234afd91e44cffcdbdad67769da512100534ba2602efbf87b062436148a701c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-default-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://example.com/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:7234afd91e44cffcdbdad67769da512100534ba2602efbf87b062436148a701c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-default-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "HTTPS://EXAMPLE.COM:443/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:7234afd91e44cffcdbdad67769da512100534ba2602efbf87b062436148a701c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "uppercase-default-port-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "HTTPS://EXAMPLE.COM:443/item"
+      }
+    },
+    "expected": "quote:v2:7234afd91e44cffcdbdad67769da512100534ba2602efbf87b062436148a701c",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "http-default-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "http://EXAMPLE.COM:80/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:154ae98b4757fec7494a33436e6491ebf39cab7dc3eabde0c48d71c30700d184",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "http-default-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "http://example.com/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:154ae98b4757fec7494a33436e6491ebf39cab7dc3eabde0c48d71c30700d184",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "http-default-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "http://EXAMPLE.COM:80/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:154ae98b4757fec7494a33436e6491ebf39cab7dc3eabde0c48d71c30700d184",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "http-default-port-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "http://EXAMPLE.COM:80/item"
+      }
+    },
+    "expected": "quote:v2:154ae98b4757fec7494a33436e6491ebf39cab7dc3eabde0c48d71c30700d184",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "nondefault-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://EXAMPLE.COM:8443/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:7ee5eaf32748eef3b100f96ce1a45b91aff35281f7e89889ac92a79eabd230ed",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "nondefault-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://example.com:8443/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:7ee5eaf32748eef3b100f96ce1a45b91aff35281f7e89889ac92a79eabd230ed",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "nondefault-port",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://EXAMPLE.COM:8443/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:7ee5eaf32748eef3b100f96ce1a45b91aff35281f7e89889ac92a79eabd230ed",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "nondefault-port-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://EXAMPLE.COM:8443/item"
+      }
+    },
+    "expected": "quote:v2:7ee5eaf32748eef3b100f96ce1a45b91aff35281f7e89889ac92a79eabd230ed",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "dns-trailing-dot",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://EXAMPLE.COM.:443/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:58bd23a760631bdcf8f57e8d24c15c2de56abd15c43674dc68fb68cf4bf1d3ea",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "dns-trailing-dot",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://example.com./item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:58bd23a760631bdcf8f57e8d24c15c2de56abd15c43674dc68fb68cf4bf1d3ea",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "dns-trailing-dot",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://EXAMPLE.COM.:443/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:58bd23a760631bdcf8f57e8d24c15c2de56abd15c43674dc68fb68cf4bf1d3ea",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "dns-trailing-dot-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://EXAMPLE.COM.:443/item"
+      }
+    },
+    "expected": "quote:v2:58bd23a760631bdcf8f57e8d24c15c2de56abd15c43674dc68fb68cf4bf1d3ea",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-short",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://127.1/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-short",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://127.0.0.1/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-short",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://127.1/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-short-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://127.1/item"
+      }
+    },
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-integer",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://2130706433/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-integer",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://127.0.0.1/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-integer",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://2130706433/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-integer-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://2130706433/item"
+      }
+    },
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-hex",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://0x7f000001/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-hex",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://127.0.0.1/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-hex",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://0x7f000001/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-hex-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://0x7f000001/item"
+      }
+    },
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-octal",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://0177.0.0.1/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-octal",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://127.0.0.1/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-octal",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://0177.0.0.1/item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-octal-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://0177.0.0.1/item"
+      }
+    },
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-trailing-dot",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://127.0.0.1./item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-trailing-dot",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://127.0.0.1/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-trailing-dot",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://127.0.0.1./item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "ipv4-trailing-dot-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://127.0.0.1./item"
+      }
+    },
+    "expected": "quote:v2:311081f8bacd33ed9cba473510b34724c8a349e462424868d4e6bbb4c4f1940d",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-query",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item?q=a\\b"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:ded235d0ec37276365b6ceba179730852be01d076050ea416a1504d4f3f431ad",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-query",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item?q=a\\b"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:ded235d0ec37276365b6ceba179730852be01d076050ea416a1504d4f3f431ad",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-query",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://merchant.example/item?q=a\\b"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:ded235d0ec37276365b6ceba179730852be01d076050ea416a1504d4f3f431ad",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-query-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://merchant.example/item?q=a\\b"
+      }
+    },
+    "expected": "quote:v2:ded235d0ec37276365b6ceba179730852be01d076050ea416a1504d4f3f431ad",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-fragment",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item#c\\d"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:8af7800aea5f517a857eac1eb2bd690d04010cb0a62def2bcee8784f8e960bfa",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-fragment",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item#c\\d"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:8af7800aea5f517a857eac1eb2bd690d04010cb0a62def2bcee8784f8e960bfa",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-fragment",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://merchant.example/item#c\\d"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:8af7800aea5f517a857eac1eb2bd690d04010cb0a62def2bcee8784f8e960bfa",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-fragment-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://merchant.example/item#c\\d"
+      }
+    },
+    "expected": "quote:v2:8af7800aea5f517a857eac1eb2bd690d04010cb0a62def2bcee8784f8e960bfa",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-authority",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https:\\\\merchant.example\\item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:39010837b22ced153330833da85dcf3336f13389c6b678d66c4704c7864daf48",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-authority",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:39010837b22ced153330833da85dcf3336f13389c6b678d66c4704c7864daf48",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-authority",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https:\\\\merchant.example\\item"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:39010837b22ced153330833da85dcf3336f13389c6b678d66c4704c7864daf48",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-authority-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https:\\\\merchant.example\\item"
+      }
+    },
+    "expected": "quote:v2:39010837b22ced153330833da85dcf3336f13389c6b678d66c4704c7864daf48",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/a\\b"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:5134d060275c6978817dd3fdfa8b39d45e3b29eb6828327579bf988e25673788",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/a/b"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:5134d060275c6978817dd3fdfa8b39d45e3b29eb6828327579bf988e25673788",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://merchant.example/a\\b"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:5134d060275c6978817dd3fdfa8b39d45e3b29eb6828327579bf988e25673788",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://merchant.example/a\\b"
+      }
+    },
+    "expected": "quote:v2:5134d060275c6978817dd3fdfa8b39d45e3b29eb6828327579bf988e25673788",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path-query-fragment",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/a\\b?q=c\\d#e\\f"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:9d3f008631a78c64f50fd01f37fbcfc4d7fe9f7b75ac60beeb92c4e0217585e1",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path-query-fragment",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/a/b?q=c\\d#e\\f"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:9d3f008631a78c64f50fd01f37fbcfc4d7fe9f7b75ac60beeb92c4e0217585e1",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path-query-fragment",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://merchant.example/a\\b?q=c\\d#e\\f"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:9d3f008631a78c64f50fd01f37fbcfc4d7fe9f7b75ac60beeb92c4e0217585e1",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-path-query-fragment-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "https://merchant.example/a\\b?q=c\\d#e\\f"
+      }
+    },
+    "expected": "quote:v2:9d3f008631a78c64f50fd01f37fbcfc4d7fe9f7b75ac60beeb92c4e0217585e1",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-http-authority-query",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "http:\\\\merchant.example\\item?q=a\\b"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:f7fb86b03cf1cf4ae7e0b6fd820462071ba7aa0a8bd2d022e3799c93cee73e62",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-http-authority-query",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "http://merchant.example/item?q=a\\b"
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:f7fb86b03cf1cf4ae7e0b6fd820462071ba7aa0a8bd2d022e3799c93cee73e62",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-http-authority-query",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "http:\\\\merchant.example\\item?q=a\\b"
+      }
+    },
+    "paymentRequired": {},
+    "expected": "quote:v2:f7fb86b03cf1cf4ae7e0b6fd820462071ba7aa0a8bd2d022e3799c93cee73e62",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "backslash-http-authority-query-fallback",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60
+    },
+    "paymentRequired": {
+      "resource": {
+        "url": "http:\\\\merchant.example\\item?q=a\\b"
+      }
+    },
+    "expected": "quote:v2:f7fb86b03cf1cf4ae7e0b6fd820462071ba7aa0a8bd2d022e3799c93cee73e62",
+    "specVersion": "1.0"
+  }
+]

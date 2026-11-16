@@ -1,0 +1,161 @@
+[
+  {
+    "name": "digest-0",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": "v2:53263033f833ca1038ac30cf614bb7c5275af0a3ea854ddddaf5dc5335427726",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-1",
+    "requirements": {},
+    "expected": "v2:5d54a14e1b1e2c5eb09f3806ffc41cedb3944cae191aa19fdcda19611cdad905",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-2",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item",
+      "extra": {
+        "z": [
+          true,
+          null,
+          {
+            "b": 2,
+            "a": 1
+          }
+        ],
+        "a": "USD Coin"
+      }
+    },
+    "expected": "v2:d0f61197f596fb1d090bc40663caf178d1197a91d44a82357d2dd85c23f219f0",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-3",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item",
+      "extra": {
+        "name": "caf\u00e9 \ud83d\ude80",
+        "\ud83d\ude80": "\u202e",
+        "\ue000": "x"
+      }
+    },
+    "expected": "v2:1ee31419186d497b759b7192402d184e3c3527b55a7e17e77844aa3a73aae802",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-4",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item",
+      "maxAmountRequired": "12345"
+    },
+    "expected": "v2:d0e4a2ac3a652caeb2abff01131c5bc1084ff3317a44d955da04b569dae84287",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-5",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": {
+        "url": "https://merchant.example/item",
+        "description": "\u65e5\u672c\u8a9e"
+      }
+    },
+    "expected": "v2:66fc201ae3e7fc77c06b6454db20e467ee6b68f532bb35b7cdac58cdda0828ff",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-6",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": null,
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": "v2:01b61f1f831e510527e974e8d141ad91e7265dd2f649a97f701f503f4523eede",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-7",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item",
+      "extra": {
+        "fraction": 1e-06,
+        "small": 1.25
+      }
+    },
+    "expected": "v2:57e2518d85315ed713719473c88abc609d1b711c0c82eb6af1718d3228a37e4f",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-8",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 61,
+      "resource": "https://merchant.example/item"
+    },
+    "expected": "v2:9f71678765646a63214f2914bb2fb4c1e0a106eb5132a2144accda35db9aaf73",
+    "specVersion": "1.0"
+  },
+  {
+    "name": "digest-9",
+    "requirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "100000",
+      "maxTimeoutSeconds": 60,
+      "resource": "https://merchant.example/item",
+      "extra": {
+        "name": "USDC",
+        "version": "2"
+      }
+    },
+    "expected": "v2:6ea6495d09799a00cc162ccc9bace3bd80de45840fd1a9fddccd414abafa2435",
+    "specVersion": "1.0"
+  }
+]

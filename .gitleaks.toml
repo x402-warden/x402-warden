@@ -1,0 +1,22 @@
+title = "Reviewed false positives in the public release tree"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Base USDC contract address in policy vectors; not a credential."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)spec/policy/vectors/ledger\.json$''']
+# Match only this address, including checksum capitalization.
+regexes = ['''(?i)^0x833589fcd6edb6e08f4c7c32d4f71b54bda02913$''']
+
+[[allowlists]]
+description = "SHA-256 file digests in the six reviewed Gauntlet result manifests; not API keys."
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)gauntlet/results/(rc3-reference|rc2-reference|baseline|warden|leaderboard|manifest)\.json$''']
+
+[[allowlists]]
+description = "Throwaway TLS private key for the localhost-only Gauntlet test server."
+targetRules = ["private-key"]
+paths = ['''(^|/)gauntlet/test/fixtures/loopback-key\.pem$''']

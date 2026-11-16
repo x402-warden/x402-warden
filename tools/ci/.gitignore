@@ -1,0 +1,7 @@
+.local/
+artifacts/
+wheels/
+go-build/
+__pycache__/
+go-pinned.mod
+go-pinned.sum

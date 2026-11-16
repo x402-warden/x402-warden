@@ -1,0 +1,68 @@
+name: Consumer install
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: consumer-install-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  consumer-install:
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Remember Node 22
+        run: node -e 'require("fs").appendFileSync(process.env.GITHUB_ENV, "CONSUMER_NODE_22=" + process.execPath + "\n")'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Remember Python 3.11
+        run: python -c 'import os,sys; open(os.environ["GITHUB_ENV"], "a").write("CONSUMER_PYTHON_311=" + sys.executable + "\n")'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Remember Python 3.13
+        run: python -c 'import os,sys; open(os.environ["GITHUB_ENV"], "a").write("CONSUMER_PYTHON_313=" + sys.executable + "\n")'
+      - name: Offline consumer harness tests
+        run: node --test tools/ci/consumer_install.test.mjs
+      - name: Build release tree when the builder ships in this repository
+        run: |
+          if [ -f tools/release/build_tree.mjs ]; then
+            node tools/release/build_tree.mjs --ref HEAD --out "$RUNNER_TEMP/consumer-release-tree" --report verification/release/consumer-tree-scan.json
+            echo "CONSUMER_TREE=$RUNNER_TEMP/consumer-release-tree" >> "$GITHUB_ENV"
+          else
+            echo "CONSUMER_TREE=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          fi
+      - name: Consumer matrix plan
+        run: node tools/ci/consumer_install.mjs --tree "$CONSUMER_TREE" --plan
+      - name: Build, inspect, install and exercise published artifacts
+        run: node tools/ci/consumer_install.mjs --tree "$CONSUMER_TREE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: consumer-install-${{ runner.os }}
+          if-no-files-found: warn
+          path: verification/release/consumer*.json

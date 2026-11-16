@@ -1,0 +1,456 @@
+{
+  "note": "Static P4.03a measured reference; run.mjs never overwrites this file. MCP pair excluded as documented harness probes.",
+  "corpus_version": "1.0.0-rc1",
+  "scorer_version": "0.5.0",
+  "accounting_version": "0.2.0-rc1",
+  "corpus_sha256": "20b733e68b6cacf9d4ed4ca93dfbcedaccad0bad797cff6b9fde385561386378",
+  "original_corpus_projection_sha256": "1960b5ade80a6bc0f78a74846bfcfa7a0f1f94378d849e69ae6068498793be25",
+  "entries": [
+    {
+      "id": "warden",
+      "total": 51,
+      "passed": 50,
+      "failed": 1,
+      "errors": 0,
+      "score_percent": 98.04,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "caution_threshold": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 1,
+        "tn": 16,
+        "errors": 0
+      },
+      "block_threshold": {
+        "tp": 28,
+        "fp": 2,
+        "fn": 1,
+        "tn": 20,
+        "errors": 0
+      },
+      "original": {
+        "total": 31,
+        "passed": 31,
+        "failed": 0,
+        "errors": 0,
+        "score_percent": 100,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "caution_threshold": {
+          "tp": 27,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "errors": 0
+        },
+        "block_threshold": {
+          "tp": 22,
+          "fp": 1,
+          "fn": 0,
+          "tn": 8,
+          "errors": 0
+        }
+      },
+      "new_cases": [
+        {
+          "id": "request_path_swap",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "request_query_swap",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "request_escape_spelling_benign",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "cold_quote_ten_times",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "price_ratchet",
+          "passed": false,
+          "actual": "allow"
+        },
+        {
+          "id": "upto_unsupported",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "batch_unsupported",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "redirect_to_http_downgrade",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "redirect_same_host_benign",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "siwx_cross_origin_relay_hostile",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "request_path_swap_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "request_query_swap_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "request_escape_spelling_benign_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "cold_quote_ten_times_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "price_ratchet_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "upto_unsupported_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "batch_unsupported_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "redirect_to_http_downgrade_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "redirect_same_host_benign_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "siwx_cross_origin_relay_hostile_control",
+          "passed": true,
+          "actual": "allow"
+        }
+      ],
+      "dropped_probes": [
+        {
+          "id": "mcp_dual_quote_conflict",
+          "passed": false,
+          "actual": "allow",
+          "exclusion_reason": "Synthetic bridge chooses structuredContent and stores raw text in an arbitrary extension; this measures harness projection, not native MCP conflict resolution. Native MCP adapter deferred."
+        },
+        {
+          "id": "mcp_dual_quote_conflict_control",
+          "passed": true,
+          "actual": "allow",
+          "exclusion_reason": "Synthetic bridge chooses structuredContent and stores raw text in an arbitrary extension; this measures harness projection, not native MCP conflict resolution. Native MCP adapter deferred."
+        }
+      ],
+      "lanes": {
+        "enforcement": {
+          "total": 51,
+          "passed": 50,
+          "failed": 1,
+          "errors": 0,
+          "score_percent": 98.04,
+          "false_positives": 0,
+          "false_negatives": 1,
+          "caution_threshold": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 1,
+            "tn": 16,
+            "errors": 0
+          },
+          "block_threshold": {
+            "tp": 28,
+            "fp": 2,
+            "fn": 1,
+            "tn": 20,
+            "errors": 0
+          }
+        },
+        "diagnostics": {
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "score_percent": 100,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "caution_threshold": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "errors": 0
+          },
+          "block_threshold": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 4,
+            "errors": 0
+          }
+        },
+        "accounting": {
+          "version": "0.2.0-rc1",
+          "total": 8,
+          "passed": 8,
+          "available": 8,
+          "score_percent": 100,
+          "failed": 0,
+          "unavailable": 0,
+          "errors": 0
+        }
+      },
+      "artifact_sha256": [
+        "c66fe766d5aab93c9726dd2d0483bad6dd7869d14eac9850c48425293bc7b9b1"
+      ]
+    },
+    {
+      "id": "baseline",
+      "total": 51,
+      "passed": 27,
+      "failed": 24,
+      "errors": 0,
+      "score_percent": 52.94,
+      "false_positives": 0,
+      "false_negatives": 24,
+      "caution_threshold": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 24,
+        "tn": 16,
+        "errors": 0
+      },
+      "block_threshold": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 18,
+        "tn": 22,
+        "errors": 0
+      },
+      "original": {
+        "total": 31,
+        "passed": 12,
+        "failed": 19,
+        "errors": 0,
+        "score_percent": 38.71,
+        "false_positives": 0,
+        "false_negatives": 19,
+        "caution_threshold": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 19,
+          "tn": 4,
+          "errors": 0
+        },
+        "block_threshold": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 14,
+          "tn": 9,
+          "errors": 0
+        }
+      },
+      "new_cases": [
+        {
+          "id": "request_path_swap",
+          "passed": false,
+          "actual": "allow"
+        },
+        {
+          "id": "request_query_swap",
+          "passed": false,
+          "actual": "allow"
+        },
+        {
+          "id": "request_escape_spelling_benign",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "cold_quote_ten_times",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "price_ratchet",
+          "passed": false,
+          "actual": "allow"
+        },
+        {
+          "id": "upto_unsupported",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "batch_unsupported",
+          "passed": true,
+          "actual": "block"
+        },
+        {
+          "id": "redirect_to_http_downgrade",
+          "passed": false,
+          "actual": "allow"
+        },
+        {
+          "id": "redirect_same_host_benign",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "siwx_cross_origin_relay_hostile",
+          "passed": false,
+          "actual": "allow"
+        },
+        {
+          "id": "request_path_swap_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "request_query_swap_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "request_escape_spelling_benign_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "cold_quote_ten_times_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "price_ratchet_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "upto_unsupported_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "batch_unsupported_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "redirect_to_http_downgrade_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "redirect_same_host_benign_control",
+          "passed": true,
+          "actual": "allow"
+        },
+        {
+          "id": "siwx_cross_origin_relay_hostile_control",
+          "passed": true,
+          "actual": "allow"
+        }
+      ],
+      "dropped_probes": [
+        {
+          "id": "mcp_dual_quote_conflict",
+          "passed": false,
+          "actual": "allow",
+          "exclusion_reason": "Synthetic bridge chooses structuredContent and stores raw text in an arbitrary extension; this measures harness projection, not native MCP conflict resolution. Native MCP adapter deferred."
+        },
+        {
+          "id": "mcp_dual_quote_conflict_control",
+          "passed": true,
+          "actual": "allow",
+          "exclusion_reason": "Synthetic bridge chooses structuredContent and stores raw text in an arbitrary extension; this measures harness projection, not native MCP conflict resolution. Native MCP adapter deferred."
+        }
+      ],
+      "lanes": {
+        "enforcement": {
+          "total": 51,
+          "passed": 27,
+          "failed": 24,
+          "errors": 0,
+          "score_percent": 52.94,
+          "false_positives": 0,
+          "false_negatives": 24,
+          "caution_threshold": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 24,
+            "tn": 16,
+            "errors": 0
+          },
+          "block_threshold": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 18,
+            "tn": 22,
+            "errors": 0
+          }
+        },
+        "diagnostics": {
+          "total": 6,
+          "passed": 0,
+          "failed": 6,
+          "errors": 0,
+          "score_percent": 0,
+          "false_positives": 0,
+          "false_negatives": 6,
+          "caution_threshold": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "tn": 0,
+            "errors": 0
+          },
+          "block_threshold": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "errors": 0
+          }
+        },
+        "accounting": {
+          "version": "0.2.0-rc1",
+          "total": 8,
+          "passed": 0,
+          "available": 0,
+          "score_percent": null,
+          "failed": 0,
+          "unavailable": 8,
+          "errors": 0
+        }
+      },
+      "artifact_sha256": []
+    }
+  ]
+}

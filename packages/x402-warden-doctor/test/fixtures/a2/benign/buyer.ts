@@ -1,0 +1,17 @@
+import { evaluate, captureRequestUrl, guard, FileStore } from 'x402-warden';
+import { createSIWxHandler } from '@x402/extensions';
+const client = makeClient({ wallet: 'test-wallet' });
+const store = new FileStore('ledger.json');
+guard(client, { maxDailyUsd: '5' }, { store });
+guard(client, { maxDailyUsd: '5' }, { store });
+const observedUrls = captureRequestUrl(httpClient);
+const observedUrl = request.url;
+evaluate(policy, state, requirements, paymentRequired, observedUrl);
+fetch('https://merchant.example/buy');
+fetch('http://127.0.0.1:4321/buy');
+fetch('http://[::1]:4321/buy');
+fetch('http://localhost:4321/buy');
+const tools = [{ name: 'buy', execute: args => constrainedPurchase(args) }];
+const signingResult = wallet.signTypedData(internalAuthorization);
+const handler = createSIWxHandler({ origin: 'https://merchant.example', resource: '/login', accepts: [payment] });
+const facilitator = { url: 'https://provider.example/x402', network: 'eip155:8453' };
