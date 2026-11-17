@@ -21,7 +21,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # Cover runtime boundaries without an OS/runtime/SDK cross product.
+        include:
+          - os: ubuntu-latest
+            node: '22'
+            python: '3.11'
+          - os: macos-latest
+            node: current
+            python: '3.13'
+          - os: windows-latest
+            node: current
+            python: '3.13'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,22 +40,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
-      - name: Remember Node 22
-        run: node -e 'require("fs").appendFileSync(process.env.GITHUB_ENV, "CONSUMER_NODE_22=" + process.execPath + "\n")'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '26'
+          node-version: ${{ matrix.node == 'current' && 'node' || matrix.node }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.11'
-      - name: Remember Python 3.11
-        run: python -c 'import os,sys; open(os.environ["GITHUB_ENV"], "a").write("CONSUMER_PYTHON_311=" + sys.executable + "\n")'
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.13'
-      - name: Remember Python 3.13
-        run: python -c 'import os,sys; open(os.environ["GITHUB_ENV"], "a").write("CONSUMER_PYTHON_313=" + sys.executable + "\n")'
+          python-version: ${{ matrix.python }}
       - name: Offline consumer harness tests
         run: node --test tools/ci/consumer_install.test.mjs
       - name: Build release tree when the builder ships in this repository
@@ -57,9 +55,25 @@ jobs:
             echo "CONSUMER_TREE=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
           fi
       - name: Consumer matrix plan
-        run: node tools/ci/consumer_install.mjs --tree "$CONSUMER_TREE" --plan
+        run: node tools/ci/consumer_install.mjs --tree "$CONSUMER_TREE" --node '${{ matrix.node }}' --python '${{ matrix.python }}' --plan
+      - name: Audit shipped Python dependencies (once, no test or build extras)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python -m venv "$RUNNER_TEMP/consumer-audit"
+          AUDIT_PYTHON="$RUNNER_TEMP/consumer-audit/bin/python"
+          "$AUDIT_PYTHON" -m pip install pip-audit
+          "$AUDIT_PYTHON" - "$CONSUMER_TREE" "$RUNNER_TEMP/consumer-audit-requirements.txt" <<'PY'
+          import pathlib, sys, tomllib
+          project = tomllib.loads((pathlib.Path(sys.argv[1]) / "packages/x402-warden-py/pyproject.toml").read_text())["project"]
+          requirements = list(project["dependencies"])
+          for extra in ("sdk", "crypto"):
+              requirements.extend(project["optional-dependencies"][extra])
+          pathlib.Path(sys.argv[2]).write_text("\n".join(requirements) + "\n")
+          PY
+          mkdir -p verification/release
+          "$AUDIT_PYTHON" -m pip_audit --strict -r "$RUNNER_TEMP/consumer-audit-requirements.txt" --format=json --output verification/release/consumer-pip-audit.json
       - name: Build, inspect, install and exercise published artifacts
-        run: node tools/ci/consumer_install.mjs --tree "$CONSUMER_TREE"
+        run: node tools/ci/consumer_install.mjs --tree "$CONSUMER_TREE" --node '${{ matrix.node }}' --python '${{ matrix.python }}'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

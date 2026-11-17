@@ -11,18 +11,20 @@ export function parseArgs(args) {
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--plan' && !result.plan) result.plan = true;
     else if (args[i] === '--tree' && !result.tree && args[i + 1] && !args[i + 1].startsWith('--')) result.tree = resolve(args[++i]);
+    else if (args[i] === '--node' && !result.node && ['22', 'current'].includes(args[i + 1])) result.node = args[++i];
+    else if (args[i] === '--python' && !result.python && ['3.11', '3.13'].includes(args[i + 1])) result.python = args[++i];
     else throw Error(`Unknown, duplicate or incomplete argument: ${args[i]}`);
   }
-  if (!result.tree) throw Error('Usage: node tools/ci/consumer_install.mjs --tree DIR [--plan]');
+  if (!result.tree) throw Error('Usage: node tools/ci/consumer_install.mjs --tree DIR [--node 22|current] [--python 3.11|3.13] [--plan]');
   return result;
 }
 
-export function buildMatrix() {
+export function buildMatrix({ node, python } = {}) {
   return [
     ...['22', 'current'].flatMap(runtime => ['2.23.0', '2.30.0', 'latest'].map(sdk => ({ kind: 'npm', runtime, sdk }))),
     ...['3.11', '3.13'].flatMap(runtime => ['2.20.0', '2.28.0', null].map(sdk => ({ kind: 'python', runtime, sdk }))),
     ...['22', 'current'].map(runtime => ({ kind: 'doctor', runtime })),
-  ];
+  ].filter(cell => cell.kind === 'python' ? !python || cell.runtime === python : !node || cell.runtime === node);
 }
 
 export function checkContents(actual, expected, label = 'artifact') {
@@ -57,7 +59,7 @@ function outside(tree, dir) {
 export async function main(args = process.argv.slice(2)) {
   const options = parseArgs(args);
   validateTree(options.tree);
-  const report = { tree: options.tree, matrix: buildMatrix(), steps: [], skipped: [], environments: [], notes: [
+  const report = { tree: options.tree, matrix: buildMatrix(options), steps: [], skipped: [], environments: [], notes: [
     'npm provenance requires a public repository and is deferred to P6.08; no --provenance flag is used.',
     'PyPI Trusted Publishing requires registry identity/publication and is deferred to P6.08; twine check validates distributions only.',
     'Wheel contents use an explicit contract in consumer_install.mjs because expected-files.json currently lists npm packages only.',
@@ -116,18 +118,24 @@ export async function main(args = process.argv.slice(2)) {
       await npm(`publish dry-run ${name}`, ['publish', '--dry-run', '--json', tarballs[name]], work);
     }
     const nodes = { current: process.execPath };
-    const node22 = process.env.CONSUMER_NODE_22 || (process.versions.node.startsWith('22.') ? process.execPath : 'node22');
-    const probe22 = await run('probe Node 22', node22, ['--version'], work, {}, true);
-    if (probe22.code === 0 && /^v22\./.test(probe22.stdout.trim())) nodes['22'] = node22;
-    else report.skipped.push({ runtime: 'Node 22', reason: 'Unavailable; set CONSUMER_NODE_22 to the Node 22 executable.' });
+    if (!options.node || options.node === '22') {
+      const node22 = process.env.CONSUMER_NODE_22 || (process.versions.node.startsWith('22.') ? process.execPath : 'node22');
+      const probe22 = await run('probe Node 22', node22, ['--version'], work, {}, true);
+      if (probe22.code === 0 && /^v22\./.test(probe22.stdout.trim())) nodes['22'] = node22;
+      else if (options.node) throw Error('Required Node 22 unavailable; set CONSUMER_NODE_22 to the Node 22 executable.');
+      else report.skipped.push({ runtime: 'Node 22', reason: 'Unavailable; set CONSUMER_NODE_22 to the Node 22 executable.' });
+    }
     const pythons = {};
-    for (const version of ['3.11', '3.13']) {
+    for (const version of options.python ? [options.python] : ['3.11', '3.13']) {
       const candidates = [[process.env[`CONSUMER_PYTHON_${version.replace('.', '')}`]], [`python${version}`], ...(process.platform === 'win32' ? [['py', `-${version}`]] : []), ['python']].filter(c => c[0]);
       for (const [cmd, ...prefix] of candidates) {
         const probe = await run(`probe Python ${version}`, cmd, [...prefix, '-c', 'import sys; print("%s.%s" % sys.version_info[:2]); print(sys.executable)'], work, {}, true);
         if (!probe.code && probe.stdout.trim().split(/\r?\n/)[0] === version) { pythons[version] = probe.stdout.trim().split(/\r?\n/)[1]; break; }
       }
-      if (!pythons[version]) report.skipped.push({ runtime: `Python ${version}`, reason: 'Interpreter unavailable on this runner.' });
+      if (!pythons[version]) {
+        if (options.python) throw Error(`Required Python ${version} unavailable on this runner.`);
+        report.skipped.push({ runtime: `Python ${version}`, reason: 'Interpreter unavailable on this runner.' });
+      }
     }
     // The build interpreter need not be a matrix interpreter. Missing matrix
     // versions are skipped, while the runner's Python can still build artifacts.
