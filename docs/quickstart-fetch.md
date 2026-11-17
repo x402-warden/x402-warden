@@ -1,6 +1,6 @@
 # Quickstart: fetch
 
-Run this example from the repository root with Node >=22.8.0.
+Run this example from the repository root with Node >=22.8.0 (check with `node --version`).
 The Gauntlet range is a local fake seller that the example starts by calling
 `startRange()` from [gauntlet/server.mjs](../gauntlet/server.mjs), listening on
 `127.0.0.1` at an automatically assigned port; the example requests `/s/benign`.
@@ -30,6 +30,8 @@ part of `x402-warden`. On 2026-11-14, `npm audit --omit=dev` in
 `packages/x402-warden` reported no vulnerabilities; the full audit reported 4
 moderate advisories in the coverage tool `c8`, a development dependency that is
 not published.
+The `packages/x402-warden` install also prints a short audit notice; both notices
+are safe to ignore for this quickstart.
 
 The repository compatibility package supplies the installed `@x402/fetch` adapter at SDK 2.30 through its version alias.
 For an application, install `x402-warden`, `@x402/core@2.30.0`, `@x402/fetch@2.30.0`.

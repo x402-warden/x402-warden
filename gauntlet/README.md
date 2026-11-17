@@ -10,11 +10,13 @@ in `results/` and the P4.09 entry in `CORPUS_CHANGELOG.md` / `KNOWN_FAILURES.md`
 
 ## Reproduce the published results
 
-After installing dependencies with `npm ci` in this directory and providing the
-warden build described below, run from this directory:
+Run these preparation and reproduction commands from the repository root:
 
 ```sh
-npm run all
+npm ci --prefix packages/x402-warden --ignore-scripts
+npm run build --prefix packages/x402-warden
+npm ci --prefix gauntlet --ignore-scripts
+npm run all --prefix gauntlet
 ```
 
 This runs both subjects, accounting and the unscored known-gap demonstrations in

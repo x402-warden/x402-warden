@@ -18,7 +18,19 @@ npm run build --prefix packages/x402-warden && node examples/quickstart/fetch.mj
 python -m venv packages/x402-warden-py/.venv
 ```
 
-Activate the environment as described in the [Python quickstart](docs/quickstart-python.md), then run:
+Activate the environment on POSIX shells:
+
+```sh
+source packages/x402-warden-py/.venv/bin/activate
+```
+
+Or in Windows PowerShell:
+
+```powershell
+packages/x402-warden-py/.venv\Scripts\Activate.ps1
+```
+
+Then run:
 
 ```sh
 python -m pip install -e "packages/x402-warden-py[sdk]" "x402[httpx]==2.27.0"

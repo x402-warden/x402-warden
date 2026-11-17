@@ -1,6 +1,6 @@
 # Quickstart: Axios
 
-Run this example from the repository root with Node >=22.8.0.
+Run this example from the repository root with Node >=22.8.0 (check with `node --version`).
 It launches [the local range](../gauntlet/server.mjs) and requests its benign endpoint.
 No wallet is needed: the $0.01 quote is blocked with a $0 ceiling, then allowed
 with a $0.01 ceiling on the same endpoint. The inert scheme stops without signing;
@@ -28,6 +28,8 @@ part of `x402-warden`. On 2026-11-14, `npm audit --omit=dev` in
 `packages/x402-warden` reported no vulnerabilities; the full audit reported 4
 moderate advisories in the coverage tool `c8`, a development dependency that is
 not published.
+The `packages/x402-warden` install also prints a short audit notice; both notices
+are safe to ignore for this quickstart.
 
 The repository compatibility package supplies the installed `@x402/axios` adapter at SDK 2.30 through its version alias.
 For an application, install `x402-warden`, `@x402/core@2.30.0`, `@x402/axios@2.30.0` and `axios`.

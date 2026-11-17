@@ -14,16 +14,24 @@ It refuses `upto`, `batch`, and unknown schemes (`scheme_not_supported`), plus `
 These mechanisms need deposit and voucher accounting rather than single-payment accounting; session-based systems such as Stripe/Tempo MPP are not covered.
 See [coverage limits](limitations.md#which-payments-the-guard-signs) and Gauntlet's `upto_explicit_refusal` case in the [corpus plan](../gauntlet/CORPUS_1.0_PLAN.md#part-c-the-lane-5-ranked-cases-that-fit-a-buyer-benchmark).
 
-Create and activate a virtual environment before installing dependencies:
+Create a virtual environment before installing dependencies:
 
 ```sh
 python -m venv packages/x402-warden-py/.venv
 ```
 
-On POSIX shells, run `source packages/x402-warden-py/.venv/bin/activate`.
-On Windows PowerShell, run `packages/x402-warden-py/.venv/Scripts/Activate.ps1`;
-if script execution is disabled, use `packages/x402-warden-py/.venv/Scripts/python.exe`
-in place of `python` for the install command. The runner selects this environment.
+On Windows, install with the environment's Python directly:
+
+```powershell
+packages/x402-warden-py/.venv/Scripts/python.exe -m pip install -e "packages/x402-warden-py[sdk]" "x402[httpx]==2.27.0"
+```
+
+The runner selects this environment, so activation is not required.
+
+To install with an activated environment, run
+`source packages/x402-warden-py/.venv/bin/activate` on POSIX shells or
+`packages/x402-warden-py/.venv/Scripts/Activate.ps1` in Windows PowerShell.
+Then run:
 
 ```sh
 python -m pip install -e "packages/x402-warden-py[sdk]" "x402[httpx]==2.27.0"
