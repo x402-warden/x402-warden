@@ -19,7 +19,7 @@ export interface Report {
   assessment?: 'heuristic review aids; not a security certification';
   dependencies?: DependencyIdentity[];
   tool: 'x402-warden-doctor';
-  version: '0.1.0';
+  version: '0.9.0';
   score: number | null;
   grade: 'A' | 'B' | 'C' | 'D' | 'F' | 'n/a';
   applicable: boolean;

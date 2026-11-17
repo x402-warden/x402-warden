@@ -42,7 +42,7 @@ function makeReport(findings: Finding[], applicable: boolean, filesScanned: numb
   findings.sort((a, b) => severityRank[b.severity] - severityRank[a.severity] || a.evidence.file.localeCompare(b.evidence.file)
     || a.evidence.line - b.evidence.line || a.id.localeCompare(b.id));
   return {
-    tool: 'x402-warden-doctor', version: '0.1.0', score,
+    tool: 'x402-warden-doctor', version: '0.9.0', score,
     assessment: 'heuristic review aids; not a security certification',
     grade: score === null ? 'n/a' : score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : score >= 60 ? 'D' : 'F',
     applicable, filesScanned, skippedFiles, incomplete, findings,

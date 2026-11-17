@@ -466,7 +466,7 @@ test('CLI supports JSON, SARIF, badge, human and threshold exit codes', async ()
 });
 test('CLI usage, invalid options and paths return deterministic exit codes', async () => {
   assert.equal((await cli('--help')).status, 0);
-  assert.equal((await cli('--version')).stdout.trim(), '0.1.0');
+  assert.equal((await cli('--version')).stdout.trim(), '0.9.0');
   for (const args of [['--wat'], ['--fail-on'], ['--output'], ['--ignore'], ['--ignore='], ['--ignore', '--json'], ['--ignore', '!buyer.ts'], ['--fail-on', 'bogus'], ['--json', '--sarif'], ['a', 'b'], ['missing-directory']])
     assert.equal((await cli(...args)).status, 2, args.join(' '));
 });

@@ -17,6 +17,14 @@ on:
         description: Build and check distributions without publishing
         type: boolean
         default: true
+      prerelease:
+        description: Attach artifacts to a private draft prerelease (requires dry_run)
+        type: boolean
+        default: false
+      release_tag:
+        description: Draft prerelease tag (v0.9.0-beta.N)
+        type: string
+        default: v0.9.0-beta.1
 
 permissions: {}
 
@@ -52,6 +60,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
+      - name: Require safe prerelease inputs
+        if: ${{ inputs.prerelease }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          [[ "$DRY_RUN" = true ]]
+          [[ "$RELEASE_TAG" =~ ^v0\.9\.0-beta\.[1-9][0-9]*$ ]]
+          node -e 'for (const p of ["x402-warden", "x402-warden-doctor"]) { if (JSON.parse(require("fs").readFileSync(`packages/${p}/package.json`)).version !== "0.9.0") process.exit(1); }'
+          python -c 'import pathlib,tomllib; assert tomllib.loads(pathlib.Path("packages/x402-warden-py/pyproject.toml").read_text())["project"]["version"] == "0.9.0"'
       - name: Install, build and test guard
         working-directory: packages/x402-warden
         run: |
@@ -85,12 +103,16 @@ jobs:
         run: |
           node --test tools/release/test/validate_workflows.test.mjs
           node tools/release/validate_workflows.mjs
-      - name: Consumer installation and package contents
+      - name: Consumer installation
+        if: ${{ !inputs.prerelease }}
+        run: node tools/ci/consumer_install.mjs --tree .
+      - name: Package contents and CI tool tests
         run: |
-          node tools/ci/consumer_install.mjs --tree .
           node tools/release/check_pack.mjs
+          node --test tools/ci/
 
   npm:
+    if: ${{ !inputs.prerelease }}
     needs: verify
     runs-on: ubuntu-latest
     environment: npm-publish
@@ -129,6 +151,7 @@ jobs:
           if-no-files-found: error
 
   pypi:
+    if: ${{ !inputs.prerelease }}
     needs: verify
     runs-on: ubuntu-latest
     environment: pypi-publish
@@ -155,6 +178,49 @@ jobs:
           name: pypi-distributions
           path: dist/*
           if-no-files-found: error
+
+  prerelease:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease && inputs.dry_run }}
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Build and check prerelease distributions
+        run: |
+          mkdir -p dist
+          for package in x402-warden x402-warden-doctor; do
+            npm ci --ignore-scripts --prefix "packages/$package"
+            (cd "packages/$package" && npm pack --pack-destination "$GITHUB_WORKSPACE/dist")
+          done
+          node tools/release/check_pack.mjs
+          python -m pip install build twine
+          python -m build --outdir dist packages/x402-warden-py
+          python -m twine check dist/*whl dist/*tar.gz
+          (cd dist && sha256sum *.tgz *.whl *.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prerelease-distributions
+          path: dist/*
+          if-no-files-found: error
+      - name: Attach artifacts to a private draft prerelease
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$(gh api "repos/$GH_REPO" --jq .private)" = true ]]
+          gh release create "$RELEASE_TAG" dist/* --target "$RELEASE_SHA" --draft --prerelease --title "0.9.0 beta ($RELEASE_TAG)" --notes-file CHANGELOG.md
 
   github-release:
     needs: [npm, pypi]

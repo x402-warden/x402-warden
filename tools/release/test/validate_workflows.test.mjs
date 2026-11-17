@@ -84,3 +84,28 @@ test('all new workflow files pass', () => {
     assert.deepEqual(validateWorkflow(source), [], name);
   }
 });
+
+test('prerelease dispatch isolates registry jobs and attaches checksummed private draft assets', () => {
+  const workflow = parseWorkflow(readFileSync(new URL('../../../.github/workflows/release.yml', import.meta.url), 'utf8'));
+  const inputs = workflow.on.workflow_dispatch.inputs;
+  assert.equal(inputs.dry_run.default, true);
+  assert.equal(inputs.prerelease.default, false);
+  assert.equal(inputs.release_tag.default, 'v0.9.0-beta.1');
+  for (const name of ['npm', 'pypi']) assert.equal(workflow.jobs[name].if, '${{ !inputs.prerelease }}');
+  const job = workflow.jobs.prerelease;
+  assert.equal(job.if, "${{ github.event_name == 'workflow_dispatch' && inputs.prerelease && inputs.dry_run }}");
+  assert.equal(job.needs, 'verify');
+  assert.deepEqual(job.permissions, { contents: 'write' });
+  assert.equal(job.environment, undefined);
+  const verify = workflow.jobs.verify.steps;
+  const guard = verify.find(step => step.name === 'Require safe prerelease inputs');
+  assert.equal(guard.if, '${{ inputs.prerelease }}');
+  assert.match(guard.run, /\[\[ "\$DRY_RUN" = true \]\]/);
+  const consumer = verify.find(step => step.run?.includes('consumer_install.mjs'));
+  assert.equal(consumer.if, '${{ !inputs.prerelease }}');
+  const scripts = job.steps.map(step => step.run || '').join('\n');
+  assert.doesNotMatch(scripts, /npm publish|twine upload|gh-action-pypi-publish/);
+  assert.match(scripts, /sha256sum .* > SHA256SUMS/);
+  assert.match(scripts, /gh api "repos\/\$GH_REPO" --jq \.private/);
+  assert.match(scripts, /gh release create .*dist\/\*.*--target "\$RELEASE_SHA" --draft --prerelease/);
+});
