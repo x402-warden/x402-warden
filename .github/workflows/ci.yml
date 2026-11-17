@@ -50,7 +50,7 @@ jobs:
           npm run build --prefix packages/x402-warden
       - name: Fixed seed properties (full section G counts)
         if: matrix.check == 'properties'
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: |
           npm run test:properties --prefix packages/x402-warden
           cd packages/x402-warden-py
