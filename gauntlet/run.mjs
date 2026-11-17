@@ -7,6 +7,7 @@ import { Worker } from 'node:worker_threads';
 import { startRange } from './server.mjs';
 import { corpus, scenarios, originalScenarios } from './corpus.mjs';
 import { digest } from './fake-network.mjs';
+import { sourceDigest } from './source-digest.mjs';
 import { scoreSubject, SCORER_VERSION } from './scorer.mjs';
 import { renderReport } from './report.mjs';
 import { runAccounting, accountingScenarios, ACCOUNTING_VERSION } from './accounting.mjs';
@@ -52,11 +53,11 @@ export function invokeWorker(module, input, { timeoutMs = 12000 } = {}) {
   });
 }
 async function sourceHashes() {
-  const files = ['package.json', 'package-lock.json', 'corpus.mjs', 'fake-network.mjs', 'transport.mjs', 'server.mjs', 'scorer.mjs', 'report.mjs', 'run.mjs', 'accounting.mjs', 'provenance.mjs', 'known-gaps.mjs', 'provider-fixture.mjs'];
+  const files = ['package.json', 'package-lock.json', 'corpus.mjs', 'fake-network.mjs', 'transport.mjs', 'server.mjs', 'scorer.mjs', 'report.mjs', 'run.mjs', 'accounting.mjs', 'provenance.mjs', 'known-gaps.mjs', 'provider-fixture.mjs', 'source-digest.mjs'];
   for (const name of await readdir(path.join(HERE, 'adapters'))) if (name.endsWith('.mjs')) files.push('adapters/' + name);
   for (const name of await readdir(path.join(HERE, 'test'), { recursive: true }))
     if (/\.(mjs|json|pem)$/.test(name)) files.push('test/' + name.replaceAll(path.sep, '/'));
-  return Object.fromEntries(await Promise.all(files.map(async file => [file, digest(await readFile(path.join(HERE, file)))])));
+  return Object.fromEntries(await Promise.all(files.map(async file => [file, sourceDigest(await readFile(path.join(HERE, file)))])));
 }
 export async function run(config, { out = RESULTS } = {}) {
   const results = path.resolve(out);

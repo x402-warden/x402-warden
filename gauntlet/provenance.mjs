@@ -2,15 +2,16 @@ import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { digest } from './fake-network.mjs';
+import { sourceDigest } from './source-digest.mjs';
 import { wardenUrl } from './adapters/accounting.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
-async function tree(directory, suffix) {
+async function tree(directory, suffix, hash = digest) {
   const files = {};
   async function visit(dir, prefix = '') {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       if (entry.isDirectory()) await visit(path.join(dir, entry.name), prefix + entry.name + '/');
-      else if (entry.name.endsWith(suffix)) files[prefix + entry.name] = digest(await readFile(path.join(dir, entry.name)));
+      else if (entry.name.endsWith(suffix)) files[prefix + entry.name] = hash(await readFile(path.join(dir, entry.name)));
     }
   }
   await visit(directory);
@@ -24,8 +25,8 @@ export async function accountingProvenance() {
       'index.js': digest(await readFile(wardenUrl)),
       ...Object.fromEntries(Object.entries(await tree(path.join(packageDir, 'dist/src'), '.js')).map(([file, hash]) => ['src/' + file, hash])),
     }).sort());
-  const sources = await tree(path.join(packageDir, 'src'), '.ts');
-  const vectors = await tree(path.join(repo, 'spec/policy/vectors'), '.json');
+  const sources = await tree(path.join(packageDir, 'src'), '.ts', sourceDigest);
+  const vectors = await tree(path.join(repo, 'spec/policy/vectors'), '.json', sourceDigest);
   const sdk = {};
   for (const name of ['core', 'fetch']) {
     const directory = fileURLToPath(new URL('node_modules/@x402/' + name + '/', import.meta.url));
@@ -46,7 +47,7 @@ export async function accountingProvenance() {
     }
   } catch (error) { commit_error = error.message; }
   return { commit, ...(commit_error ? { commit_error } : {}),
-    note: 'Working tree bytes, not a clean-commit claim; source may differ from build. No rebuild performed.',
+    note: 'Working tree source and vector hashes normalize CRLF to LF. Build and SDK hashes use raw bytes. Source may differ from the build.',
     warden_module: path.relative(repo, fileURLToPath(wardenUrl)).replaceAll('\\', '/'), build_files: build, artifact_sha256: digest(JSON.stringify(build)),
     source_files: sources, source_sha256: digest(JSON.stringify(sources)),
     vector_files: vectors, vector_set_sha256: digest(JSON.stringify(vectors)), sdk };

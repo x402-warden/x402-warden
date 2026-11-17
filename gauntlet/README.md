@@ -55,11 +55,11 @@ The baseline pins both `@x402/core` and `@x402/fetch` to **2.30.0** in
 pins. The warden uses the existing `packages/x402-warden/dist/index.js`
 build, without rebuilding it. The published manifest records its guard build
 hash as `accounting_provenance.artifact_sha256`:
-`22ecdd15c7cc7fa730a27224c881c58534d53038a2a6904b2be082559d197eaf`.
+`c66fe766d5aab93c9726dd2d0483bad6dd7869d14eac9850c48425293bc7b9b1`.
 Subject results also record `artifact_sha256`, individual build file hashes and
 the guard version (**0.9.0**). The comparison enforces these recorded bytes;
-a different build requires an explicit results refresh. Source hashes are
-recorded separately and do not substitute for the build hash.
+a different build requires an explicit results refresh. Source and policy vector
+hashes normalize CRLF to LF so they match across checkouts.
 
 ## Current corpus: 1.0.0-rc2 / scorer 0.6.0
 

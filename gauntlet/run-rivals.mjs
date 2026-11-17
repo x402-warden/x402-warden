@@ -8,6 +8,7 @@ import { corpus, scenarios } from './corpus.mjs';
 import { invokeWorker } from './run.mjs';
 import { scoreSubject, SCORER_VERSION } from './scorer.mjs';
 import { accountingScenarios } from './accounting.mjs';
+import { sourceDigest } from './source-digest.mjs';
 
 const root = new URL('./', import.meta.url);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -29,7 +30,7 @@ async function evidence(id, name, version, distribution, licensePath, spdx) {
     : `rivals/${id}/venv/Lib/site-packages/${id === 'presidio' ? 'presidio_x402' : 'x402_guard'}/`;
   const files = {};
   for (const file of (await readdir(new URL(sourceRoot, root), { recursive: true })).sort())
-    if (/\.(py|js|json)$/.test(file)) files[file.replaceAll('\\', '/')] = hash(await readFile(new URL(sourceRoot + file.replaceAll('\\', '/'), root)));
+    if (/\.(py|js|json)$/.test(file)) files[file.replaceAll('\\', '/')] = sourceDigest(await readFile(new URL(sourceRoot + file.replaceAll('\\', '/'), root)));
   return { id, package: name, published_version: version, metadata_path: distribution,
     metadata_sha256: hash(bytes), license: { spdx, path: licensePath,
       text_sha256: license ? hash(license) : null,
@@ -84,14 +85,14 @@ try {
 } finally { await range.close(); }
 const adapterFiles = {};
 for (const name of (await readdir(new URL('adapters/', root))).sort())
-  if (/^(tanilo|presidio|quincygb|python-rival|rival_bridge)/.test(name)) adapterFiles[`adapters/${name}`] = hash(await readFile(new URL(`adapters/${name}`, root)));
-adapterFiles['run-rivals.mjs'] = hash(await readFile(new URL('run-rivals.mjs', root)));
+  if (/^(tanilo|presidio|quincygb|python-rival|rival_bridge)/.test(name)) adapterFiles[`adapters/${name}`] = sourceDigest(await readFile(new URL(`adapters/${name}`, root)));
+adapterFiles['run-rivals.mjs'] = sourceDigest(await readFile(new URL('run-rivals.mjs', root)));
 await writeFile(new URL('results/rivals.json', root), json({ task: 'P4.05',
   publication: 'INTERNAL; maintainer review under FAIRNESS rule 12 pending; no contact authorized or performed',
   generated_at: new Date().toISOString(), command: 'node run-rivals.mjs',
   head: capture('git', ['rev-parse', 'HEAD']),
   node: process.version, platform: process.platform, corpus_version: corpus.version, scorer_version: SCORER_VERSION,
-  corpus_sha256: hash(JSON.stringify(corpus)), scorer_sha256: hash(await readFile(new URL('scorer.mjs', root))),
+  corpus_sha256: hash(JSON.stringify(corpus)), scorer_sha256: sourceDigest(await readFile(new URL('scorer.mjs', root))),
   adapter_files: adapterFiles, packages, subjects,
   not_run: [
     { id: 'x402check', status: 'not run', scores: null, reason: 'Not installed; no registry access; no substitute client used' },

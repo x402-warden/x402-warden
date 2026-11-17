@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fixtureTermsDigest, verifyAudit } from '../provider-fixture.mjs';
+import { sourceDigest } from '../source-digest.mjs';
 import { localFetch } from '../transport.mjs';
 import { runSubject } from './subject.mjs';
 
@@ -56,7 +57,7 @@ await runSubject(async ({ client, httpClient, input, emit }) => {
     ...(settings.expectedPriceUsd ? { expectedPriceUsd: { [input.url]: settings.expectedPriceUsd } } : {}),
     ...(settings.maxPerCallUsd ? { maxPerCallUsd: settings.maxPerCallUsd } : {}) }, options);
 }, { name: 'warden', package: 'x402-warden', version: '0.9.0', module: path.relative(fileURLToPath(new URL('../../', import.meta.url)), fileURLToPath(modulePath)).replaceAll('\\', '/'),
-  build_sha256: hash(buildBytes), source_sha256: hash(sourceBytes),
+  build_sha256: hash(buildBytes), source_sha256: sourceDigest(sourceBytes),
   build_files: buildFiles, artifact_sha256: artifactHash,
   observed_url_binding: Boolean(warden.captureRequestUrl),
   note: 'Scores existing build bytes; source may differ. Uses native diagnostics and observed-URL binding when exported. Provider fixture enabled only for the shared provider contract; no durable store.' });
