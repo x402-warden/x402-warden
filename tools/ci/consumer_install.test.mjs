@@ -38,7 +38,7 @@ test('three workflow jobs cover OS/runtime boundaries with seven consumer enviro
     assert.deepEqual(matrix.filter(c => c.kind === 'doctor'), [{ kind: 'doctor', runtime: cell.node }]);
   }
   const steps = job.steps;
-  assert.equal(steps.find(s => s.uses?.startsWith('actions/setup-node@')).with['node-version'], "${{ matrix.node == 'current' && 'node' || matrix.node }}");
+  assert.equal(steps.find(s => s.uses?.startsWith('actions/setup-node@')).with['node-version'], "${{ matrix.node == 'current' && '26' || matrix.node }}");
   assert.equal(steps.find(s => s.uses?.startsWith('actions/setup-python@')).with['python-version'], '${{ matrix.python }}');
   for (const step of steps.filter(s => s.run?.startsWith('node tools/ci/consumer_install.mjs'))) {
     assert.ok(step.run.includes("--node '${{ matrix.node }}' --python '${{ matrix.python }}'"));
