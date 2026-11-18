@@ -257,7 +257,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     env:
       GAUNTLET_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -278,6 +278,10 @@ jobs:
         working-directory: gauntlet
         run: |
           npm ci --ignore-scripts
+      - name: Reproduce committed Gauntlet results
+        if: ${{ !cancelled() }}
+        working-directory: gauntlet
+        run: npm run all
       - name: Run Gauntlet
         run: |
           node gauntlet/run.mjs

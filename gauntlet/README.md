@@ -25,6 +25,7 @@ a temporary results directory, compares their normalized projection with
 `OK: gauntlet projection matches results/`. Any difference prints its field path,
 expected value and actual value and exits non-zero unless `--write` is selected.
 Integration errors also fail.
+The CI Gauntlet job runs this comparison on Linux, macOS, and Windows.
 `npm run all -- --write` explicitly refreshes the generated results after a
 successful run; frozen `*-reference.json` files remain intact for regression checks.
 `tools/ci/check_gauntlet.mjs` maps only the former subject id in historical
