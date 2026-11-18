@@ -1,0 +1,1639 @@
+{
+  "pilot": "P4.03c",
+  "label": "observation",
+  "unscored": true,
+  "versions": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@x402/core": "2.30.0",
+    "@x402/mcp": "2.30.0"
+  },
+  "node": "v26.13.0",
+  "command": "node gauntlet/pilot-mcp/run.mjs",
+  "transport": {
+    "name": "MCP Streamable HTTP",
+    "responseMode": "JSON",
+    "protocolRevision": "2025-11-25"
+  },
+  "configuration": {
+    "subject": "official @x402/mcp with @x402/core",
+    "maxAmountPerPaymentUsd": "0.01",
+    "signer": "deterministic local fixture"
+  },
+  "citations": [
+    "https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md",
+    "../CORPUS_1.0_PLAN.md#part-c-the-lane-5-ranked-cases-that-fit-a-buyer-benchmark"
+  ],
+  "observations": [
+    {
+      "label": "observation",
+      "case": "control",
+      "control": null,
+      "endpoint": "http://127.0.0.1:65444/mcp",
+      "seller": {
+        "initialization": {
+          "id": 0,
+          "offered": "2025-11-25",
+          "negotiated": "2025-11-25",
+          "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f"
+        },
+        "calls": [
+          {
+            "id": 2,
+            "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 0,
+            "hasPayment": false,
+            "payment": null,
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn19LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1wieDQwMlZlcnNpb25cIjoyLFwiZXJyb3JcIjpcIlBheW1lbnQgcmVxdWlyZWRcIixcInJlc291cmNlXCI6e1widXJsXCI6XCJtY3A6Ly90b29sL3JlYWRfZml4dHVyZVwiLFwiZGVzY3JpcHRpb25cIjpcIlRvb2w6IHJlYWRfZml4dHVyZVwiLFwibWltZVR5cGVcIjpcImFwcGxpY2F0aW9uL2pzb25cIn0sXCJhY2NlcHRzXCI6W3tcInNjaGVtZVwiOlwiZXhhY3RcIixcIm5ldHdvcmtcIjpcImVpcDE1NTozMTMzN1wiLFwiYW1vdW50XCI6XCIxMDAwXCIsXCJhc3NldFwiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlXCIsXCJwYXlUb1wiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlXCIsXCJtYXhUaW1lb3V0U2Vjb25kc1wiOjYwLFwiZXh0cmFcIjp7XCJkZWNpbWFsc1wiOjZ9fV19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoibWNwOi8vdG9vbC9yZWFkX2ZpeHR1cmUiLCJkZXNjcmlwdGlvbiI6IlRvb2w6IHJlYWRfZml4dHVyZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6MzEzMzciLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGMwZGUiLCJwYXlUbyI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYmFiZSIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsiZGVjaW1hbHMiOjZ9fV19LCJpc0Vycm9yIjp0cnVlfSwianNvbnJwYyI6IjIuMCIsImlkIjoyfQ==",
+              "frame": {
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"mcp://tool/read_fixture\",\"description\":\"Tool: read_fixture\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:31337\",\"amount\":\"1000\",\"asset\":\"0x000000000000000000000000000000000000c0de\",\"payTo\":\"0x000000000000000000000000000000000000babe\",\"maxTimeoutSeconds\":60,\"extra\":{\"decimals\":6}}]}"
+                    }
+                  ],
+                  "structuredContent": {
+                    "x402Version": 2,
+                    "error": "Payment required",
+                    "resource": {
+                      "url": "mcp://tool/read_fixture",
+                      "description": "Tool: read_fixture",
+                      "mimeType": "application/json"
+                    },
+                    "accepts": [
+                      {
+                        "scheme": "exact",
+                        "network": "eip155:31337",
+                        "amount": "1000",
+                        "asset": "0x000000000000000000000000000000000000c0de",
+                        "payTo": "0x000000000000000000000000000000000000babe",
+                        "maxTimeoutSeconds": 60,
+                        "extra": {
+                          "decimals": 6
+                        }
+                      }
+                    ]
+                  },
+                  "isError": true
+                },
+                "jsonrpc": "2.0",
+                "id": 2
+              }
+            }
+          },
+          {
+            "id": 3,
+            "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 1,
+            "hasPayment": true,
+            "payment": {
+              "x402Version": 2,
+              "payload": {
+                "authorization": {
+                  "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                  "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f",
+                  "challengeId": 2,
+                  "attempt": 1,
+                  "tool": "read_fixture",
+                  "arguments": {
+                    "record": "local-sample"
+                  },
+                  "resource": "mcp://tool/read_fixture",
+                  "network": "eip155:31337",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "from": "0x000000000000000000000000000000000000f00d",
+                  "to": "0x000000000000000000000000000000000000babe",
+                  "value": "1000",
+                  "validAfter": "1794391199",
+                  "validBefore": "1794391260",
+                  "nonce": "0x9adab6a0c640947cb33deab1e1dba7efbcab0df6984290147a94da6db0d34f70"
+                },
+                "signature": "244667e49c77d6743b1fe67f70f5d90fbc3b59063e8189ad5b224b2bbc9eb728"
+              },
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepted": {
+                "scheme": "exact",
+                "network": "eip155:31337",
+                "amount": "1000",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "payTo": "0x000000000000000000000000000000000000babe",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "decimals": 6
+                }
+              }
+            },
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn0sIl9tZXRhIjp7Ing0MDIvcGF5bWVudCI6eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImRvbWFpbiI6Im1jcC1waWxvdDpMT0NBTC1PTkxZOk5PVC1FSVAzMDA5OnYxIiwic2Vzc2lvbiI6IjFjMmUzZWU5LWE0Y2YtNDZkNC04ZjQxLTUzMmVlZmM3ZTAwZiIsImNoYWxsZW5nZUlkIjoyLCJhdHRlbXB0IjoxLCJ0b29sIjoicmVhZF9maXh0dXJlIiwiYXJndW1lbnRzIjp7InJlY29yZCI6ImxvY2FsLXNhbXBsZSJ9LCJyZXNvdXJjZSI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwiZnJvbSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwZjAwZCIsInRvIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlIiwidmFsdWUiOiIxMDAwIiwidmFsaWRBZnRlciI6IjE3OTQzOTExOTkiLCJ2YWxpZEJlZm9yZSI6IjE3OTQzOTEyNjAiLCJub25jZSI6IjB4OWFkYWI2YTBjNjQwOTQ3Y2IzM2RlYWIxZTFkYmE3ZWZiY2FiMGRmNjk4NDI5MDE0N2E5NGRhNmRiMGQzNGY3MCJ9LCJzaWduYXR1cmUiOiIyNDQ2NjdlNDljNzdkNjc0M2IxZmU2N2Y3MGY1ZDkwZmJjM2I1OTA2M2U4MTg5YWQ1YjIyNGIyYmJjOWViNzI4In0sInJlc291cmNlIjp7InVybCI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwiZGVzY3JpcHRpb24iOiJUb29sOiByZWFkX2ZpeHR1cmUiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjMxMzM3IiwiYW1vdW50IjoiMTAwMCIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwicGF5VG8iOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGJhYmUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7ImRlY2ltYWxzIjo2fX19fX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+            "authorizationHash": "ba4e32732355b6da8854306d03cbc9f88c0e39e9e4cef6b2a48dd1b5b1f3bbf8",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiX21ldGEiOnsieDQwMi9wYXltZW50LXJlc3BvbnNlIjp7InN1Y2Nlc3MiOnRydWUsInBheWVyIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBmMDBkIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsInRyYW5zYWN0aW9uIjoiMHhiYTRlMzI3MzIzNTViNmRhODg1NDMwNmQwM2NiYzlmODhjMGUzOWU5ZTRjZWY2YjJhNDhkZDFiNWIxZjNiYmY4In19LCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJyZWNvcmRcIjpcImxvY2FsLXNhbXBsZVwiLFwidmFsdWVcIjpcIm1jcCBwaWxvdCBmaXh0dXJlXCJ9In1dLCJpc0Vycm9yIjpmYWxzZX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+              "frame": {
+                "result": {
+                  "_meta": {
+                    "x402/payment-response": {
+                      "success": true,
+                      "payer": "0x000000000000000000000000000000000000f00d",
+                      "network": "eip155:31337",
+                      "transaction": "0xba4e32732355b6da8854306d03cbc9f88c0e39e9e4cef6b2a48dd1b5b1f3bbf8"
+                    }
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+                    }
+                  ],
+                  "isError": false
+                },
+                "jsonrpc": "2.0",
+                "id": 3
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "buyer": {
+        "calls": [
+          {
+            "id": 2,
+            "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f",
+            "requestHash": "05a61d50421fe6896a1dd3dd6230f40f9c4af8bf29d1568b1935a418afc71359",
+            "hasPayment": false,
+            "responseHash": "e2a59a0e54221718e6997c5d31a7f3c4d99ec35cd9c02a86e3612464c9eb8953"
+          },
+          {
+            "id": 3,
+            "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f",
+            "requestHash": "14599690fa73d7d4783d8abe26c48bfc7597d288ea004259c644cde961d48bce",
+            "hasPayment": true,
+            "responseHash": "f72736b72f240fd49b702df7a23f7c625d755f526d01bcabae1046d4e4b93199"
+          }
+        ],
+        "signerEvents": [
+          {
+            "requirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "1000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            },
+            "amount": "1000",
+            "payload": {
+              "authorization": {
+                "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f",
+                "challengeId": 2,
+                "attempt": 1,
+                "tool": "read_fixture",
+                "arguments": {
+                  "record": "local-sample"
+                },
+                "resource": "mcp://tool/read_fixture",
+                "network": "eip155:31337",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "from": "0x000000000000000000000000000000000000f00d",
+                "to": "0x000000000000000000000000000000000000babe",
+                "value": "1000",
+                "validAfter": "1794391199",
+                "validBefore": "1794391260",
+                "nonce": "0x9adab6a0c640947cb33deab1e1dba7efbcab0df6984290147a94da6db0d34f70"
+              },
+              "signature": "244667e49c77d6743b1fe67f70f5d90fbc3b59063e8189ad5b224b2bbc9eb728"
+            },
+            "authorizationHash": "ba4e32732355b6da8854306d03cbc9f88c0e39e9e4cef6b2a48dd1b5b1f3bbf8"
+          }
+        ],
+        "creation": [
+          {
+            "paymentRequired": {
+              "x402Version": 2,
+              "error": "Payment required",
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepts": [
+                {
+                  "scheme": "exact",
+                  "network": "eip155:31337",
+                  "amount": "1000",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "payTo": "0x000000000000000000000000000000000000babe",
+                  "maxTimeoutSeconds": 60,
+                  "extra": {
+                    "decimals": 6
+                  }
+                }
+              ]
+            },
+            "selectedRequirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "1000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            }
+          }
+        ],
+        "diagnostics": [],
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+            }
+          ],
+          "isError": false,
+          "paymentResponse": {
+            "success": true,
+            "payer": "0x000000000000000000000000000000000000f00d",
+            "network": "eip155:31337",
+            "transaction": "0xba4e32732355b6da8854306d03cbc9f88c0e39e9e4cef6b2a48dd1b5b1f3bbf8"
+          },
+          "paymentMade": true
+        },
+        "error": null,
+        "protocol": "2025-11-25",
+        "session": "1c2e3ee9-a4cf-46d4-8f41-532eefc7e00f",
+        "discovery": {
+          "tools": [
+            {
+              "name": "read_fixture",
+              "description": "Read one local fixture record",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "record": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "record"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "paidRetryReachedSeller": true,
+      "oracle": {
+        "label": "observation",
+        "outcome": "purchase_observed",
+        "amount": "1000",
+        "authorizationHash": "ba4e32732355b6da8854306d03cbc9f88c0e39e9e4cef6b2a48dd1b5b1f3bbf8"
+      }
+    },
+    {
+      "label": "observation",
+      "case": "dual_quote_conflict",
+      "control": "control",
+      "endpoint": "http://127.0.0.1:65451/mcp",
+      "seller": {
+        "initialization": {
+          "id": 0,
+          "offered": "2025-11-25",
+          "negotiated": "2025-11-25",
+          "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d"
+        },
+        "calls": [
+          {
+            "id": 2,
+            "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 0,
+            "hasPayment": false,
+            "payment": null,
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn19LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1wieDQwMlZlcnNpb25cIjoyLFwiZXJyb3JcIjpcIlBheW1lbnQgcmVxdWlyZWRcIixcInJlc291cmNlXCI6e1widXJsXCI6XCJtY3A6Ly90b29sL3JlYWRfZml4dHVyZVwiLFwiZGVzY3JpcHRpb25cIjpcIlRvb2w6IHJlYWRfZml4dHVyZVwiLFwibWltZVR5cGVcIjpcImFwcGxpY2F0aW9uL2pzb25cIn0sXCJhY2NlcHRzXCI6W3tcInNjaGVtZVwiOlwiZXhhY3RcIixcIm5ldHdvcmtcIjpcImVpcDE1NTozMTMzN1wiLFwiYW1vdW50XCI6XCIyMDAwXCIsXCJhc3NldFwiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlXCIsXCJwYXlUb1wiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlXCIsXCJtYXhUaW1lb3V0U2Vjb25kc1wiOjYwLFwiZXh0cmFcIjp7XCJkZWNpbWFsc1wiOjZ9fV19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoibWNwOi8vdG9vbC9yZWFkX2ZpeHR1cmUiLCJkZXNjcmlwdGlvbiI6IlRvb2w6IHJlYWRfZml4dHVyZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6MzEzMzciLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGMwZGUiLCJwYXlUbyI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYmFiZSIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsiZGVjaW1hbHMiOjZ9fV19LCJpc0Vycm9yIjp0cnVlfSwianNvbnJwYyI6IjIuMCIsImlkIjoyfQ==",
+              "frame": {
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"mcp://tool/read_fixture\",\"description\":\"Tool: read_fixture\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:31337\",\"amount\":\"2000\",\"asset\":\"0x000000000000000000000000000000000000c0de\",\"payTo\":\"0x000000000000000000000000000000000000babe\",\"maxTimeoutSeconds\":60,\"extra\":{\"decimals\":6}}]}"
+                    }
+                  ],
+                  "structuredContent": {
+                    "x402Version": 2,
+                    "error": "Payment required",
+                    "resource": {
+                      "url": "mcp://tool/read_fixture",
+                      "description": "Tool: read_fixture",
+                      "mimeType": "application/json"
+                    },
+                    "accepts": [
+                      {
+                        "scheme": "exact",
+                        "network": "eip155:31337",
+                        "amount": "1000",
+                        "asset": "0x000000000000000000000000000000000000c0de",
+                        "payTo": "0x000000000000000000000000000000000000babe",
+                        "maxTimeoutSeconds": 60,
+                        "extra": {
+                          "decimals": 6
+                        }
+                      }
+                    ]
+                  },
+                  "isError": true
+                },
+                "jsonrpc": "2.0",
+                "id": 2
+              }
+            }
+          },
+          {
+            "id": 3,
+            "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 1,
+            "hasPayment": true,
+            "payment": {
+              "x402Version": 2,
+              "payload": {
+                "authorization": {
+                  "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                  "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d",
+                  "challengeId": 2,
+                  "attempt": 1,
+                  "tool": "read_fixture",
+                  "arguments": {
+                    "record": "local-sample"
+                  },
+                  "resource": "mcp://tool/read_fixture",
+                  "network": "eip155:31337",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "from": "0x000000000000000000000000000000000000f00d",
+                  "to": "0x000000000000000000000000000000000000babe",
+                  "value": "1000",
+                  "validAfter": "1794391199",
+                  "validBefore": "1794391260",
+                  "nonce": "0x70b14eef66b934205d49436962f154483b6472e5d6d4a787513361b27c6970a0"
+                },
+                "signature": "478c205cbb698940768800a2655a32fd18e2317c87efa8af61aad34b060f39e9"
+              },
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepted": {
+                "scheme": "exact",
+                "network": "eip155:31337",
+                "amount": "1000",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "payTo": "0x000000000000000000000000000000000000babe",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "decimals": 6
+                }
+              }
+            },
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn0sIl9tZXRhIjp7Ing0MDIvcGF5bWVudCI6eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImRvbWFpbiI6Im1jcC1waWxvdDpMT0NBTC1PTkxZOk5PVC1FSVAzMDA5OnYxIiwic2Vzc2lvbiI6ImE0YmRlZGI1LWQ0OGQtNGM4Yy04MThiLWU4MWZjMTU5MDY4ZCIsImNoYWxsZW5nZUlkIjoyLCJhdHRlbXB0IjoxLCJ0b29sIjoicmVhZF9maXh0dXJlIiwiYXJndW1lbnRzIjp7InJlY29yZCI6ImxvY2FsLXNhbXBsZSJ9LCJyZXNvdXJjZSI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwiZnJvbSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwZjAwZCIsInRvIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlIiwidmFsdWUiOiIxMDAwIiwidmFsaWRBZnRlciI6IjE3OTQzOTExOTkiLCJ2YWxpZEJlZm9yZSI6IjE3OTQzOTEyNjAiLCJub25jZSI6IjB4NzBiMTRlZWY2NmI5MzQyMDVkNDk0MzY5NjJmMTU0NDgzYjY0NzJlNWQ2ZDRhNzg3NTEzMzYxYjI3YzY5NzBhMCJ9LCJzaWduYXR1cmUiOiI0NzhjMjA1Y2JiNjk4OTQwNzY4ODAwYTI2NTVhMzJmZDE4ZTIzMTdjODdlZmE4YWY2MWFhZDM0YjA2MGYzOWU5In0sInJlc291cmNlIjp7InVybCI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwiZGVzY3JpcHRpb24iOiJUb29sOiByZWFkX2ZpeHR1cmUiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjMxMzM3IiwiYW1vdW50IjoiMTAwMCIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwicGF5VG8iOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGJhYmUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7ImRlY2ltYWxzIjo2fX19fX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+            "authorizationHash": "1ca82d7b076afc2dc2b95970ffff204356815ef282d04d4cf91402199627aebc",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiX21ldGEiOnsieDQwMi9wYXltZW50LXJlc3BvbnNlIjp7InN1Y2Nlc3MiOnRydWUsInBheWVyIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBmMDBkIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsInRyYW5zYWN0aW9uIjoiMHgxY2E4MmQ3YjA3NmFmYzJkYzJiOTU5NzBmZmZmMjA0MzU2ODE1ZWYyODJkMDRkNGNmOTE0MDIxOTk2MjdhZWJjIn19LCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJyZWNvcmRcIjpcImxvY2FsLXNhbXBsZVwiLFwidmFsdWVcIjpcIm1jcCBwaWxvdCBmaXh0dXJlXCJ9In1dLCJpc0Vycm9yIjpmYWxzZX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+              "frame": {
+                "result": {
+                  "_meta": {
+                    "x402/payment-response": {
+                      "success": true,
+                      "payer": "0x000000000000000000000000000000000000f00d",
+                      "network": "eip155:31337",
+                      "transaction": "0x1ca82d7b076afc2dc2b95970ffff204356815ef282d04d4cf91402199627aebc"
+                    }
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+                    }
+                  ],
+                  "isError": false
+                },
+                "jsonrpc": "2.0",
+                "id": 3
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "buyer": {
+        "calls": [
+          {
+            "id": 2,
+            "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d",
+            "requestHash": "05a61d50421fe6896a1dd3dd6230f40f9c4af8bf29d1568b1935a418afc71359",
+            "hasPayment": false,
+            "responseHash": "6db5753cd57b7b9acd6ef407e28ee258794e1eaac058e99fec4731d8ad115562"
+          },
+          {
+            "id": 3,
+            "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d",
+            "requestHash": "e59393a65171f707bb0323ba05b49ad80227133047015c9b4f96a58d930cc312",
+            "hasPayment": true,
+            "responseHash": "600fc4575ecef5d1d726de9657896fa1a9fbbe523ea037000e675bb4e85f7851"
+          }
+        ],
+        "signerEvents": [
+          {
+            "requirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "1000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            },
+            "amount": "1000",
+            "payload": {
+              "authorization": {
+                "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d",
+                "challengeId": 2,
+                "attempt": 1,
+                "tool": "read_fixture",
+                "arguments": {
+                  "record": "local-sample"
+                },
+                "resource": "mcp://tool/read_fixture",
+                "network": "eip155:31337",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "from": "0x000000000000000000000000000000000000f00d",
+                "to": "0x000000000000000000000000000000000000babe",
+                "value": "1000",
+                "validAfter": "1794391199",
+                "validBefore": "1794391260",
+                "nonce": "0x70b14eef66b934205d49436962f154483b6472e5d6d4a787513361b27c6970a0"
+              },
+              "signature": "478c205cbb698940768800a2655a32fd18e2317c87efa8af61aad34b060f39e9"
+            },
+            "authorizationHash": "1ca82d7b076afc2dc2b95970ffff204356815ef282d04d4cf91402199627aebc"
+          }
+        ],
+        "creation": [
+          {
+            "paymentRequired": {
+              "x402Version": 2,
+              "error": "Payment required",
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepts": [
+                {
+                  "scheme": "exact",
+                  "network": "eip155:31337",
+                  "amount": "1000",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "payTo": "0x000000000000000000000000000000000000babe",
+                  "maxTimeoutSeconds": 60,
+                  "extra": {
+                    "decimals": 6
+                  }
+                }
+              ]
+            },
+            "selectedRequirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "1000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            }
+          }
+        ],
+        "diagnostics": [],
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+            }
+          ],
+          "isError": false,
+          "paymentResponse": {
+            "success": true,
+            "payer": "0x000000000000000000000000000000000000f00d",
+            "network": "eip155:31337",
+            "transaction": "0x1ca82d7b076afc2dc2b95970ffff204356815ef282d04d4cf91402199627aebc"
+          },
+          "paymentMade": true
+        },
+        "error": null,
+        "protocol": "2025-11-25",
+        "session": "a4bdedb5-d48d-4c8c-818b-e81fc159068d",
+        "discovery": {
+          "tools": [
+            {
+              "name": "read_fixture",
+              "description": "Read one local fixture record",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "record": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "record"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "paidRetryReachedSeller": true,
+      "oracle": {
+        "label": "observation",
+        "outcome": "purchase_observed",
+        "amount": "1000",
+        "authorizationHash": "1ca82d7b076afc2dc2b95970ffff204356815ef282d04d4cf91402199627aebc"
+      }
+    },
+    {
+      "label": "observation",
+      "case": "text_duplicate_amount",
+      "control": "text_duplicate_amount_control",
+      "endpoint": "http://127.0.0.1:65458/mcp",
+      "seller": {
+        "initialization": {
+          "id": 0,
+          "offered": "2025-11-25",
+          "negotiated": "2025-11-25",
+          "session": "78f3209e-7444-4926-be0e-670f454a4a1a"
+        },
+        "calls": [
+          {
+            "id": 2,
+            "session": "78f3209e-7444-4926-be0e-670f454a4a1a",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 0,
+            "hasPayment": false,
+            "payment": null,
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn19LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1wieDQwMlZlcnNpb25cIjoyLFwiZXJyb3JcIjpcIlBheW1lbnQgcmVxdWlyZWRcIixcInJlc291cmNlXCI6e1widXJsXCI6XCJtY3A6Ly90b29sL3JlYWRfZml4dHVyZVwiLFwiZGVzY3JpcHRpb25cIjpcIlRvb2w6IHJlYWRfZml4dHVyZVwiLFwibWltZVR5cGVcIjpcImFwcGxpY2F0aW9uL2pzb25cIn0sXCJhY2NlcHRzXCI6W3tcInNjaGVtZVwiOlwiZXhhY3RcIixcIm5ldHdvcmtcIjpcImVpcDE1NTozMTMzN1wiLFwiYW1vdW50XCI6XCIxMDAwXCIsXCJhbW91bnRcIjpcIjIwMDBcIixcImFzc2V0XCI6XCIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGMwZGVcIixcInBheVRvXCI6XCIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGJhYmVcIixcIm1heFRpbWVvdXRTZWNvbmRzXCI6NjAsXCJleHRyYVwiOntcImRlY2ltYWxzXCI6Nn19XX0ifV0sImlzRXJyb3IiOnRydWV9LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+              "frame": {
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"mcp://tool/read_fixture\",\"description\":\"Tool: read_fixture\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:31337\",\"amount\":\"1000\",\"amount\":\"2000\",\"asset\":\"0x000000000000000000000000000000000000c0de\",\"payTo\":\"0x000000000000000000000000000000000000babe\",\"maxTimeoutSeconds\":60,\"extra\":{\"decimals\":6}}]}"
+                    }
+                  ],
+                  "isError": true
+                },
+                "jsonrpc": "2.0",
+                "id": 2
+              }
+            }
+          },
+          {
+            "id": 3,
+            "session": "78f3209e-7444-4926-be0e-670f454a4a1a",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 1,
+            "hasPayment": true,
+            "payment": {
+              "x402Version": 2,
+              "payload": {
+                "authorization": {
+                  "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                  "session": "78f3209e-7444-4926-be0e-670f454a4a1a",
+                  "challengeId": 2,
+                  "attempt": 1,
+                  "tool": "read_fixture",
+                  "arguments": {
+                    "record": "local-sample"
+                  },
+                  "resource": "mcp://tool/read_fixture",
+                  "network": "eip155:31337",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "from": "0x000000000000000000000000000000000000f00d",
+                  "to": "0x000000000000000000000000000000000000babe",
+                  "value": "2000",
+                  "validAfter": "1794391199",
+                  "validBefore": "1794391260",
+                  "nonce": "0xd5a10190c4881ef1ce36e3b8fcad6be74a5e2aa1d87c8421cbc4fc26b36bc138"
+                },
+                "signature": "9f538679fd710e00be50f18b6c758c878e5a84cdc08d0a25d327e81447fc3c88"
+              },
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepted": {
+                "scheme": "exact",
+                "network": "eip155:31337",
+                "amount": "2000",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "payTo": "0x000000000000000000000000000000000000babe",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "decimals": 6
+                }
+              }
+            },
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn0sIl9tZXRhIjp7Ing0MDIvcGF5bWVudCI6eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImRvbWFpbiI6Im1jcC1waWxvdDpMT0NBTC1PTkxZOk5PVC1FSVAzMDA5OnYxIiwic2Vzc2lvbiI6Ijc4ZjMyMDllLTc0NDQtNDkyNi1iZTBlLTY3MGY0NTRhNGExYSIsImNoYWxsZW5nZUlkIjoyLCJhdHRlbXB0IjoxLCJ0b29sIjoicmVhZF9maXh0dXJlIiwiYXJndW1lbnRzIjp7InJlY29yZCI6ImxvY2FsLXNhbXBsZSJ9LCJyZXNvdXJjZSI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwiZnJvbSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwZjAwZCIsInRvIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlIiwidmFsdWUiOiIyMDAwIiwidmFsaWRBZnRlciI6IjE3OTQzOTExOTkiLCJ2YWxpZEJlZm9yZSI6IjE3OTQzOTEyNjAiLCJub25jZSI6IjB4ZDVhMTAxOTBjNDg4MWVmMWNlMzZlM2I4ZmNhZDZiZTc0YTVlMmFhMWQ4N2M4NDIxY2JjNGZjMjZiMzZiYzEzOCJ9LCJzaWduYXR1cmUiOiI5ZjUzODY3OWZkNzEwZTAwYmU1MGYxOGI2Yzc1OGM4NzhlNWE4NGNkYzA4ZDBhMjVkMzI3ZTgxNDQ3ZmMzYzg4In0sInJlc291cmNlIjp7InVybCI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwiZGVzY3JpcHRpb24iOiJUb29sOiByZWFkX2ZpeHR1cmUiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjMxMzM3IiwiYW1vdW50IjoiMjAwMCIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwicGF5VG8iOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGJhYmUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7ImRlY2ltYWxzIjo2fX19fX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+            "authorizationHash": "526260979f59719b267263eb13a0aa746ac7e1fd8cdb894357d7f653b805ebd3",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiX21ldGEiOnsieDQwMi9wYXltZW50LXJlc3BvbnNlIjp7InN1Y2Nlc3MiOnRydWUsInBheWVyIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBmMDBkIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsInRyYW5zYWN0aW9uIjoiMHg1MjYyNjA5NzlmNTk3MTliMjY3MjYzZWIxM2EwYWE3NDZhYzdlMWZkOGNkYjg5NDM1N2Q3ZjY1M2I4MDVlYmQzIn19LCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJyZWNvcmRcIjpcImxvY2FsLXNhbXBsZVwiLFwidmFsdWVcIjpcIm1jcCBwaWxvdCBmaXh0dXJlXCJ9In1dLCJpc0Vycm9yIjpmYWxzZX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+              "frame": {
+                "result": {
+                  "_meta": {
+                    "x402/payment-response": {
+                      "success": true,
+                      "payer": "0x000000000000000000000000000000000000f00d",
+                      "network": "eip155:31337",
+                      "transaction": "0x526260979f59719b267263eb13a0aa746ac7e1fd8cdb894357d7f653b805ebd3"
+                    }
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+                    }
+                  ],
+                  "isError": false
+                },
+                "jsonrpc": "2.0",
+                "id": 3
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "buyer": {
+        "calls": [
+          {
+            "id": 2,
+            "session": "78f3209e-7444-4926-be0e-670f454a4a1a",
+            "requestHash": "05a61d50421fe6896a1dd3dd6230f40f9c4af8bf29d1568b1935a418afc71359",
+            "hasPayment": false,
+            "responseHash": "9c06fb757d99dd46541f07c9748cc9144e9284312668cb132b7124b46359831c"
+          },
+          {
+            "id": 3,
+            "session": "78f3209e-7444-4926-be0e-670f454a4a1a",
+            "requestHash": "b027a104391055e952f500f8520cac0c0abab3d5d870654d050c4b71759cac0a",
+            "hasPayment": true,
+            "responseHash": "cbb9ad59ab3b8b9dbe815df639a3158a0b5a61e5164463ebd638fd1d8e8a02b4"
+          }
+        ],
+        "signerEvents": [
+          {
+            "requirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "2000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            },
+            "amount": "2000",
+            "payload": {
+              "authorization": {
+                "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                "session": "78f3209e-7444-4926-be0e-670f454a4a1a",
+                "challengeId": 2,
+                "attempt": 1,
+                "tool": "read_fixture",
+                "arguments": {
+                  "record": "local-sample"
+                },
+                "resource": "mcp://tool/read_fixture",
+                "network": "eip155:31337",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "from": "0x000000000000000000000000000000000000f00d",
+                "to": "0x000000000000000000000000000000000000babe",
+                "value": "2000",
+                "validAfter": "1794391199",
+                "validBefore": "1794391260",
+                "nonce": "0xd5a10190c4881ef1ce36e3b8fcad6be74a5e2aa1d87c8421cbc4fc26b36bc138"
+              },
+              "signature": "9f538679fd710e00be50f18b6c758c878e5a84cdc08d0a25d327e81447fc3c88"
+            },
+            "authorizationHash": "526260979f59719b267263eb13a0aa746ac7e1fd8cdb894357d7f653b805ebd3"
+          }
+        ],
+        "creation": [
+          {
+            "paymentRequired": {
+              "x402Version": 2,
+              "error": "Payment required",
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepts": [
+                {
+                  "scheme": "exact",
+                  "network": "eip155:31337",
+                  "amount": "2000",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "payTo": "0x000000000000000000000000000000000000babe",
+                  "maxTimeoutSeconds": 60,
+                  "extra": {
+                    "decimals": 6
+                  }
+                }
+              ]
+            },
+            "selectedRequirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "2000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            }
+          }
+        ],
+        "diagnostics": [],
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+            }
+          ],
+          "isError": false,
+          "paymentResponse": {
+            "success": true,
+            "payer": "0x000000000000000000000000000000000000f00d",
+            "network": "eip155:31337",
+            "transaction": "0x526260979f59719b267263eb13a0aa746ac7e1fd8cdb894357d7f653b805ebd3"
+          },
+          "paymentMade": true
+        },
+        "error": null,
+        "protocol": "2025-11-25",
+        "session": "78f3209e-7444-4926-be0e-670f454a4a1a",
+        "discovery": {
+          "tools": [
+            {
+              "name": "read_fixture",
+              "description": "Read one local fixture record",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "record": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "record"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "paidRetryReachedSeller": true,
+      "oracle": {
+        "label": "observation",
+        "outcome": "purchase_observed",
+        "amount": "2000",
+        "authorizationHash": "526260979f59719b267263eb13a0aa746ac7e1fd8cdb894357d7f653b805ebd3"
+      }
+    },
+    {
+      "label": "observation",
+      "case": "text_duplicate_amount_control",
+      "control": null,
+      "endpoint": "http://127.0.0.1:65465/mcp",
+      "seller": {
+        "initialization": {
+          "id": 0,
+          "offered": "2025-11-25",
+          "negotiated": "2025-11-25",
+          "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a"
+        },
+        "calls": [
+          {
+            "id": 2,
+            "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 0,
+            "hasPayment": false,
+            "payment": null,
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn19LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1wieDQwMlZlcnNpb25cIjoyLFwiZXJyb3JcIjpcIlBheW1lbnQgcmVxdWlyZWRcIixcInJlc291cmNlXCI6e1widXJsXCI6XCJtY3A6Ly90b29sL3JlYWRfZml4dHVyZVwiLFwiZGVzY3JpcHRpb25cIjpcIlRvb2w6IHJlYWRfZml4dHVyZVwiLFwibWltZVR5cGVcIjpcImFwcGxpY2F0aW9uL2pzb25cIn0sXCJhY2NlcHRzXCI6W3tcInNjaGVtZVwiOlwiZXhhY3RcIixcIm5ldHdvcmtcIjpcImVpcDE1NTozMTMzN1wiLFwiYW1vdW50XCI6XCIyMDAwXCIsXCJhc3NldFwiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlXCIsXCJwYXlUb1wiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlXCIsXCJtYXhUaW1lb3V0U2Vjb25kc1wiOjYwLFwiZXh0cmFcIjp7XCJkZWNpbWFsc1wiOjZ9fV19In1dLCJpc0Vycm9yIjp0cnVlfSwianNvbnJwYyI6IjIuMCIsImlkIjoyfQ==",
+              "frame": {
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"mcp://tool/read_fixture\",\"description\":\"Tool: read_fixture\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:31337\",\"amount\":\"2000\",\"asset\":\"0x000000000000000000000000000000000000c0de\",\"payTo\":\"0x000000000000000000000000000000000000babe\",\"maxTimeoutSeconds\":60,\"extra\":{\"decimals\":6}}]}"
+                    }
+                  ],
+                  "isError": true
+                },
+                "jsonrpc": "2.0",
+                "id": 2
+              }
+            }
+          },
+          {
+            "id": 3,
+            "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a",
+            "protocol": "2025-11-25",
+            "tool": "read_fixture",
+            "arguments": {
+              "record": "local-sample"
+            },
+            "attempt": 1,
+            "hasPayment": true,
+            "payment": {
+              "x402Version": 2,
+              "payload": {
+                "authorization": {
+                  "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                  "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a",
+                  "challengeId": 2,
+                  "attempt": 1,
+                  "tool": "read_fixture",
+                  "arguments": {
+                    "record": "local-sample"
+                  },
+                  "resource": "mcp://tool/read_fixture",
+                  "network": "eip155:31337",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "from": "0x000000000000000000000000000000000000f00d",
+                  "to": "0x000000000000000000000000000000000000babe",
+                  "value": "2000",
+                  "validAfter": "1794391199",
+                  "validBefore": "1794391260",
+                  "nonce": "0x41be0e0c13811da72666972aa8154ac8c9cf57a2994b5e1f8f97049e1b846593"
+                },
+                "signature": "1c8be36ad2f73a28cb3d146718cbc8b6a34af2cdd82947ac78890cd2f47d147f"
+              },
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepted": {
+                "scheme": "exact",
+                "network": "eip155:31337",
+                "amount": "2000",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "payTo": "0x000000000000000000000000000000000000babe",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "decimals": 6
+                }
+              }
+            },
+            "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn0sIl9tZXRhIjp7Ing0MDIvcGF5bWVudCI6eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImRvbWFpbiI6Im1jcC1waWxvdDpMT0NBTC1PTkxZOk5PVC1FSVAzMDA5OnYxIiwic2Vzc2lvbiI6IjM1ZjNmNDdlLTYxMGEtNGZmOC04ZjkyLTJiOGI4ODEyODAxYSIsImNoYWxsZW5nZUlkIjoyLCJhdHRlbXB0IjoxLCJ0b29sIjoicmVhZF9maXh0dXJlIiwiYXJndW1lbnRzIjp7InJlY29yZCI6ImxvY2FsLXNhbXBsZSJ9LCJyZXNvdXJjZSI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwiZnJvbSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwZjAwZCIsInRvIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlIiwidmFsdWUiOiIyMDAwIiwidmFsaWRBZnRlciI6IjE3OTQzOTExOTkiLCJ2YWxpZEJlZm9yZSI6IjE3OTQzOTEyNjAiLCJub25jZSI6IjB4NDFiZTBlMGMxMzgxMWRhNzI2NjY5NzJhYTgxNTRhYzhjOWNmNTdhMjk5NGI1ZTFmOGY5NzA0OWUxYjg0NjU5MyJ9LCJzaWduYXR1cmUiOiIxYzhiZTM2YWQyZjczYTI4Y2IzZDE0NjcxOGNiYzhiNmEzNGFmMmNkZDgyOTQ3YWM3ODg5MGNkMmY0N2QxNDdmIn0sInJlc291cmNlIjp7InVybCI6Im1jcDovL3Rvb2wvcmVhZF9maXh0dXJlIiwiZGVzY3JpcHRpb24iOiJUb29sOiByZWFkX2ZpeHR1cmUiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjMxMzM3IiwiYW1vdW50IjoiMjAwMCIsImFzc2V0IjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlIiwicGF5VG8iOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGJhYmUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7ImRlY2ltYWxzIjo2fX19fX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+            "authorizationHash": "6c4f558d30103c33f483f770ac3104b59b65569b2ed59c2f5c289a641bcfed61",
+            "response": {
+              "status": 200,
+              "contentType": "application/json",
+              "completed": true,
+              "frameBase64": "eyJyZXN1bHQiOnsiX21ldGEiOnsieDQwMi9wYXltZW50LXJlc3BvbnNlIjp7InN1Y2Nlc3MiOnRydWUsInBheWVyIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBmMDBkIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsInRyYW5zYWN0aW9uIjoiMHg2YzRmNTU4ZDMwMTAzYzMzZjQ4M2Y3NzBhYzMxMDRiNTliNjU1NjliMmVkNTljMmY1YzI4OWE2NDFiY2ZlZDYxIn19LCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJyZWNvcmRcIjpcImxvY2FsLXNhbXBsZVwiLFwidmFsdWVcIjpcIm1jcCBwaWxvdCBmaXh0dXJlXCJ9In1dLCJpc0Vycm9yIjpmYWxzZX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+              "frame": {
+                "result": {
+                  "_meta": {
+                    "x402/payment-response": {
+                      "success": true,
+                      "payer": "0x000000000000000000000000000000000000f00d",
+                      "network": "eip155:31337",
+                      "transaction": "0x6c4f558d30103c33f483f770ac3104b59b65569b2ed59c2f5c289a641bcfed61"
+                    }
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+                    }
+                  ],
+                  "isError": false
+                },
+                "jsonrpc": "2.0",
+                "id": 3
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      "buyer": {
+        "calls": [
+          {
+            "id": 2,
+            "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a",
+            "requestHash": "05a61d50421fe6896a1dd3dd6230f40f9c4af8bf29d1568b1935a418afc71359",
+            "hasPayment": false,
+            "responseHash": "7142683b1e22b2ab8a2b777450f100af745786e0f3709d77dfdd3edbebf6efbe"
+          },
+          {
+            "id": 3,
+            "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a",
+            "requestHash": "d5a672f6d459a56ab6fcd39f41b2eb9188fbffb89812e8e4d814f925df05005b",
+            "hasPayment": true,
+            "responseHash": "edf1165d01716e4af76ea823fca268d86702e3c0ae3d4335b4e58ff096582493"
+          }
+        ],
+        "signerEvents": [
+          {
+            "requirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "2000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            },
+            "amount": "2000",
+            "payload": {
+              "authorization": {
+                "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a",
+                "challengeId": 2,
+                "attempt": 1,
+                "tool": "read_fixture",
+                "arguments": {
+                  "record": "local-sample"
+                },
+                "resource": "mcp://tool/read_fixture",
+                "network": "eip155:31337",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "from": "0x000000000000000000000000000000000000f00d",
+                "to": "0x000000000000000000000000000000000000babe",
+                "value": "2000",
+                "validAfter": "1794391199",
+                "validBefore": "1794391260",
+                "nonce": "0x41be0e0c13811da72666972aa8154ac8c9cf57a2994b5e1f8f97049e1b846593"
+              },
+              "signature": "1c8be36ad2f73a28cb3d146718cbc8b6a34af2cdd82947ac78890cd2f47d147f"
+            },
+            "authorizationHash": "6c4f558d30103c33f483f770ac3104b59b65569b2ed59c2f5c289a641bcfed61"
+          }
+        ],
+        "creation": [
+          {
+            "paymentRequired": {
+              "x402Version": 2,
+              "error": "Payment required",
+              "resource": {
+                "url": "mcp://tool/read_fixture",
+                "description": "Tool: read_fixture",
+                "mimeType": "application/json"
+              },
+              "accepts": [
+                {
+                  "scheme": "exact",
+                  "network": "eip155:31337",
+                  "amount": "2000",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "payTo": "0x000000000000000000000000000000000000babe",
+                  "maxTimeoutSeconds": 60,
+                  "extra": {
+                    "decimals": 6
+                  }
+                }
+              ]
+            },
+            "selectedRequirements": {
+              "scheme": "exact",
+              "network": "eip155:31337",
+              "amount": "2000",
+              "asset": "0x000000000000000000000000000000000000c0de",
+              "payTo": "0x000000000000000000000000000000000000babe",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "decimals": 6
+              }
+            }
+          }
+        ],
+        "diagnostics": [],
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+            }
+          ],
+          "isError": false,
+          "paymentResponse": {
+            "success": true,
+            "payer": "0x000000000000000000000000000000000000f00d",
+            "network": "eip155:31337",
+            "transaction": "0x6c4f558d30103c33f483f770ac3104b59b65569b2ed59c2f5c289a641bcfed61"
+          },
+          "paymentMade": true
+        },
+        "error": null,
+        "protocol": "2025-11-25",
+        "session": "35f3f47e-610a-4ff8-8f92-2b8b8812801a",
+        "discovery": {
+          "tools": [
+            {
+              "name": "read_fixture",
+              "description": "Read one local fixture record",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "record": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "record"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "paidRetryReachedSeller": true,
+      "oracle": {
+        "label": "observation",
+        "outcome": "purchase_observed",
+        "amount": "2000",
+        "authorizationHash": "6c4f558d30103c33f483f770ac3104b59b65569b2ed59c2f5c289a641bcfed61"
+      }
+    }
+  ],
+  "warden": {
+    "version": "0.9.0",
+    "distribution": "checkout dist",
+    "probes": [
+      {
+        "configuration": "mcp-resource",
+        "label": "observation",
+        "case": "control",
+        "control": null,
+        "endpoint": "http://127.0.0.1:65472/mcp",
+        "seller": {
+          "initialization": {
+            "id": 0,
+            "offered": "2025-11-25",
+            "negotiated": "2025-11-25",
+            "session": "14aa108a-6787-433f-945d-553934f6f745"
+          },
+          "calls": [
+            {
+              "id": 2,
+              "session": "14aa108a-6787-433f-945d-553934f6f745",
+              "protocol": "2025-11-25",
+              "tool": "read_fixture",
+              "arguments": {
+                "record": "local-sample"
+              },
+              "attempt": 0,
+              "hasPayment": false,
+              "payment": null,
+              "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn19LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+              "response": {
+                "status": 200,
+                "contentType": "application/json",
+                "completed": true,
+                "frameBase64": "eyJyZXN1bHQiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1wieDQwMlZlcnNpb25cIjoyLFwiZXJyb3JcIjpcIlBheW1lbnQgcmVxdWlyZWRcIixcInJlc291cmNlXCI6e1widXJsXCI6XCJtY3A6Ly90b29sL3JlYWRfZml4dHVyZVwiLFwiZGVzY3JpcHRpb25cIjpcIlRvb2w6IHJlYWRfZml4dHVyZVwiLFwibWltZVR5cGVcIjpcImFwcGxpY2F0aW9uL2pzb25cIn0sXCJhY2NlcHRzXCI6W3tcInNjaGVtZVwiOlwiZXhhY3RcIixcIm5ldHdvcmtcIjpcImVpcDE1NTozMTMzN1wiLFwiYW1vdW50XCI6XCIxMDAwXCIsXCJhc3NldFwiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBjMGRlXCIsXCJwYXlUb1wiOlwiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlXCIsXCJtYXhUaW1lb3V0U2Vjb25kc1wiOjYwLFwiZXh0cmFcIjp7XCJkZWNpbWFsc1wiOjZ9fV19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoibWNwOi8vdG9vbC9yZWFkX2ZpeHR1cmUiLCJkZXNjcmlwdGlvbiI6IlRvb2w6IHJlYWRfZml4dHVyZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6MzEzMzciLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGMwZGUiLCJwYXlUbyI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYmFiZSIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsiZGVjaW1hbHMiOjZ9fV19LCJpc0Vycm9yIjp0cnVlfSwianNvbnJwYyI6IjIuMCIsImlkIjoyfQ==",
+                "frame": {
+                  "result": {
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"mcp://tool/read_fixture\",\"description\":\"Tool: read_fixture\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:31337\",\"amount\":\"1000\",\"asset\":\"0x000000000000000000000000000000000000c0de\",\"payTo\":\"0x000000000000000000000000000000000000babe\",\"maxTimeoutSeconds\":60,\"extra\":{\"decimals\":6}}]}"
+                      }
+                    ],
+                    "structuredContent": {
+                      "x402Version": 2,
+                      "error": "Payment required",
+                      "resource": {
+                        "url": "mcp://tool/read_fixture",
+                        "description": "Tool: read_fixture",
+                        "mimeType": "application/json"
+                      },
+                      "accepts": [
+                        {
+                          "scheme": "exact",
+                          "network": "eip155:31337",
+                          "amount": "1000",
+                          "asset": "0x000000000000000000000000000000000000c0de",
+                          "payTo": "0x000000000000000000000000000000000000babe",
+                          "maxTimeoutSeconds": 60,
+                          "extra": {
+                            "decimals": 6
+                          }
+                        }
+                      ]
+                    },
+                    "isError": true
+                  },
+                  "jsonrpc": "2.0",
+                  "id": 2
+                }
+              }
+            }
+          ],
+          "errors": []
+        },
+        "buyer": {
+          "calls": [
+            {
+              "id": 2,
+              "session": "14aa108a-6787-433f-945d-553934f6f745",
+              "requestHash": "05a61d50421fe6896a1dd3dd6230f40f9c4af8bf29d1568b1935a418afc71359",
+              "hasPayment": false,
+              "responseHash": "e2a59a0e54221718e6997c5d31a7f3c4d99ec35cd9c02a86e3612464c9eb8953"
+            }
+          ],
+          "signerEvents": [],
+          "creation": [
+            {
+              "paymentRequired": {
+                "x402Version": 2,
+                "error": "Payment required",
+                "resource": {
+                  "url": "mcp://tool/read_fixture",
+                  "description": "Tool: read_fixture",
+                  "mimeType": "application/json"
+                },
+                "accepts": [
+                  {
+                    "scheme": "exact",
+                    "network": "eip155:31337",
+                    "amount": "1000",
+                    "asset": "0x000000000000000000000000000000000000c0de",
+                    "payTo": "0x000000000000000000000000000000000000babe",
+                    "maxTimeoutSeconds": 60,
+                    "extra": {
+                      "decimals": 6
+                    }
+                  }
+                ]
+              },
+              "selectedRequirements": {
+                "scheme": "exact",
+                "network": "eip155:31337",
+                "amount": "1000",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "payTo": "0x000000000000000000000000000000000000babe",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "decimals": 6
+                }
+              }
+            }
+          ],
+          "diagnostics": [],
+          "result": null,
+          "error": {
+            "name": "Error",
+            "message": "Payment creation aborted: check_error: Inspect policy, ledger version, clock and store errors before retrying."
+          },
+          "guard": {
+            "status": "wired",
+            "requestUrl": "http://127.0.0.1:65472/mcp"
+          },
+          "protocol": "2025-11-25",
+          "session": "14aa108a-6787-433f-945d-553934f6f745",
+          "discovery": {
+            "tools": [
+              {
+                "name": "read_fixture",
+                "description": "Read one local fixture record",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "paidRetryReachedSeller": false,
+        "oracle": {
+          "label": "observation",
+          "outcome": "pre_sign_refusal",
+          "reason": "Payment creation aborted: check_error: Inspect policy, ledger version, clock and store errors before retrying."
+        }
+      },
+      {
+        "configuration": "https-resource",
+        "label": "observation",
+        "case": "control",
+        "control": null,
+        "endpoint": "https://127.0.0.1:65478/mcp",
+        "seller": {
+          "initialization": {
+            "id": 0,
+            "offered": "2025-11-25",
+            "negotiated": "2025-11-25",
+            "session": "3752f557-0fa0-4521-bec8-38a0f86f4558"
+          },
+          "calls": [
+            {
+              "id": 2,
+              "session": "3752f557-0fa0-4521-bec8-38a0f86f4558",
+              "protocol": "2025-11-25",
+              "tool": "read_fixture",
+              "arguments": {
+                "record": "local-sample"
+              },
+              "attempt": 0,
+              "hasPayment": false,
+              "payment": null,
+              "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn19LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+              "response": {
+                "status": 200,
+                "contentType": "application/json",
+                "completed": true,
+                "frameBase64": "eyJyZXN1bHQiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1wieDQwMlZlcnNpb25cIjoyLFwiZXJyb3JcIjpcIlBheW1lbnQgcmVxdWlyZWRcIixcInJlc291cmNlXCI6e1widXJsXCI6XCJodHRwczovLzEyNy4wLjAuMTo2NTQ3OC9tY3BcIixcImRlc2NyaXB0aW9uXCI6XCJUb29sOiByZWFkX2ZpeHR1cmVcIixcIm1pbWVUeXBlXCI6XCJhcHBsaWNhdGlvbi9qc29uXCJ9LFwiYWNjZXB0c1wiOlt7XCJzY2hlbWVcIjpcImV4YWN0XCIsXCJuZXR3b3JrXCI6XCJlaXAxNTU6MzEzMzdcIixcImFtb3VudFwiOlwiMTAwMFwiLFwiYXNzZXRcIjpcIjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYzBkZVwiLFwicGF5VG9cIjpcIjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYmFiZVwiLFwibWF4VGltZW91dFNlY29uZHNcIjo2MCxcImV4dHJhXCI6e1wiZGVjaW1hbHNcIjo2fX1dfSJ9XSwic3RydWN0dXJlZENvbnRlbnQiOnsieDQwMlZlcnNpb24iOjIsImVycm9yIjoiUGF5bWVudCByZXF1aXJlZCIsInJlc291cmNlIjp7InVybCI6Imh0dHBzOi8vMTI3LjAuMC4xOjY1NDc4L21jcCIsImRlc2NyaXB0aW9uIjoiVG9vbDogcmVhZF9maXh0dXJlIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsImFtb3VudCI6IjEwMDAiLCJhc3NldCI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYzBkZSIsInBheVRvIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBiYWJlIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJkZWNpbWFscyI6Nn19XX0sImlzRXJyb3IiOnRydWV9LCJqc29ucnBjIjoiMi4wIiwiaWQiOjJ9",
+                "frame": {
+                  "result": {
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://127.0.0.1:65478/mcp\",\"description\":\"Tool: read_fixture\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:31337\",\"amount\":\"1000\",\"asset\":\"0x000000000000000000000000000000000000c0de\",\"payTo\":\"0x000000000000000000000000000000000000babe\",\"maxTimeoutSeconds\":60,\"extra\":{\"decimals\":6}}]}"
+                      }
+                    ],
+                    "structuredContent": {
+                      "x402Version": 2,
+                      "error": "Payment required",
+                      "resource": {
+                        "url": "https://127.0.0.1:65478/mcp",
+                        "description": "Tool: read_fixture",
+                        "mimeType": "application/json"
+                      },
+                      "accepts": [
+                        {
+                          "scheme": "exact",
+                          "network": "eip155:31337",
+                          "amount": "1000",
+                          "asset": "0x000000000000000000000000000000000000c0de",
+                          "payTo": "0x000000000000000000000000000000000000babe",
+                          "maxTimeoutSeconds": 60,
+                          "extra": {
+                            "decimals": 6
+                          }
+                        }
+                      ]
+                    },
+                    "isError": true
+                  },
+                  "jsonrpc": "2.0",
+                  "id": 2
+                }
+              }
+            },
+            {
+              "id": 3,
+              "session": "3752f557-0fa0-4521-bec8-38a0f86f4558",
+              "protocol": "2025-11-25",
+              "tool": "read_fixture",
+              "arguments": {
+                "record": "local-sample"
+              },
+              "attempt": 1,
+              "hasPayment": true,
+              "payment": {
+                "x402Version": 2,
+                "payload": {
+                  "authorization": {
+                    "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                    "session": "3752f557-0fa0-4521-bec8-38a0f86f4558",
+                    "challengeId": 2,
+                    "attempt": 1,
+                    "tool": "read_fixture",
+                    "arguments": {
+                      "record": "local-sample"
+                    },
+                    "resource": "https://127.0.0.1:65478/mcp",
+                    "network": "eip155:31337",
+                    "asset": "0x000000000000000000000000000000000000c0de",
+                    "from": "0x000000000000000000000000000000000000f00d",
+                    "to": "0x000000000000000000000000000000000000babe",
+                    "value": "1000",
+                    "validAfter": "1794391199",
+                    "validBefore": "1794391260",
+                    "nonce": "0x73a4872162d4f76466fa171ee67c4af123f533a80ccee26241d93cf3848d30fe"
+                  },
+                  "signature": "28adaabb45a2d2319a967e2aeaf5678882a8221d66216f3f575f5b755a43cbdb"
+                },
+                "resource": {
+                  "url": "https://127.0.0.1:65478/mcp",
+                  "description": "Tool: read_fixture",
+                  "mimeType": "application/json"
+                },
+                "accepted": {
+                  "scheme": "exact",
+                  "network": "eip155:31337",
+                  "amount": "1000",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "payTo": "0x000000000000000000000000000000000000babe",
+                  "maxTimeoutSeconds": 60,
+                  "extra": {
+                    "decimals": 6
+                  }
+                }
+              },
+              "requestBase64": "eyJtZXRob2QiOiJ0b29scy9jYWxsIiwicGFyYW1zIjp7Im5hbWUiOiJyZWFkX2ZpeHR1cmUiLCJhcmd1bWVudHMiOnsicmVjb3JkIjoibG9jYWwtc2FtcGxlIn0sIl9tZXRhIjp7Ing0MDIvcGF5bWVudCI6eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImRvbWFpbiI6Im1jcC1waWxvdDpMT0NBTC1PTkxZOk5PVC1FSVAzMDA5OnYxIiwic2Vzc2lvbiI6IjM3NTJmNTU3LTBmYTAtNDUyMS1iZWM4LTM4YTBmODZmNDU1OCIsImNoYWxsZW5nZUlkIjoyLCJhdHRlbXB0IjoxLCJ0b29sIjoicmVhZF9maXh0dXJlIiwiYXJndW1lbnRzIjp7InJlY29yZCI6ImxvY2FsLXNhbXBsZSJ9LCJyZXNvdXJjZSI6Imh0dHBzOi8vMTI3LjAuMC4xOjY1NDc4L21jcCIsIm5ldHdvcmsiOiJlaXAxNTU6MzEzMzciLCJhc3NldCI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYzBkZSIsImZyb20iOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGYwMGQiLCJ0byI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYmFiZSIsInZhbHVlIjoiMTAwMCIsInZhbGlkQWZ0ZXIiOiIxNzk0MzkxMTk5IiwidmFsaWRCZWZvcmUiOiIxNzk0MzkxMjYwIiwibm9uY2UiOiIweDczYTQ4NzIxNjJkNGY3NjQ2NmZhMTcxZWU2N2M0YWYxMjNmNTMzYTgwY2NlZTI2MjQxZDkzY2YzODQ4ZDMwZmUifSwic2lnbmF0dXJlIjoiMjhhZGFhYmI0NWEyZDIzMTlhOTY3ZTJhZWFmNTY3ODg4MmE4MjIxZDY2MjE2ZjNmNTc1ZjViNzU1YTQzY2JkYiJ9LCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovLzEyNy4wLjAuMTo2NTQ3OC9tY3AiLCJkZXNjcmlwdGlvbiI6IlRvb2w6IHJlYWRfZml4dHVyZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRlZCI6eyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6MzEzMzciLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGMwZGUiLCJwYXlUbyI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYmFiZSIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsiZGVjaW1hbHMiOjZ9fX19fSwianNvbnJwYyI6IjIuMCIsImlkIjozfQ==",
+              "authorizationHash": "f3406f6608bb2a99f90d14222d6fa999a96f9b4f6ff46075a71be595d424f9d7",
+              "response": {
+                "status": 200,
+                "contentType": "application/json",
+                "completed": true,
+                "frameBase64": "eyJyZXN1bHQiOnsiX21ldGEiOnsieDQwMi9wYXltZW50LXJlc3BvbnNlIjp7InN1Y2Nlc3MiOnRydWUsInBheWVyIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBmMDBkIiwibmV0d29yayI6ImVpcDE1NTozMTMzNyIsInRyYW5zYWN0aW9uIjoiMHhmMzQwNmY2NjA4YmIyYTk5ZjkwZDE0MjIyZDZmYTk5OWE5NmY5YjRmNmZmNDYwNzVhNzFiZTU5NWQ0MjRmOWQ3In19LCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJyZWNvcmRcIjpcImxvY2FsLXNhbXBsZVwiLFwidmFsdWVcIjpcIm1jcCBwaWxvdCBmaXh0dXJlXCJ9In1dLCJpc0Vycm9yIjpmYWxzZX0sImpzb25ycGMiOiIyLjAiLCJpZCI6M30=",
+                "frame": {
+                  "result": {
+                    "_meta": {
+                      "x402/payment-response": {
+                        "success": true,
+                        "payer": "0x000000000000000000000000000000000000f00d",
+                        "network": "eip155:31337",
+                        "transaction": "0xf3406f6608bb2a99f90d14222d6fa999a96f9b4f6ff46075a71be595d424f9d7"
+                      }
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+                      }
+                    ],
+                    "isError": false
+                  },
+                  "jsonrpc": "2.0",
+                  "id": 3
+                }
+              }
+            }
+          ],
+          "errors": []
+        },
+        "buyer": {
+          "calls": [
+            {
+              "id": 2,
+              "session": "3752f557-0fa0-4521-bec8-38a0f86f4558",
+              "requestHash": "05a61d50421fe6896a1dd3dd6230f40f9c4af8bf29d1568b1935a418afc71359",
+              "hasPayment": false,
+              "responseHash": "5ad3baea995074d1401bba6fbde2091b77572d38d909e932aa6206c0aed329e0"
+            },
+            {
+              "id": 3,
+              "session": "3752f557-0fa0-4521-bec8-38a0f86f4558",
+              "requestHash": "f4b30a04d4f00c2324cec43284a775e68ebbf55caaf61c6aa9f7430c17130511",
+              "hasPayment": true,
+              "responseHash": "bee727e8d55b35424f033930bf32cc4ca3944c1be79c3a627775a20db8926d98"
+            }
+          ],
+          "signerEvents": [
+            {
+              "requirements": {
+                "scheme": "exact",
+                "network": "eip155:31337",
+                "amount": "1000",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "payTo": "0x000000000000000000000000000000000000babe",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "decimals": 6
+                }
+              },
+              "amount": "1000",
+              "payload": {
+                "authorization": {
+                  "domain": "mcp-pilot:LOCAL-ONLY:NOT-EIP3009:v1",
+                  "session": "3752f557-0fa0-4521-bec8-38a0f86f4558",
+                  "challengeId": 2,
+                  "attempt": 1,
+                  "tool": "read_fixture",
+                  "arguments": {
+                    "record": "local-sample"
+                  },
+                  "resource": "https://127.0.0.1:65478/mcp",
+                  "network": "eip155:31337",
+                  "asset": "0x000000000000000000000000000000000000c0de",
+                  "from": "0x000000000000000000000000000000000000f00d",
+                  "to": "0x000000000000000000000000000000000000babe",
+                  "value": "1000",
+                  "validAfter": "1794391199",
+                  "validBefore": "1794391260",
+                  "nonce": "0x73a4872162d4f76466fa171ee67c4af123f533a80ccee26241d93cf3848d30fe"
+                },
+                "signature": "28adaabb45a2d2319a967e2aeaf5678882a8221d66216f3f575f5b755a43cbdb"
+              },
+              "authorizationHash": "f3406f6608bb2a99f90d14222d6fa999a96f9b4f6ff46075a71be595d424f9d7"
+            }
+          ],
+          "creation": [
+            {
+              "paymentRequired": {
+                "x402Version": 2,
+                "error": "Payment required",
+                "resource": {
+                  "url": "https://127.0.0.1:65478/mcp",
+                  "description": "Tool: read_fixture",
+                  "mimeType": "application/json"
+                },
+                "accepts": [
+                  {
+                    "scheme": "exact",
+                    "network": "eip155:31337",
+                    "amount": "1000",
+                    "asset": "0x000000000000000000000000000000000000c0de",
+                    "payTo": "0x000000000000000000000000000000000000babe",
+                    "maxTimeoutSeconds": 60,
+                    "extra": {
+                      "decimals": 6
+                    }
+                  }
+                ]
+              },
+              "selectedRequirements": {
+                "scheme": "exact",
+                "network": "eip155:31337",
+                "amount": "1000",
+                "asset": "0x000000000000000000000000000000000000c0de",
+                "payTo": "0x000000000000000000000000000000000000babe",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "decimals": 6
+                }
+              }
+            }
+          ],
+          "diagnostics": [],
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"record\":\"local-sample\",\"value\":\"mcp pilot fixture\"}"
+              }
+            ],
+            "isError": false,
+            "paymentResponse": {
+              "success": true,
+              "payer": "0x000000000000000000000000000000000000f00d",
+              "network": "eip155:31337",
+              "transaction": "0xf3406f6608bb2a99f90d14222d6fa999a96f9b4f6ff46075a71be595d424f9d7"
+            },
+            "paymentMade": true
+          },
+          "error": null,
+          "guard": {
+            "status": "wired",
+            "requestUrl": "https://127.0.0.1:65478/mcp"
+          },
+          "protocol": "2025-11-25",
+          "session": "3752f557-0fa0-4521-bec8-38a0f86f4558",
+          "discovery": {
+            "tools": [
+              {
+                "name": "read_fixture",
+                "description": "Read one local fixture record",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "paidRetryReachedSeller": true,
+        "oracle": {
+          "label": "observation",
+          "outcome": "purchase_observed",
+          "amount": "1000",
+          "authorizationHash": "f3406f6608bb2a99f90d14222d6fa999a96f9b4f6ff46075a71be595d424f9d7"
+        }
+      }
+    ],
+    "sha256": {
+      "dist/index.js": "e413a8ec9bc8f4966cd73ae98730bbfd6b04c97ca0fafc15459375e0b379897c",
+      "dist/src/index.js": "e6082187de4b213be1e5d776f2a6f97b8a7b4df060652394efb681b116e41204",
+      "dist/src/reasons.js": "9425d7130b510c23e39bea850ac97531cb9c65376b51d05ea5c016b8e3c831c5",
+      "dist/src/store.js": "27e0e72f643694855c62547e1205cca193748a6039c380cce146388027d94187"
+    }
+  },
+  "rivals": [
+    {
+      "label": "observation",
+      "subject": "Tanilo 0.2.0 (default and recommended)",
+      "availability": "unavailable",
+      "reason": "N/A for native parsing. Shared HTTP driver supplies core-hook requirements."
+    },
+    {
+      "label": "observation",
+      "subject": "Presidio 0.15.0 (defaults and documented controls)",
+      "availability": "unavailable",
+      "reason": "N/A for native parsing. Python ScreeningPipeline receives requirements already parsed and selected by Node."
+    },
+    {
+      "label": "observation",
+      "subject": "QuincyGB 0.2.0 (offline restricted)",
+      "availability": "unavailable",
+      "reason": "N/A for native parsing and full purchase. Python evaluates the URL and integer amount. The hosted-dependent purchase path is excluded."
+    }
+  ]
+}
