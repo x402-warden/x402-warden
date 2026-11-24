@@ -132,6 +132,22 @@ test('rc3 protects retained rc2 outcomes and the expanded measured reference', (
   }
 });
 
+test('1.0.0 preserves rc3 outcomes while allowing the versioned corpus digest to change', () => {
+  const reference = JSON.parse(readFileSync(new URL('../../gauntlet/results/rc3-reference.json', import.meta.url), 'utf8'));
+  const release = mapReference(structuredClone(reference));
+  release.corpus_version = '1.0.0';
+  release.corpus_sha256 = 'release corpus digest';
+  check(release, reference);
+  const changedCase = structuredClone(release);
+  changedCase.entries[0].new_cases.at(-1).actual = 'changed';
+  assert.throws(() => check(changedCase, reference), /New-case reference changed/);
+  const changedScore = structuredClone(release);
+  changedScore.entries[1].score_percent++;
+  changedScore.entries[1].lanes.enforcement.score_percent++;
+  assert.throws(() => check(changedScore, reference), /Baseline changed/);
+  assert.throws(() => check({ ...release, corpus_sha256: 'different digest' }, release), /Corpus changed/);
+});
+
 test('frozen reference id mapping changes only the subject id, without mutating evidence', () => {
   for (const version of ['rc1', 'rc2', 'rc3']) {
     const reference = JSON.parse(readFileSync(new URL(`../../gauntlet/results/${version}-reference.json`, import.meta.url), 'utf8'));

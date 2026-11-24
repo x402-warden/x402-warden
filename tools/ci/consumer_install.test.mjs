@@ -101,14 +101,14 @@ test('both npm contracts use the release checker, including negative cases', () 
 });
 
 test('wheel contract checks all modules, license payload and exact metadata', () => {
-  const prefix = 'x402_warden-0.9.0.dist-info/';
+  const prefix = 'x402_warden-1.0.0.dist-info/';
   const files = [...wheelModules, ...['METADATA', 'WHEEL', 'RECORD', 'top_level.txt', 'licenses/LICENSE', 'licenses/NOTICE'].map(p => prefix + p)];
   assert.equal(checkWheel(files), files.length);
   assert.throws(() => checkWheel(files.slice(1)), /missing/);
   assert.throws(() => checkWheel([...files, 'secret.key']), /extra/);
   assert.throws(() => checkWheel([...files, files[0]]), /duplicate/);
   assert.throws(() => checkWheel(files.filter(p => !p.endsWith('METADATA'))), /metadata/);
-  assert.throws(() => checkWheel(files.map(p => p.replace('x402_warden-0.9.0', 'other-0.9.0'))), /metadata/);
+  assert.throws(() => checkWheel(files.map(p => p.replace('x402_warden-1.0.0', 'other-1.0.0'))), /metadata/);
 });
 
 test('tree validation fails clearly for a nonexistent export', () => {

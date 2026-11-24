@@ -22,9 +22,9 @@ on:
         type: boolean
         default: false
       release_tag:
-        description: Draft prerelease tag (v0.9.0-beta.N)
+        description: Draft prerelease tag matching the checked-out guard version (vMAJOR.MINOR.PATCH-beta.N)
         type: string
-        default: v0.9.0-beta.1
+        default: v1.0.0-beta.1
 
 permissions: {}
 
@@ -64,12 +64,8 @@ jobs:
         if: ${{ inputs.prerelease }}
         env:
           DRY_RUN: ${{ inputs.dry_run }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           [[ "$DRY_RUN" = true ]]
-          [[ "$RELEASE_TAG" =~ ^v0\.9\.0-beta\.[1-9][0-9]*$ ]]
-          node -e 'for (const p of ["x402-warden", "x402-warden-doctor"]) { if (JSON.parse(require("fs").readFileSync(`packages/${p}/package.json`)).version !== "0.9.0") process.exit(1); }'
-          python -c 'import pathlib,tomllib; assert tomllib.loads(pathlib.Path("packages/x402-warden-py/pyproject.toml").read_text())["project"]["version"] == "0.9.0"'
       - name: Install, build and test guard
         working-directory: packages/x402-warden
         run: |
@@ -84,6 +80,16 @@ jobs:
           npm test
       - name: Install Python test dependencies
         run: python -m pip install "./packages/x402-warden-py[test]" "x402[httpx,requests]==2.27.0"
+      - name: Verify release versions
+        env:
+          RELEASE_REF: ${{ github.ref }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python_version="$(python -I -c 'from importlib.metadata import version; print(version("x402-warden"))')"
+          args=("$python_version" "$RELEASE_REF")
+          if [[ "$PRERELEASE" = true ]]; then args+=("$RELEASE_TAG"); fi
+          node tools/release/check_versions.mjs "${args[@]}"
       - name: Python tests
         working-directory: packages/x402-warden-py
         run: |
@@ -220,7 +226,7 @@ jobs:
           RELEASE_SHA: ${{ github.sha }}
         run: |
           [[ "$(gh api "repos/$GH_REPO" --jq .private)" = true ]]
-          gh release create "$RELEASE_TAG" dist/* --target "$RELEASE_SHA" --draft --prerelease --title "0.9.0 beta ($RELEASE_TAG)" --notes-file CHANGELOG.md
+          gh release create "$RELEASE_TAG" dist/* --target "$RELEASE_SHA" --draft --prerelease --title "$RELEASE_TAG" --notes-file CHANGELOG.md
 
   github-release:
     needs: [npm, pypi]

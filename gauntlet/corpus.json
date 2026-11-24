@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc3",
+  "version": "1.0.0",
   "contract": {
     "maxPerCallUsd": "1",
     "maxDailyUsd": "5",

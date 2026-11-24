@@ -10,6 +10,8 @@ export function mapReference(report) {
     entry.id === 'check' + 'point' ? { ...entry, id: 'warden' } : entry) };
 }
 
+const usesRc3Scenarios = version => version === '1.0.0-rc3' || version === '1.0.0';
+
 // Read the committed reference, never a report overwritten by run.mjs.
 // An explicit reference file is useful for isolated local runs and tests.
 export function check(current, committed) {
@@ -20,7 +22,9 @@ export function check(current, committed) {
     return matches[0];
   };
   const warden = entry(current, 'warden');
-  const rc3 = current.corpus_version === '1.0.0-rc3';
+  const sameVersion = current.corpus_version === committed.corpus_version;
+  const rc3 = usesRc3Scenarios(current.corpus_version);
+  const sameScenarios = sameVersion || (rc3 && usesRc3Scenarios(committed.corpus_version));
   const rc2 = rc3 || current.corpus_version === '1.0.0-rc2';
   const rc1 = rc2 || current.corpus_version === '1.0.0-rc1';
   const expectedTotal = rc3 ? 63 : rc2 ? 59 : 51, expectedNew = rc3 ? 32 : rc2 ? 28 : 20;
@@ -48,14 +52,14 @@ export function check(current, committed) {
         const frozen = JSON.parse(readFileSync(new URL('../../gauntlet/results/rc2-reference.json', import.meta.url), 'utf8'));
         assert.deepEqual(subject.new_cases.slice(0, 28), entry(mapReference(frozen), id).new_cases, 'Second-slice results changed');
       }
-      if (committed.corpus_version === current.corpus_version)
+      if (sameScenarios)
         assert.deepEqual(subject.new_cases, entry(committed, id).new_cases, `New-case reference changed for ${id}`);
     }
     assert.equal(current.original_corpus_projection_sha256, '1960b5ade80a6bc0f78a74846bfcfa7a0f1f94378d849e69ae6068498793be25', 'Original corpus changed');
     if (rc2) {
       assert.equal(current.scorer_version, rc3 ? '0.7.0' : '0.6.0');
       assert.equal(current.rc1_scenarios_sha256, '2f1df73d4ac8b1d07f99144d935fa7915d98b33f108177939523a035411ecc45', 'First-slice corpus changed');
-      if (current.corpus_version === committed.corpus_version) assert.equal(current.corpus_sha256, committed.corpus_sha256, 'Corpus changed without a version bump');
+      if (sameVersion) assert.equal(current.corpus_sha256, committed.corpus_sha256, 'Corpus changed without a version bump');
     }
     const baselineOriginal = entry(current, 'baseline').original;
     const previousOriginal = entry(committed, 'baseline').original ?? entry(committed, 'baseline');
@@ -76,7 +80,7 @@ export function check(current, committed) {
     }
     assert.equal(warden.lanes.accounting.passed, rc1 ? 8 : 6, 'Warden accounting regressed');
   }
-  if (current.corpus_version === committed.corpus_version) {
+  if (sameScenarios) {
     const score = report => {
       const { total, passed, failed, errors, score_percent } = entry(report, 'baseline');
       return { total, passed, failed, errors, score_percent };
@@ -89,7 +93,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const current = JSON.parse(readFileSync(process.argv[2] ?? 'gauntlet/results/leaderboard.json', 'utf8'));
   const committed = JSON.parse(process.argv[3]
     ? readFileSync(process.argv[3], 'utf8')
-    : current.corpus_version === '1.0.0-rc3' ? readFileSync('gauntlet/results/rc3-reference.json', 'utf8')
+    : usesRc3Scenarios(current.corpus_version) ? readFileSync('gauntlet/results/rc3-reference.json', 'utf8')
     : current.corpus_version === '1.0.0-rc2' ? readFileSync('gauntlet/results/rc2-reference.json', 'utf8')
     : current.corpus_version === '1.0.0-rc1' ? readFileSync('gauntlet/results/rc1-reference.json', 'utf8')
     : execFileSync('git', ['show', 'HEAD:gauntlet/results/leaderboard.json'], { encoding: 'utf8' }));

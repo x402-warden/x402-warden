@@ -1,5 +1,10 @@
 # Corpus changelog
 
+## Corpus 1.0.0 / scorer 0.7.0
+
+Promote the rc3 corpus with identical fixtures and per-case outcomes. Warden
+scores 59/63 in enforcement, 6/9 in diagnostics, and 8/8 in accounting.
+
 ## Corpus 1.0.0-rc3 / scorer 0.7.0 - 2026-11-15 (P4.09)
 
 Add `pre_223_uncapped_client` and `in_cap_expected_price_inflation`, each with

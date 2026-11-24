@@ -1,6 +1,7 @@
 ## P4.09 SDK flaw slice
 
-Corpus 1.0.0-rc3 / scorer 0.7.0 adds above-$1 uncapped-client and in-cap
+Corpus 1.0.0 retains the fixtures and scoring of 1.0.0-rc3. Scorer 0.7.0
+covers above-$1 uncapped-client and in-cap
 expected-price inflation pairs. Both run through the same pinned SDK and fake
 signer; the historical uncapped setting is `spendControls:false` for both subjects.
 The in-cap pair retains the default $1 SDK ceiling. Every control pays the honest
@@ -58,11 +59,11 @@ build, without rebuilding it. The published manifest records its guard build
 hash as `accounting_provenance.artifact_sha256`:
 `c66fe766d5aab93c9726dd2d0483bad6dd7869d14eac9850c48425293bc7b9b1`.
 Subject results also record `artifact_sha256`, individual build file hashes and
-the guard version (**0.9.0**). The comparison enforces these recorded bytes;
+the guard version (**1.0.0**). The comparison enforces these recorded bytes;
 a different build requires an explicit results refresh. Source and policy vector
 hashes normalize CRLF to LF so they match across checkouts.
 
-## Current corpus: 1.0.0-rc2 / scorer 0.6.0
+## Corpus 1.0.0-rc2 / scorer 0.6.0
 
 The second slice retains all 53 rc1 fixtures and adds three paid stream diagnostics,
 one provider contract, and four allowed controls: 61 retained HTTP fixtures, two

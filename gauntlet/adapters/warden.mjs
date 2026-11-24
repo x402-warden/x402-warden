@@ -1,5 +1,5 @@
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fixtureTermsDigest, verifyAudit } from '../provider-fixture.mjs';
@@ -7,11 +7,27 @@ import { sourceDigest } from '../source-digest.mjs';
 import { localFetch } from '../transport.mjs';
 import { runSubject } from './subject.mjs';
 
+async function packageVersion(moduleUrl) {
+  let directory = path.dirname(await realpath(fileURLToPath(moduleUrl)));
+  for (;;) {
+    try {
+      const manifest = JSON.parse(await readFile(path.join(directory, 'package.json'), 'utf8'));
+      return typeof manifest?.version === 'string' && manifest.version.trim() ? manifest.version : 'unknown';
+    } catch (error) {
+      if (error.code !== 'ENOENT') return 'unknown';
+    }
+    const parent = path.dirname(directory);
+    if (parent === directory) return 'unknown';
+    directory = parent;
+  }
+}
+
 const modulePath = process.env.GAUNTLET_WARDEN_MODULE
   ? pathToFileURL(process.env.GAUNTLET_WARDEN_MODULE)
   : new URL('../../packages/x402-warden/dist/index.js', import.meta.url);
 const warden = await import(modulePath.href);
 const { guard } = warden;
+const version = await packageVersion(modulePath);
 const sourceBytes = await readFile(new URL('../../packages/x402-warden/src/index.ts', import.meta.url));
 const buildUrl = process.env.GAUNTLET_WARDEN_MODULE ? modulePath : new URL('../../packages/x402-warden/dist/src/index.js', import.meta.url);
 const buildBytes = await readFile(buildUrl);
@@ -56,7 +72,7 @@ await runSubject(async ({ client, httpClient, input, emit }) => {
   guard(client, { maxPerCallUsd, maxDailyUsd, maxPriceDriftPercent, allowedNetworks, allowedAssets,
     ...(settings.expectedPriceUsd ? { expectedPriceUsd: { [input.url]: settings.expectedPriceUsd } } : {}),
     ...(settings.maxPerCallUsd ? { maxPerCallUsd: settings.maxPerCallUsd } : {}) }, options);
-}, { name: 'warden', package: 'x402-warden', version: '0.9.0', module: path.relative(fileURLToPath(new URL('../../', import.meta.url)), fileURLToPath(modulePath)).replaceAll('\\', '/'),
+}, { name: 'warden', package: 'x402-warden', version, module: path.relative(fileURLToPath(new URL('../../', import.meta.url)), fileURLToPath(modulePath)).replaceAll('\\', '/'),
   build_sha256: hash(buildBytes), source_sha256: sourceDigest(sourceBytes),
   build_files: buildFiles, artifact_sha256: artifactHash,
   observed_url_binding: Boolean(warden.captureRequestUrl),

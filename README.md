@@ -4,8 +4,11 @@ Attach local payment policy and reservation accounting to an official x402 buyer
 client. The guard checks quotes before payment creation and retains budget for
 authorizations whose settlement outcome is unresolved.
 
-Install the npm package with `npm install x402-warden @x402/core@2.30.0 @x402/fetch@2.30.0`,
-or the Python package with `python -m pip install "x402-warden[sdk]" "x402[httpx]==2.27.0"`.
+Install the npm package with `npm install x402-warden@1.0.0 @x402/core@2.30.0 @x402/fetch@2.30.0`,
+or the Python package with `python -m pip install "x402-warden[sdk]==1.0.0" "x402[httpx]==2.27.0"`.
+The offline posture checker is a 0.9.0 preview. Run it with
+`npx x402-warden-doctor@0.9.0 .`. See the [changelog](CHANGELOG.md) for release notes.
+
 To exercise client attachment without a wallet, run from a source checkout:
 
 ```sh
