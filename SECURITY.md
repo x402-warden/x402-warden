@@ -1,7 +1,7 @@
 # Reporting vulnerabilities
 
 Report guard policy bypasses, authorization accounting errors, ledger corruption,
-and provider-result validation issues to x402checkpoint.security@proton.me. Include affected
+and provider-result validation issues to x402warden@proton.me. Include affected
 package and SDK versions, a minimal reproduction, expected behavior and observed
 behavior. Remove private keys, credentials and personal data.
 

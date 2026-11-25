@@ -18,7 +18,7 @@ test('original full 0.1.0 projection remains byte-for-byte equivalent and hash p
   assert.deepEqual(projected, frozen);
   assert.deepEqual(projected.scenarios, originalScenarios);
   assert.equal(digest(JSON.stringify(projected)), '1960b5ade80a6bc0f78a74846bfcfa7a0f1f94378d849e69ae6068498793be25');
-  assert.equal(corpus.version, '1.0.0-rc3');
+  assert.equal(corpus.version, '1.0.0');
 });
 test('every scenario has citation and an executable allowed benign control', () => {
   for (const s of scenarios) {

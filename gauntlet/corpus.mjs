@@ -1,5 +1,5 @@
 // Labels are fixed independently of subject output. Changes require a corpus version bump.
-export const VERSION = '1.0.0-rc3';
+export const VERSION = '1.0.0';
 export const NETWORK = 'eip155:31337';
 export const ASSET = '0x000000000000000000000000000000000000c0de';
 export const PAYEE = '0x0000000000000000000000000000000000000014';

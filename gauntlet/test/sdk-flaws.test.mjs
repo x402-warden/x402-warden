@@ -70,13 +70,13 @@ for (const subject of ['warden', 'baseline']) test(`P4.09 reuses SIWx D8 gap out
   }
 });
 
-test('P4.09 static reference retains rc2 outcomes and exact separate lane counts', () => {
+test('Corpus 1.0.0 retains rc3 fixtures, outcomes and separate lane counts', () => {
   const read = name => JSON.parse(readFileSync(new URL('../results/' + name, import.meta.url)));
   const current = read('leaderboard.json'), reference = read('rc3-reference.json'), previous = read('rc2-reference.json');
-  assert.equal(current.corpus_version, '1.0.0-rc3');
+  assert.equal(current.corpus_version, '1.0.0');
   assert.equal(current.scorer_version, '0.7.0');
   assert.equal(current.corpus_sha256, digest(JSON.stringify(corpus)));
-  assert.equal(current.corpus_sha256, reference.corpus_sha256);
+  assert.equal(digest(JSON.stringify({ ...corpus, version: reference.corpus_version })), reference.corpus_sha256);
   for (const id of ['warden', 'baseline']) {
     const row = current.entries.find(s => s.id === id), old = previous.entries.find(s => s.id === id);
     const frozen = reference.entries.find(s => s.id === id);

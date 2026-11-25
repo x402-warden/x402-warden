@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { checkDoctorVersion } from './check_versions.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
@@ -60,7 +61,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (name && !Object.hasOwn(expected, name)) throw new Error(`Unknown package: ${name}`);
     for (const pkg of name ? [name] : Object.keys(expected)) {
       const report = input ? readReport(resolve(input)) : pack(pkg);
-      console.log(`${pkg}: ${checkPack(report, pkg)} expected files; no extra or missing files`);
+      const files = checkPack(report, pkg);
+      const packageDir = join(root, 'packages', pkg);
+      const { version } = readReport(join(packageDir, 'package.json'));
+      if (pkg === 'x402-warden-doctor') checkDoctorVersion(version);
+      const lock = readReport(join(packageDir, 'package-lock.json'));
+      if ([report[0].version, lock.version, lock.packages[''].version].some(actual => actual !== version)) {
+        throw new Error(`${pkg}: package manifest, lockfile and archive must all use version ${version}`);
+      }
+      console.log(`${pkg}@${version}: ${files} expected files; no extra or missing files`);
     }
   } catch (error) {
     console.error(error.message);

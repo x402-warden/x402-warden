@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import re
 import sys
+import tomllib
 import uuid
 
 ROOT = Path(__file__).resolve().parent
@@ -33,7 +34,8 @@ def pip(*arguments):
 # Check generated fixtures without regenerating or writing outside this lane.
 run("-B", str(ROOT.parent.parent / "tools" / "gen_policy_vectors.py"), "--check")
 run("build_local.py")
-pip("install", "--force-reinstall", "--no-deps", str(ROOT / "dist" / "x402_warden-0.9.0-py3-none-any.whl"))
+package_version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+pip("install", "--force-reinstall", "--no-deps", str(ROOT / "dist" / f"x402_warden-{package_version}-py3-none-any.whl"))
 results = []
 for requirement in ("x402[httpx,requests]==2.20.0", "x402[httpx,requests]==2.27.0"):
     pip("install", "--upgrade", requirement)

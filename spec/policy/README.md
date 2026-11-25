@@ -1,7 +1,7 @@
 # Payment policy semantics v3
 
 This is the normative contract for the TypeScript, Python and Go guards. The
-schema is `policy.schema.json` (policy spec 1.0, prepared for launch; packages remain 0.9.0 beta). The pure evaluator performs no I/O
+schema is `policy.schema.json` (policy spec 1.0). The pure evaluator performs no I/O
 and never mutates arguments. Unknown policy keys and invalid policy values block
 with `check_error`. Implementations must consume every shared decision vector.
 
