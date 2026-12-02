@@ -148,7 +148,7 @@ jobs:
           args=()
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
           for archive in dist/*.tgz; do
-            npm publish "$archive" --provenance --access public "${args[@]}"
+            npm publish "./$archive" --provenance --access public "${args[@]}"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -179,6 +179,8 @@ jobs:
       - name: Publish through Trusted Publishing
         if: ${{ !inputs.dry_run }}
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pypi-distributions
