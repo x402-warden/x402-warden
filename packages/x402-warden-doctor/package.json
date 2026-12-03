@@ -1,6 +1,6 @@
 {
   "name": "x402-warden-doctor",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Offline static buyer-side posture checks for x402 projects",
   "license": "MIT",
   "type": "module",

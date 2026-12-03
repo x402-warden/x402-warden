@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.0 — Unreleased
+## 1.0.1 — 2026-12-03
+
+- Release pipeline only. Bump the npm and Python guards to 1.0.1 and doctor
+  to 0.9.1 to validate npm trusted publishing. No library behavior changes.
+
+## 1.0.0 — 2026-12-02
 
 - The TypeScript and Python guards ship at 1.0.0. [Policy spec 1.0](spec/policy/README.md)
   defines the schema and shared conformance vectors.

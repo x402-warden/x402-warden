@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "x402-warden"
-version = "1.0.0"
+version = "1.0.1"
 description = "Local payment policy and reservation accounting for the official x402 Python SDK"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]

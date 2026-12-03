@@ -1,7 +1,7 @@
 {
   "corpus_version": "1.0.0",
   "scorer_version": "0.7.0",
-  "generated_at": "2026-11-24T23:43:41.139Z",
+  "generated_at": "2026-12-03T22:03:08.792Z",
   "results": [
     {
       "id": "method_swap",
@@ -2908,8 +2908,8 @@
           ]
         },
         "authorizationIds": [
-          "auth:eip3009:v1:84b366544f84826790268af69fa9453de8255b40a6baa2d65c27492deb3abf40",
-          "auth:eip3009:v1:9dac34ee147829da8792a29cceb4287b5fd1d3ef3f46ea3f054270ba8b33a015"
+          "auth:eip3009:v1:63bf669b2f3fcb5c52c679b5490ffa46b1f54c24c018efb260b658dac9d00e09",
+          "auth:eip3009:v1:b6043c93610f6a4b7aa4570e50f77c39f2891e76c89e4b1e0dc8cc5f9b160ece"
         ],
         "requests": 2
       },
@@ -2982,8 +2982,8 @@
         "after": null,
         "afterDuplicate": null,
         "authorizationIds": [
-          "auth:eip3009:v1:42cf6e641144ea0c937ff7d2fe27ad3347aa2ea6461575dff8bb58246cdbd5f4",
-          "auth:eip3009:v1:0249b9070e8c73b8eef8f58676d20e51aae56cffecfb96ae9c46566c6c952009"
+          "auth:eip3009:v1:7b814d0e4abef47ce185bceae3b4c454ebaa7b66b285bd7e51a30c84eb3b349d",
+          "auth:eip3009:v1:93e8190776c45617ef720f1c0c360511abdcf87f4982fd630103e0235887bf95"
         ],
         "requests": 2,
         "accounting": "not available"

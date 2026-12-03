@@ -59,7 +59,7 @@ build, without rebuilding it. The published manifest records its guard build
 hash as `accounting_provenance.artifact_sha256`:
 `c66fe766d5aab93c9726dd2d0483bad6dd7869d14eac9850c48425293bc7b9b1`.
 Subject results also record `artifact_sha256`, individual build file hashes and
-the guard version (**1.0.0**). The comparison enforces these recorded bytes;
+the guard version (**1.0.1**). The comparison enforces these recorded bytes;
 a different build requires an explicit results refresh. Source and policy vector
 hashes normalize CRLF to LF so they match across checkouts.
 

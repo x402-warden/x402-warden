@@ -24,7 +24,7 @@ export async function main(argv: string[], output: CliOutput = {
     for (let i = 0; i < argv.length; i++) {
       const arg = argv[i];
       if (arg === '--help' || arg === '-h') { output.stdout(help); return 0; }
-      if (arg === '--version') { output.stdout('0.9.0\n'); return 0; }
+      if (arg === '--version') { output.stdout('0.9.1\n'); return 0; }
       if (['--json', '--sarif', '--badge'].includes(arg)) {
         if (mode !== 'human') throw new Error('Choose only one output format.');
         mode = arg.slice(2);

@@ -91,7 +91,7 @@ test('prerelease dispatch isolates registry jobs and attaches checksummed privat
   const inputs = workflow.on.workflow_dispatch.inputs;
   assert.equal(inputs.dry_run.default, true);
   assert.equal(inputs.prerelease.default, false);
-  assert.equal(inputs.release_tag.default, 'v1.0.0-beta.1');
+  assert.equal(inputs.release_tag.default, 'v1.0.1-beta.1');
   for (const name of ['npm', 'pypi']) assert.equal(workflow.jobs[name].if, '${{ !inputs.prerelease }}');
   const job = workflow.jobs.prerelease;
   assert.equal(job.if, "${{ github.event_name == 'workflow_dispatch' && inputs.prerelease && inputs.dry_run }}");
@@ -115,7 +115,7 @@ test('prerelease dispatch isolates registry jobs and attaches checksummed privat
   assert.match(scripts, /gh release create .*dist\/\*.*--target "\$RELEASE_SHA" --draft --prerelease/);
 });
 
-const release = { npmGuard: '1.0.0', pythonGuard: '1.0.0', doctor: '0.9.0', ref: 'refs/tags/v1.0.0' };
+const release = { npmGuard: '1.0.1', pythonGuard: '1.0.1', doctor: '0.9.1', ref: 'refs/tags/v1.0.1' };
 
 test('release accepts a separately versioned doctor preview', () => {
   assert.doesNotThrow(() => checkReleaseVersions(release));
@@ -124,27 +124,27 @@ test('release accepts a separately versioned doctor preview', () => {
 });
 
 test('release requires both guards to match the publishing tag', () => {
-  for (const versions of [{ npmGuard: '1.0.1' }, { pythonGuard: '1.0.1' }]) {
+  for (const versions of [{ npmGuard: '1.0.2' }, { pythonGuard: '1.0.2' }]) {
     assert.throws(() => checkReleaseVersions({ ...release, ...versions }), /Guard versions differ/);
   }
-  assert.throws(() => checkReleaseVersions({ ...release, ref: 'refs/tags/v1.0.1' }), /must match refs\/tags\/v1\.0\.0/);
-  assert.throws(() => checkReleaseVersions({ ...release, ref: 'refs/tags/v1.0.0-beta.1' }), /must match/);
+  assert.throws(() => checkReleaseVersions({ ...release, ref: 'refs/tags/v1.0.2' }), /must match refs\/tags\/v1\.0\.1/);
+  assert.throws(() => checkReleaseVersions({ ...release, ref: 'refs/tags/v1.0.1-beta.1' }), /must match/);
 });
 
 test('doctor version must be a zero-major semantic version', () => {
-  for (const doctor of ['1.0.0', '0.9', '0.09.0', '00.9.0', '0.9.0-beta.01', '0.9.0\n', '0.9.0+build_2']) {
+  for (const doctor of ['1.0.1', '0.9', '0.09.0', '00.9.0', '0.9.0-beta.01', '0.9.0\n', '0.9.0+build_2']) {
     assert.throws(() => checkReleaseVersions({ ...release, doctor }), /Doctor version.*must be a 0.x semantic version/s);
   }
 });
 
 test('private draft beta tags identify the version of both guard artifacts', () => {
   const ref = 'refs/heads/main';
-  assert.doesNotThrow(() => checkReleaseVersions({ ...release, ref, draftTag: 'v1.0.0-beta.1' }));
-  const historical = { ...release, npmGuard: '0.9.0', pythonGuard: '0.9.0', draftTag: 'v0.9.0-beta.1' };
+  assert.doesNotThrow(() => checkReleaseVersions({ ...release, ref, draftTag: 'v1.0.1-beta.1' }));
+  const historical = { ...release, npmGuard: '0.9.0', pythonGuard: '0.9.0', doctor: '0.9.0', draftTag: 'v0.9.0-beta.1' };
   assert.doesNotThrow(() => checkReleaseVersions({ ...historical, ref }));
   assert.doesNotThrow(() => checkReleaseVersions({ ...historical, ref: 'refs/tags/v0.9.0-beta.1' }));
-  for (const draftTag of ['v0.9.0-beta.1', 'v1.0.0-beta.0', 'v1.0.0-beta.01', 'v1.0.0-beta.1\n', '']) {
+  for (const draftTag of ['v0.9.0-beta.1', 'v1.0.1-beta.0', 'v1.0.1-beta.01', 'v1.0.1-beta.1\n', '']) {
     assert.throws(() => checkReleaseVersions({ ...release, ref, draftTag }), /Draft tag/);
   }
-  assert.throws(() => checkReleaseVersions({ ...release, ref, draftTag: 'v1.0.0-beta.1', pythonGuard: '0.9.0' }), /Guard versions differ/);
+  assert.throws(() => checkReleaseVersions({ ...release, ref, draftTag: 'v1.0.1-beta.1', pythonGuard: '0.9.0' }), /Guard versions differ/);
 });

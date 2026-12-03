@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-24T23:43:41.139Z",
+  "generated_at": "2026-12-03T22:03:08.792Z",
   "corpus_version": "1.0.0",
   "scorer_version": "0.7.0",
   "accounting_version": "0.2.0-rc1",
   "accounting_corpus_sha256": "1b419ed70a54d4c23276316d67849fd6ca7b0552667759a2ff18d94dd62c87e8",
   "accounting_provenance": {
-    "commit": "5394bf995b7237b834362a69be5fb1423a6a11be",
+    "commit": "557821bedcc0f38358d0799625e6963998505b29",
     "note": "Working tree source and vector hashes normalize CRLF to LF. Build and SDK hashes use raw bytes. Source may differ from the build.",
     "warden_module": "packages/x402-warden/dist/index.js",
     "build_files": {

@@ -26,7 +26,7 @@ on:
       release_tag:
         description: Draft prerelease tag matching the checked-out guard version (vMAJOR.MINOR.PATCH-beta.N)
         type: string
-        default: v1.0.0-beta.1
+        default: v1.0.1-beta.1
 
 permissions: {}
 
