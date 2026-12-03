@@ -1,6 +1,8 @@
 # One-time configuration:
-# - Set NPM_TOKEN in npm-publish (a publish-capable npm token), or configure
-#   npm trusted publishing for both packages and remove the token binding.
+# - Add an npm Trusted Publisher to both packages (x402-warden and
+#   x402-warden-doctor): repository account x402-warden, repository
+#   x402-warden, workflow release.yml, environment npm-publish, with "Allow npm
+#   publish" checked (the workflow publishes directly). No npm token is used.
 # - Add a PyPI Trusted Publisher: project x402-warden, repository account
 #   x402-warden, repository x402-warden, workflow release.yml,
 #   environment pypi-publish. No PyPI API token is used.
@@ -142,7 +144,6 @@ jobs:
           done
       - name: Publish or dry run
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run || false }}
         run: |
           args=()
